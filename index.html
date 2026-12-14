@@ -43,6 +43,8 @@
 <link rel="stylesheet" href="trace.css">
 <script defer src="trace-data.js"></script>
 <script defer src="analog-data.js"></script>
+<script defer src="triples-data.js"></script>
+<script defer src="mixture-data.js"></script>
 <script defer src="trace.js"></script>
 <link rel="stylesheet" href="capital.css">
 <link rel="stylesheet" href="entry.css">
@@ -121,7 +123,7 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="analog">래리 윌리엄스의 자연주기선 복원</span></h2>
+    <h2 id="tr-title"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
@@ -130,6 +132,7 @@
     <label>그리는 방식<select id="tr-fit">
       <optgroup label="공개 그림에서 복원"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
       <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
+      <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
     </select></label>
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
   </div>
@@ -144,9 +147,17 @@
   <div class="tr-jump" aria-label="계단식 복원선의 양 끝값 확대">
     <button type="button" id="tr-low"></button>
     <button type="button" id="tr-high"></button>
+    <button type="button" id="tr-half" hidden></button>
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-limits" hidden>
+    <strong id="tr-limit-title"></strong>
+    <p id="tr-limit-rule"></p>
+    <p id="tr-limit-test"></p>
+    <p>공개선을 보고 과거 연도와 비중을 고른 실험입니다. 미래를 미리 그리는 공식은 아직 확인되지 않았습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/triples.md">전체 조합과 최대 오차 검산 ↗</a>
+  </div>
   <div id="tr-analog" hidden>
     <p id="tr-years"></p>
     <p id="tr-check"></p>

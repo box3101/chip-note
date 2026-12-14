@@ -1,6 +1,6 @@
 #trace{scroll-margin-top:115px;min-width:0;overflow-wrap:anywhere}
-#analog{display:block;scroll-margin-top:138px}
-#tr-analog{padding:4px 14px 14px;background:#f2f6fe;border-left:3px solid #2355c9;margin-bottom:14px}
+#analog,#mixture{display:block;scroll-margin-top:138px}
+#tr-analog,#tr-limits{padding:12px 14px 14px;background:#f2f6fe;border-left:3px solid #2355c9;margin-bottom:14px}
 .tr-link,#trace a{font-size:14px;font-weight:650;color:#2158bf}
 #trace p{font-size:15px;line-height:1.6;color:#4c607c;margin:10px 0}
 .tr-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
@@ -12,6 +12,7 @@
 .tr-key span+span:before{border-top:3px dashed #e26113}
 #tr-chart svg{display:block;width:100%;height:auto;margin:8px 0}
 #tr-chart svg text{stroke:none;fill:#566881;font-size:12px;font-weight:500}
+#tr-chart svg rect{stroke:none}
 #trace input{flex:1;min-width:0;height:38px;accent-color:#245bd3}
 #trace button{font-size:24px;line-height:1;width:42px;height:42px;border-radius:10px;background:#ecf2fe;color:#2355c9;cursor:pointer}
 #trace button:disabled{opacity:.45}

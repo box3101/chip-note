@@ -138,15 +138,15 @@ def choose(lib,b):
     return rule,scale,scores
 
 
-def compare_png(root,row,path,save):
+def compare_png(root,row,path,save,tag="price"):
     y = row["year"]
     _,_,_,_,top,bottom,radius,_ = SOURCES[y]
     x,_,mask = columns(root,y,100)
-    nodes = np.linspace(row["start"],row["end"],len(T))
+    nodes = np.linspace(row["start"],row["end"],len(path))
     candidate = raster(x,nodes,row["zero"]-row["pitch"]*path,top,bottom,radius)
     if save:
         artifact(root,f"{y}-ref",mask)
-        artifact(root,f"{y}-price",candidate)
+        artifact(root,f"{y}-{tag}",candidate)
     return dict(changed=int((mask^candidate).sum()),union=int((mask|candidate).sum()),
                 overlap=int((mask&candidate).sum()))
 

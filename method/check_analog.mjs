@@ -1,3 +1,4 @@
+import {dowCloses} from './dow_closes.mjs';
 // Read-only resampling and rule replay, independent of Python / pandas.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -37,21 +38,7 @@ assert.equal(search.length,72);
 assert.deepEqual(rule,[52,'level',3,'log',7]);
 assert.deepEqual(search.reduce((a,b)=>a[1]>=b[1]?a:b)[0],rule);
 assert.ok(scale>0);
-let prices;
-if(root){
-  prices=new Map();
-  const csv=read(join(root,'djia-long.csv')).split(/\r?\n/).slice(1);
-  for(const row of csv){
-    const [,date,x]=row.split(',');
-    if(date>='1914-12'&&date<'1985')prices.set(date,Number(x));
-  }
-  for(const row of read(join(root,'dow.raw')).split(/\r?\n/).slice(1)){
-    const [date,x]=row.split(',');
-    if(date<'1999')prices.set(date,Number(x));
-  }
-  const chart=JSON.parse(read(join(root,'year-DJI.json'))).chart.result[0];
-  chart.timestamp.forEach((t,i)=>prices.set(new Date(t*1000).toISOString().slice(0,10),chart.indicators.quote[0].close[i]));
-}
+const prices=root?dowCloses(root):null;
 function replay(c){
   const dates=[...prices.keys()].filter(x=>x<=c.cut).sort();
   const close=iso=>{
