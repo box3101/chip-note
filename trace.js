@@ -85,8 +85,42 @@
       used.length+'개 연도 · 계수 합 '+fixed(total)+' · '+used.map(a=>a.y+'년 '+fixed(100*a.w/total)+'%').join(' / ');
     el('lag-swap').textContent=fit.value==='lagequal'?'연도 선택 결과 보기':'동일 비중과 비교';
   }
+  const stageButtons=[...el('stages').querySelectorAll('[data-stage]')];
+  const stageNote={
+    last:'여러 해의 가격 변동 폭을 합성하고 5칸 평균을 누적한 뒤 표시할 때만 반올림합니다.',
+    change:'각 해의 가격 변화량을 먼저 반올림합니다. 합성한 뒤 5칸 평균을 누적하고 표시 높이를 반올림합니다.',
+    height:'각 해의 5칸 평균을 누적한 높이를 먼저 반올림합니다. 여러 해를 합성하고 표시 높이를 반올림합니다.',
+    step:'여러 해를 합성한 5칸 평균 변화량을 매 칸 반올림한 뒤 정수로 누적합니다.'
+  };
+  let stage='last',worst=0;
+  function showStages(row,model,d,axis){
+    const policy=el('policy').value;
+    el('stage-note').textContent='각 해의 첫 가격을 100으로 맞춥니다. '+stageNote[stage];
+    el('stage-rows').replaceChildren(...stageButtons.map(button=>{
+      const key=button.dataset.stage,m=row.cases[key+policy],active=key===stage;
+      button.setAttribute('aria-pressed',String(active));
+      const tr=document.createElement('tr');
+      tr.classList.toggle('is-active',active);
+      const title=document.createElement('th');
+      title.scope='row';title.textContent=button.textContent;tr.append(title);
+      tr.insertCell().textContent=fixed(m.mae)+'눈금';
+      tr.insertCell().textContent=m.hits+'/'+m.count;
+      return tr;
+    }));
+    worst=row.stop;
+    for(let j=row.stop;j<model.path.length;j++){
+      if(Math.abs(model.path[j]-d.values[j])===model.peak){worst=j;break}
+    }
+    const note=policy==='fixed'?'원본 높이를 쓰지 않고 평균한 선입니다.':
+      policy==='locked'?'마지막에만 반올림할 때 앞 절반에서 구한 비중을 유지했습니다.':
+      '각 방식에 맞게 앞 절반에서 비중을 다시 골랐습니다.';
+    el('error').textContent=note+' '+axis.dates[row.stop]+'부터 음영 구간의 최대 오차는 '+model.peak+'눈금입니다.';
+    el('legend').textContent=policy==='fixed'?'과거 종가 평균선':'앞 절반에 맞춘 선';
+  }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const stageRow=fit.value==='stages'?stagesData.find(r=>r.year===d.year):null;
+    const staged=stageRow?.cases[stage+el('policy').value];
     const lags=lagsData.find(r=>r.year===d.year);
     const moves=amplitudeData.find(r=>r.year===d.year).cases;
     const all={sign:lags.cases,price:{},log:{}};
@@ -102,7 +136,7 @@
     const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
-    const generated=vote||aligned||price||fit.value==='lagdirect';
+    const generated=vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -111,7 +145,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -129,8 +163,8 @@
     const x=a=>L+(R-L)*(a-lo)/size,y=a=>B-(B-12)*(a-min)/(max-min);
     const point=(a,b)=>x(a).toFixed(2)+','+y(b).toFixed(2);
     let svg='';
-    const boundary=lag?lags.stop:t.limit;
-    if((lag||['prefix','partial'].includes(fit.value))&&hi>=boundary){
+    const boundary=stageRow?.stop??(lag?lags.stop:t.limit);
+    if((staged||lag||['prefix','partial'].includes(fit.value))&&hi>=boundary){
       const start=x(Math.max(lo,boundary-.5));
       svg+='<rect x="'+start+'" y="5" width="'+(R-start)+'" height="'+(B-5)+'" fill="#fff3df"/>';
     }
@@ -165,7 +199,8 @@
     el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
     el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').hidden=!!(inverse||vote||lag);
+    el('toggle').hidden=!!(inverse||vote||lag||staged);
+    el('stages').hidden=el('stage-results').hidden=!staged;
     el('lags').hidden=!lag;
     el('kind').hidden=!lag;
     el('toggle').textContent=generated?'그림에서 복원':'과거 가격에서 생성';
@@ -174,7 +209,9 @@
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(lag){
+    if(staged){
+      showStages(stageRow,staged,d,axis);
+    }else if(lag){
       showLags(lags,lag,axis,all);
     }else if(inverse||vote){
       showVotes(vote,inverse,i,axis,d);
@@ -220,6 +257,9 @@
     draw();
   }
   year.onchange=select;
+  el('policy').onchange=draw;
+  for(const button of stageButtons)button.onclick=()=>{stage=button.dataset.stage;draw()};
+  el('stage-worst').onclick=()=>{at.value=worst;zoom.value='1';draw();chart.scrollIntoView({block:'center'})};
   fit.onchange=zoom.onchange=at.oninput=draw;
   el('prev').onclick=()=>{at.stepDown();draw()};
   el('next').onclick=()=>{at.stepUp();draw()};
@@ -242,7 +282,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#amplitude'||location.hash==='#lags'){
+    if(location.hash==='#stages')fit.value='stages';
+    else if(location.hash==='#amplitude'||location.hash==='#lags'){
       kind=location.hash==='#amplitude'?'price':'sign';
       fit.value='lagselected';
     }
@@ -256,7 +297,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

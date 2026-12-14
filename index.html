@@ -46,6 +46,7 @@
 <script defer src="rounding-data.js"></script>
 <script defer src="lags-data.js"></script>
 <script defer src="amplitude-data.js"></script>
+<script defer src="stages-data.js"></script>
 <script defer src="analog-data.js"></script>
 <script defer src="triples-data.js"></script>
 <script defer src="mixture-data.js"></script>
@@ -135,13 +136,14 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
+    <h2 id="tr-title"><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
+      <option value="stages">반올림 순서 비교</option>
       <optgroup label="연도 비중과 변동 폭 검증"><option value="lagselected">앞 절반에서 연도와 비중 선택</option><option value="lagequal">동일 비중 · 배율과 높이 맞춤</option><option value="lagdirect">변동 폭 평균 · 높이 조정 없음</option><option value="lagtransfer">2023년 비중을 2026년에 적용</option></optgroup>
       <optgroup label="공개 그림에서 복원"><option value="step" selected>한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
       <optgroup label="정수 눈금과 반올림"><option value="round5">그림에서 역산 · 5칸 평균</option><option value="round10">그림에서 역산 · 10칸 평균</option><option value="round20">그림에서 역산 · 20칸 평균</option><option value="five">종가로 생성 · 5개 연도</option><option value="ten">종가로 생성 · 10개 연도</option></optgroup>
@@ -150,6 +152,20 @@
       <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
     </select></label>
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
+  </div>
+  <div id="tr-stages" hidden>
+    <label>연도별 비중<select id="tr-policy">
+      <option value="locked">앞 절반에서 고른 비중 유지</option>
+      <option value="refit">방식마다 앞 절반에서 다시 선택</option>
+      <option value="fixed">모든 해 동일 비중 · 원본 높이 미사용</option>
+    </select></label>
+    <div class="tr-jump" role="group" aria-label="반올림 위치">
+      <button type="button" data-stage="last">마지막만</button>
+      <button type="button" data-stage="change">연도별 변화량</button>
+      <button type="button" data-stage="height">연도별 높이</button>
+      <button type="button" data-stage="step">합성 후 변화량</button>
+    </div>
+    <p id="tr-stage-note"></p>
   </div>
   <div id="tr-kind" hidden>
     <div class="tr-jump" role="group" aria-label="연도별 입력 방식">
@@ -174,6 +190,16 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-stage-results" hidden>
+    <table>
+      <caption>뒤 절반의 정수 눈금 비교</caption>
+      <thead><tr><th scope="col">반올림 위치</th><th scope="col">평균 오차</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-stage-rows"></tbody>
+    </table>
+    <p>평균 오차는 표시된 높이와 복원 높이의 차이를 절댓값으로 평균했습니다. 방향은 겹치지 않는 5칸 단위로 비교했습니다.</p>
+    <div class="tr-jump"><button id="tr-stage-worst" type="button">가장 크게 어긋난 날 보기</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/stages.md">반올림 순서와 오차 하한 검증 ↗</a>
+  </div>
   <div id="tr-lags" hidden>
     <strong id="tr-lag-score"></strong>
     <p id="tr-lag-base"></p>
