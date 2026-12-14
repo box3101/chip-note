@@ -35,6 +35,7 @@
 <script defer src="steps.js"></script>
 <script defer src="match.js"></script>
 <script defer src="oil-lead.js"></script>
+<script defer src="oil-flow.js"></script>
 <link rel="stylesheet" href="oil-lead.css">
 <script defer src="annual.js?v=4"></script>
 </head><body>
@@ -664,6 +665,33 @@
     <p>전체 기간 하이닉스는 2주와 4주 뒤의 수급 분류가 25건 모두 같았어요. 2주 뒤 순매수 10건 중 9건은 이미 첫 급락일보다 올랐고, 2주 차 진입 시가에서 4주 차 진입 시가까지 오른 건 6건이에요. 두 결과는 같은 급락을 사용해요.</p>
     <a href="https://github.com/box3101/chip-note/blob/main/method/flow.md">시기별 검증과 데이터 한계 ↗</a>
   </section>
+  <section id="oil-flow" class="box macro" aria-labelledby="of-title">
+    <h2 id="of-title">첫 급락 뒤 기관이 살 때, 유가도 돌아섰을까?</h2>
+    <p>13주간 10% 이상 처음 하락한 뒤 4주를 기다렸습니다. 전날까지 20거래일 기관 수급을 보고 다음 거래일 시가부터 63번째 거래일 종가까지 비교했습니다.</p>
+    <p id="of-load" role="status">시장 조건과 수급을 대조하고 있습니다.</p>
+    <div id="of-body" hidden>
+      <div class="of-controls">
+        <label>대상<select id="of-stock"></select></label>
+        <label>기관 수급<select id="of-buy"><option value="0">순매수</option><option value="1">순매수 아님</option></select></label>
+        <label>추가 조건<select id="of-filter"><option value="oil">WTI 저점</option><option value="macro">거시 변수 하락</option><option value="turn">주가 돌파</option><option value="combo">세 조건 모두</option></select></label>
+        <label>미국 자료 시차<select id="of-lag"><option value="0">7일</option><option value="1">14일</option></select></label>
+      </div>
+      <p id="of-rule"></p>
+      <div aria-live="polite">
+        <div id="of-rows"></div>
+        <p id="of-note"></p>
+      </div>
+      <details id="of-cases">
+        <summary>판단일별 조건과 손익 보기</summary>
+        <p>유가·금리·금은 당시 확인 가능한 4주 변화입니다. ↓는 하락, –는 보합 또는 상승입니다. 저점은 2주 뒤 확인한 최근 WTI 저점 후보일입니다.</p>
+        <table><thead><tr><th>판단일<br>WTI 저점</th><th>유가·금리·금<br>주가 돌파</th><th>63일 수익률<br>추가 하락</th><th>추가<br>조건</th></tr></thead><tbody id="of-events"></tbody></table>
+      </details>
+      <details><summary>추가 하락과 회복 기간</summary><div id="of-risk"></div></details>
+      <details><summary>매년 다시 예측한 방향 적중 수</summary><p id="of-walk"></p></details>
+      <p>기관과 WTI 저점이 겹친 하이닉스 6건은 모두 올랐습니다. 하지만 유가 조건으로 걸러진 4건에도 상승이 3건 있었습니다. 표본이 작고 같은 급락이 여러 종목에 겹칩니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+    </div>
+  </section>
   <section aria-labelledby="macro-h" class="box macro">
     <h2 id="macro-h">코스피와 함께 볼 세 변수</h2>
     <p>각각 마지막 관측일과 4주 전을 비교했어요. 위 수급 분류에는 반영하지 않았어요.</p>
@@ -1070,7 +1098,7 @@
       <p>국내 고점과 저점은 앞뒤 8주를 포함한 17주의 최고·최저 주간 종가입니다. 같은 값이면 첫 주를 택합니다. 비교 구간 마지막 주에서 8주가 더 지나야 채점합니다. 연속된 유가 후보가 같은 국내 변곡점을 가리킬 수 있습니다.</p>
       <p>주간 표시는 금요일 기준이며 휴장 시 직전 종가를 사용합니다. 국내 종가는 2026년 12월 11일 주, 미국 자료는 12월 4일 주까지입니다. 세부 기간과 조건은 칩노트의 검증 가설입니다. 여러 시장과 기간을 함께 비교해 우연히 좋은 결과가 나올 수 있습니다.</p>
     </details>
-    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-lead.md">검증 보고서와 실패 사례 ↗</a><a href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm">미국 EIA 원자료 ↗</a></div>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-lead.md">검증 보고서와 실패 사례 ↗</a><a href="#oil-flow">기관 순매수와 함께 보기 ↑</a><a href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm">미국 EIA 원자료 ↗</a></div>
   </div>
 </article>
 <h3 class="ol-monthly">월평균 WTI와 반도체 주가 비교</h3>

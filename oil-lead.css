@@ -1,4 +1,32 @@
 #oil-lead{scroll-margin-top:16px}
+#oil-flow{scroll-margin-top:16px}
+#oil-flow p{margin:8px 0}
+.of-controls,#of-rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.of-controls label{color:var(--dim);font-size:13px}
+.of-controls select{display:block;margin-top:4px;width:100%;min-width:0}
+#of-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+#of-rows>div{background:#f2f6fc;border-radius:9px;padding:16px}
+#of-rows>div:first-child{background:#eaf7f5;color:#076860}
+#of-rows h3{font-size:14px;margin-bottom:4px}
+#of-rows b{font-size:22px}
+#of-rows p{margin:3px 0}
+.of-bar{height:6px;border-radius:4px;overflow:hidden;background:#dce4ee;margin:8px 0 12px}
+.of-bar span{display:block;height:100%;background:#64799a}
+#of-rows>div:first-child span{background:#098474}
+#oil-flow details{padding:9px 0;border-top:1px solid var(--line)}
+#oil-flow summary{cursor:pointer;font-weight:650;font-size:14px}
+#of-cases table{width:100%;border-collapse:collapse;font-size:14px}
+#of-cases :is(td,th){border-bottom:1px solid var(--line);padding:8px 0;text-align:center;white-space:normal}
+#of-cases small{font-size:inherit;color:var(--dim)}
+@media(max-width:640px){
+ .of-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .of-controls select{padding:5px}
+ #of-rows{gap:6px}
+ #of-rows>div{padding:10px 7px}
+ #of-rows b{font-size:16px}
+ #of-rows h3,#of-rows p{font-size:12px}
+ #of-cases table{font-size:11px;letter-spacing:-.04em}
+}
 #oil-lead [hidden]{display:none}
 #oil-lead h3,.ol-monthly{color:#17385e;font-size:17px;line-height:1.55}
 .ol-monthly{margin:26px 0 10px}

@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [급락 뒤 기관 순매수와 WTI 저점](https://box3101.github.io/chip-note/#oil-flow)에서 SK하이닉스 10건의 당시 조건을 확인하고, [추가 191종목에서 시장 반등과 종목 차이를 나눈 결과](method/oil-flow.md)를 비교합니다.
 - [유가와 변곡점](https://box3101.github.io/chip-note/#oil-lead)에서 WTI 고점·저점 이후 6~10주, 13~26주, 달력상 3~6개월을 비교합니다. [국내 3개 시장 검증](method/oil-lead.md)에 금리·금을 더한 방향 예측과 하락·회복 사례를 정리했습니다.
 - [시장 조건으로 과거 연도 선택](https://box3101.github.io/chip-note/#match)에서 가격만으로 고른 다섯 해와 금리·WTI·산업생산·대통령 임기를 반영한 다섯 해를 비교합니다. [23년 검증과 2월 중순 사례](method/match.md)에 당시 발표 자료와 개정치의 차이를 기록했습니다.
 - [다우 자연주기선 두 해 비교](https://box3101.github.io/chip-note/#steps)에서 2023년과 2026년의 공개선에 같은 계산법을 적용합니다. 참조 연도·등락 누계·파동 설정을 바꾸고 [108개 조합의 재현성과 실제 방향 적중](method/steps.md)을 확인할 수 있습니다.
