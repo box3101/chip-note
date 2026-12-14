@@ -31,7 +31,8 @@
 <script defer src="exit.js"></script>
 <script defer src="continuation.js"></script>
 <script defer src="phase.js"></script>
-<script defer src="annual.js"></script>
+<script defer src="annual-vote.js"></script>
+<script defer src="annual.js?v=2"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -114,15 +115,26 @@
       </div>
     </div>
     <p id="yr-intro"></p>
+    <div id="yr-feb" hidden></div>
+    <p id="yr-archive" hidden></p>
     <div id="yr-key"><span id="yr-reference">공개선 측정값</span><span id="yr-calc"></span><span id="yr-actual">실제 주간 종가</span></div>
     <div id="yr-plot" role="img" aria-label="주별 예상선과 관측된 종가의 표준화 경로"></div>
     <input type="range" id="yr-week" aria-label="연간 차트에서 주 선택" min="0" max="51" value="0">
     <output id="yr-point" for="yr-week"></output>
+    <section id="yr-compare" hidden>
+      <h3>4주씩 비교 · 두 선의 방향</h3>
+      <div id="yr-blocks"></div>
+      <p id="yr-focus" aria-live="polite"></p>
+    </section>
     <p>각 선의 평균을 0, 표준편차를 1로 맞춰 모양을 비교합니다. 높이는 목표가나 수익률을 뜻하지 않습니다. 금요일이 휴장이면 직전 종가를 씁니다.</p>
     <div id="yr-scores"></div>
     <p id="yr-result"></p>
     <p id="yr-method"></p>
+    <button type="button" id="yr-winner" hidden></button>
     <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+      <a href="#annual-vote">연초~2월 중순 비교</a>
+      <a href="#natural23">2023년 자연주기선</a>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/committee.md">두 선과 4주 검증 ↗</a>
       <a id="yr-source" href="https://ireallytrade.com/forecasts/">공개 원본 ↗</a>
       <a href="#phase">단기 주기선 비교 ↓</a>
     </div>

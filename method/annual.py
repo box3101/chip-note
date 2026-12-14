@@ -21,11 +21,14 @@ KEYS = ["annual","fast","mid","4","5","10","q","B"]
 FILES = {"Natural-2026.png":"bc87102ff220aa3370c47f2497cde22a6b8b6101ba7544ea25c161a34a0e6358",
          "Chart-155-2026.png":"548d9f3bc0d0de398fffe38511ce37df4150bfaf529a952a83761150f27cfe7c"}
 URLS = {name:"https://ireallytrade.com/resources/images/forecastimages/"+name for name in FILES}
+FILES["sp23.png"]="a639f46b942890efd9465848c0a5ad91a2f2bc6a00c2612461c0fe2762f54ec1"
+URLS["sp23.png"]="https://assets.st-note.com/img/1706408405992-eEdatUPV5K.png?width=1200"
 for name in ("long.raw","dow.raw"):
     URLS[name] = SOURCES[name]
-for ticker in ("^DJI","NVDA"):
+for ticker in ("^DJI","NVDA","^GSPC"):
+    start = 475804800 if ticker=="^GSPC" else 915148800
     URLS["year-"+ticker.strip("^")+".json"] = ("https://query1.finance.yahoo.com/v8/finance/chart/"+
-        quote(ticker,safe="")+"?period1=915148800&period2=1797206400&interval=1d")
+        quote(ticker,safe="")+f"?period1={start}&period2=1797206400&interval=1d")
 
 
 def download(root):
@@ -90,13 +93,16 @@ def capture(root,grid,threshold=50,shift=0):
 
 def series(root,code):
     raw = json.loads((root/f"year-{code}.json").read_bytes())["chart"]["result"][0]
-    assert raw["meta"]["symbol"]==("^DJI" if code=="DJI" else code)
+    assert raw["meta"]["symbol"]==(code if code=="NVDA" else "^"+code)
     idx = pd.DatetimeIndex([datetime.fromtimestamp(t,timezone.utc).date() for t in raw["timestamp"]])
     bars = pd.DataFrame(raw["indicators"]["quote"][0],index=idx).loc[:"2026-12-11"]
     p = bars.close
     if code=="DJI":
         old = pd.read_csv(root/"dow.raw",parse_dates=[0],index_col=0).iloc[:,0]
         p = pd.concat([old.loc[:"1998"],p])
+    elif code=="GSPC":
+        p = p.loc["1985-01-29":]
+        assert day(p.index[0])=="1985-01-29" and round(p.iloc[-1],2)==7066.17
     else:
         last = bars.loc["2025-12-22":"2025-12-24"]
         marks = [last.open.iloc[0],last.high.max(),last.low.min(),last.close.iloc[-1]]
@@ -208,6 +214,36 @@ def fit(x,y):
     raise AssertionError("no nonnegative solution")
 
 
+def archive23(root,outlook,weights):
+    r,g,b = pixels(root,"sp23.png")
+    dark = np.maximum.reduce([r,g,b])<100
+    def columns(days):
+        return np.rint(89+1086*days/260).astype(int)
+    def normalize(v):
+        return np.round((v-np.mean(v))/np.std(v),9).tolist()
+    def bars(shift):
+        xs = columns(4+shift+5*np.arange(49))
+        y = [-np.median(np.where(dark[22:610,x-2:x+3])[0]) if dark[22:610,x-2:x+3].any()
+             else np.nan for x in xs]
+        valid = np.isfinite(y)
+        assert valid.sum()>=46
+        return normalize(np.interp(xs,xs[valid],np.array(y)[valid]))
+    black = [bars(j) for j in (-1,0,1)]
+    def trace(threshold):
+        mask = b-np.maximum(r,g)>threshold
+        return normalize([-np.median(np.flatnonzero(mask[25:605,x])) for x in columns(4+5*np.arange(52))])
+    y,alt = trace(50),trace(100)
+    compare = {}
+    for market in outlook:
+        if market["code"] not in ("DJI","GSPC"):
+            continue
+        row = next(t for t in market["rows"] if t["year"]==2023)
+        compare[market["code"]] = dict(black=[stats(v,row["actual"][:49]) for v in black],
+            actual=stats(y,row["actual"]),models={k:stats(y,v) for k,v in row["paths"].items()},
+            transfer=stats(y,design(row)@weights))
+    return dict(black=black,trace=y,alternate=alt,noise=stats(y,alt),compare=compare)
+
+
 def build(root,check):
     grid = pd.date_range("2026-01-01","2026-12-31",freq="W-FRI")
     traces = capture(root,grid)
@@ -221,10 +257,12 @@ def build(root,check):
     sox = pd.Series(dict(sox_prices(root,False)))
     sox.index = pd.to_datetime(sox.index)
     markets["SOX"] = sox
+    markets["GSPC"] = series(root,"GSPC")
     outlook = []
     for code,name in [("KOSPI","코스피"),("005930","삼성전자"),("000660","SK하이닉스"),
-                      ("SOX","미국 SOX"),("DJI","다우"),("NVDA","엔비디아")]:
-        outlook.append(dict(name=name,code=code,rows=list(replay(markets[code],2016,2027,"12-11",check))))
+                      ("SOX","미국 SOX"),("DJI","다우"),("NVDA","엔비디아"),("GSPC","S&P 500")]:
+        first = 1998 if code in ("DJI","GSPC") else 2016
+        outlook.append(dict(name=name,code=code,rows=list(replay(markets[code],first,2027,"12-11",check))))
     mapped = [0,1,1]
     inputs = [design(assets[i]) for i in mapped]
     lines = []
@@ -242,7 +280,8 @@ def build(root,check):
                           hold={k:stats(y[26:],v[26:]) for k,v in a["paths"].items()},
                           fit=stats(y[:26],pred[:26]),valid=stats(y[26:],pred[26:]),
                           transfer=[stats(z[26:],(m@weights)[26:]) for z,m in zip(traces,inputs)]))
-    return dict(keys=KEYS,dates=[day(t) for t in grid],assets=assets,lines=lines,outlook=outlook)
+    return dict(keys=KEYS,dates=[day(t) for t in grid],assets=assets,lines=lines,outlook=outlook,
+                archive=archive23(root,outlook,lines[0]["weights"]))
 
 
 if __name__=="__main__":

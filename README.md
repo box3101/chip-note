@@ -6,7 +6,8 @@
 
 ## 화면과 분석
 
-- [연간 예상 차트](https://box3101.github.io/chip-note/#annual)에서 윌리엄스의 2026년 다우·엔비디아 공개선과 실제 종가를 비교합니다. 6개 시장의 2016~2025년 재현과 2027년 실험에는 [별도로 검증한 8가지 계산법](method/annual.md)을 사용합니다.
+- [연초에서 2월 중순까지](https://box3101.github.io/chip-note/#annual-vote) 두 연간 평균선의 방향을 확인하고, 4주 단위로 비교합니다. [2023년 자연주기선](https://box3101.github.io/chip-note/#natural23)의 지수 판독과 [다우·S&P 500의 22년 검증](method/committee.md)을 함께 볼 수 있습니다.
+- [연간 예상 차트](https://box3101.github.io/chip-note/#annual)에서 윌리엄스의 2026년 다우·엔비디아 공개선과 실제 종가를 비교합니다. 7개 시장의 2016~2025년 재현과 2027년 실험에는 [별도로 검증한 8가지 계산법](method/annual.md)을 사용합니다.
 - [예상선 선택과 보류](https://box3101.github.io/chip-note/#selection)에서 직전 16구간의 성적과 시장 여건을 확인합니다. [같은 시점에서 비교한 결과](method/selection.md)에 63거래일과 2월 중순에 맞춘 41·43거래일 검증을 나눠 기록했습니다.
 
 - [예상선 비교](https://box3101.github.io/chip-note/#phase)에서 기준일을 바꾸며 고정 B식과 종목별 합성파, 달력 평균을 비교합니다. [공개 그림의 이동 일수와 예측력 검증](method/phase.md)에 133가지 변위와 63개 시작 일정 결과를 기록했습니다.

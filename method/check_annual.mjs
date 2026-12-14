@@ -72,31 +72,33 @@ for(const r of lines){
     check(other.trace.slice(26),cross.slice(26),r.transfer[i]);
   }
 }
-assert.equal(outlook?.length,6,'six forward charts');
+assert.equal(outlook?.length,7,'include S&P 500');
+assert.equal(outlook.at(-1).code,'GSPC');
 function tally(study,k){
   const up=r=>r.actual.at(-1)>r.actual[0];
   return [study.filter(up).length,study.filter(t=>t.calls[k][0]===up(t)).length,
     study.reduce((s,t)=>s+t.calls[k][2],0),study.reduce((s,t)=>s+diff(t.actual).filter(v=>v>0).length,0)];
 }
 for(const market of outlook){
-  assert.equal(market.rows.length,11);
+  const long=['DJI','GSPC'].includes(market.code),first=long?1998:2016;
+  assert.equal(market.rows.length,2026-first+1);
   for(const [i,r] of market.rows.entries()){
-    assert.equal(r.year,i<10?2016+i:2027);
+    assert.equal(r.year,i<market.rows.length-1?first+i:2027);
     assert.equal(r.cut,(r.year-1)+'-12-11');
     assert.ok(r.lastWeek<=r.cut&&r.years.every(y=>y<r.year));
     assert.ok(r.dates.every((d,j)=>d.startsWith(String(r.year))&&new Date(d).getUTCDay()===5&&
       (!j||Date.parse(d)-Date.parse(r.dates[j-1])===604800000)));
-    assert.equal(r.actual.length,i<10?r.dates.length:0);
+    assert.equal(r.actual.length,r.year<2026?r.dates.length:0);
     for(const k of keys){
       const v=r.paths[k];
       assert.ok(v.length===r.dates.length&&v.every(Number.isFinite));
-      if(i<10){
+      if(r.year<2026){
         assert.equal(r.calls[k][0],v.at(-1)>v[0]);
         near(r.calls[k][1],corr(detrend(v),detrend(r.actual)));
         assert.equal(r.calls[k][2],diff(v).filter((x,j)=>(x>0)===(r.actual[j+1]>r.actual[j])).length);
       }
     }
   }
-  console.log(market.name,'always,10y,weekly,weekly always',tally(market.rows.slice(0,10),'10'));
+  console.log(market.name,'always,10y,weekly,weekly always',tally(market.rows.slice(-11,-1),'10'));
 }
-console.log('OK: 3 traces, 8 models, weights, holdouts, transfers, 86 replays and six 2027 experiments');
+console.log('OK: 3 traces, 8 models, weights, holdouts, transfers, 132 replays and seven 2027 experiments');
