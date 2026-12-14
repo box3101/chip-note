@@ -38,6 +38,8 @@
 <script defer src="oil-flow.js"></script>
 <script defer src="conviction.js"></script>
 <script defer src="watch.js"></script>
+<script defer src="entry.js"></script>
+<link rel="stylesheet" href="entry.css">
 <link rel="stylesheet" href="conviction.css">
 <link rel="stylesheet" href="oil-lead.css">
 <script defer src="annual.js?v=4"></script>
@@ -726,7 +728,43 @@
       <p id="wl-count"></p>
       <div id="wl-list"></div>
       <p>회사명을 누르면 선별에 쓴 최신 공시를 볼 수 있습니다. 4분기는 연간에서 3분기 누적을 뺀 추정값입니다. 관측 자료는 2026년 8월 21일까지이며 현재 추천 목록으로 사용할 수 없습니다.</p>
-      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/watch.md">월말 선별과 실패 사례 ↗</a><a href="#conviction">기관 매수 강도와 실적 ↓</a></div>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/watch.md">월말 선별과 실패 사례 ↗</a><a href="#entry">급락 후 진입 시점 비교 ↓</a><a href="#conviction">기관 매수 강도와 실적 ↓</a></div>
+    </div>
+  </section>
+  <section id="entry" class="box macro" aria-labelledby="en-heading">
+    <h2 id="en-heading">첫 급락 뒤 몇 주를 기다릴까?</h2>
+    <p>직전 달 관심종목에서 급락한 237건 중 9개 시점을 모두 비교할 수 있는 213건을 추렸습니다. 주간 마감 후 판단하고 다음 종목 거래일 시가에 진입합니다.</p>
+    <p id="en-load" role="status">진입 시점별 결과를 불러오고 있습니다.</p>
+    <div id="en-body" hidden>
+      <div class="cv-controls">
+        <label>진입 기준<select id="en-rule"></select></label>
+        <label>첫 급락 시기<select id="en-era"><option value="all">2017~2026</option><option value="early">2017~2021</option><option value="late">2022년 이후</option><option value="omit">2020년 제외</option></select></label>
+        <label>청산 기준<select id="en-hold"><option value="r63">각각 63일 보유</option><option value="common">같은 날 청산</option></select></label>
+      </div>
+      <h3>대기 기간별 평균 수익률</h3>
+      <p id="en-hint"></p>
+      <div id="en-bars" role="group" aria-label="해당 주에 조건 없이 진입한 평균 수익률"></div>
+      <div aria-live="polite">
+        <h3 id="en-title"></h3>
+        <div id="en-result"></div>
+        <p id="en-cash"></p>
+        <p id="en-compare"></p>
+      </div>
+      <details id="en-exits"><summary>63일 보유와 조기 청산 비교</summary><div id="en-exit-table"></div><p id="en-risk"></p></details>
+      <details><summary>공포·기관·돌파·주기선 판정법</summary>
+        <p>공포는 급락일부터 판단일까지 Williams VIX Fix가 직전 252거래일의 상위 5%에 한 번이라도 도달한 경우입니다. 최근 22거래일 최고 종가에서 오늘 저가까지 하락률을 씁니다.</p>
+        <p>기관은 전날까지 20거래일 순매수 수량이 양수, 돌파는 이번 주 종가가 직전 두 주 종가보다 높은 상태입니다. 주기선은 칩노트 B식의 63거래일 뒤 값이 판단일보다 높을 때입니다. 미확인은 충족으로 세지 않습니다.</p>
+      </details>
+      <h3>진입한 사례 · 손실이 큰 순서</h3>
+      <select id="en-case" aria-label="첫 급락일과 종목별 수익률"></select>
+      <div id="en-detail" aria-live="polite"></div>
+      <details id="en-history">
+        <summary>이 사례의 9개 진입 시점 비교</summary>
+        <p>공포·기관·돌파·주기선 순으로 표시합니다. ○ 충족, × 미충족, ? 자료 부족입니다. 가격은 다음 거래일 시가이며 위에서 고른 청산 기준을 적용합니다.</p>
+        <table><thead><tr><th>판단일</th><th>네 조건</th><th>시가(원)</th><th>수익률</th></tr></thead><tbody id="en-days"></tbody></table>
+      </details>
+      <p>2026년 8월 21일까지의 과거 자료입니다. 사례별 기간이 겹치며 비용과 배당은 제외했습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/entry.md">시점별 검증과 실패 사례 ↗</a><a href="#watch">월말 관심종목 ↑</a></div>
     </div>
   </section>
   <section id="conviction" class="box macro" aria-labelledby="cv-heading">

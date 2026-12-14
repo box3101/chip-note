@@ -76,11 +76,16 @@ def charts(root,download,groups,market):
     return out
 
 
+def vix_fix(p):
+    fix = 100*(1-p.low/p.close.rolling(R["fearLength"]).max())
+    threshold = fix.shift().rolling(R["fearHistory"]).quantile(R["fearPercentile"]/100)
+    return fix, threshold
+
+
 def signals(p):
     # A short week is used only once Friday is reached, never mid-week.
     daily,weekly = indicator(p),indicator(weekly_bars(p))
-    fix = 100*(1-p.low/p.close.rolling(R["fearLength"]).max())
-    threshold = fix.shift().rolling(R["fearHistory"]).quantile(R["fearPercentile"]/100)
+    fix,threshold = vix_fix(p)
     return daily,weekly,fix,threshold
 
 

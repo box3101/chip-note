@@ -1,10 +1,10 @@
-:is(#conviction,#watch){scroll-margin-top:115px}
-:is(#conviction,#watch) p{margin:8px 0}
-:is(#conviction,#watch) label{display:block;color:var(--dim);font-size:13px}
-:is(#conviction,#watch) select{display:block;margin-top:4px;min-width:0;width:100%;text-overflow:ellipsis}
-:is(#conviction,#watch) details{border-top:1px solid var(--line);padding:9px 0}
-:is(#conviction,#watch) summary{font-size:14px;cursor:pointer;font-weight:650}
-:is(#conviction,#watch) h3{margin:14px 0 8px}
+:is(#conviction,#watch,#entry){scroll-margin-top:115px}
+:is(#conviction,#watch,#entry) p{margin:8px 0}
+:is(#conviction,#watch,#entry) label{display:block;color:var(--dim);font-size:13px}
+:is(#conviction,#watch,#entry) select{display:block;margin-top:4px;min-width:0;width:100%;text-overflow:ellipsis}
+:is(#conviction,#watch,#entry) details{border-top:1px solid var(--line);padding:9px 0}
+:is(#conviction,#watch,#entry) summary{font-size:14px;cursor:pointer;font-weight:650}
+:is(#conviction,#watch,#entry) h3{margin:14px 0 8px}
 .cv-controls,:is(#cv-table,#wl-results){display:grid;gap:12px;margin:14px 0}
 .cv-controls{grid-template-columns:1.6fr 1fr 1fr}
 :is(#cv-table,#wl-results){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -16,8 +16,8 @@
 .cv-track>div{height:100%}
 .cv-gain{background:#138174}
 .cv-loss{background:#bd6347}
-:is(#cv-detail,#wl-detail){margin-top:10px;padding:14px;border-radius:9px;background:#f4f7fc}
-:is(#cv-detail,#wl-detail) p{margin:3px 0}
+:is(#cv-detail,#wl-detail,#en-detail){margin-top:10px;padding:14px;border-radius:9px;background:#f4f7fc}
+:is(#cv-detail,#wl-detail,#en-detail) p{margin:3px 0}
 @media(max-width:640px){
  .cv-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .cv-controls label:first-child{grid-column:1/-1}
@@ -26,7 +26,7 @@
  :is(#cv-table,#wl-results) h3,:is(#cv-table,#wl-results) p,.cv-row{font-size:12px}
  .cv-row{display:grid}
  .cv-row b{font-size:13px}
- :is(#cv-detail,#wl-detail) p{font-size:13px}
+ :is(#cv-detail,#wl-detail,#en-detail) p{font-size:13px}
 }
 #wl-list{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:9px}
 #wl-list table{border-collapse:collapse;width:100%;font-size:13px}

@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [첫 급락 후 진입 시점](https://box3101.github.io/chip-note/#entry)에서 같은 213건을 0~8주 대기와 공포·기관·돌파·주기선 기준으로 비교합니다. [연도별 선택과 실패 사례](method/entry.md)에 공통 청산일과 두 조기 매도 규칙을 함께 기록했습니다.
 - [급락 전 월별 관심종목](https://box3101.github.io/chip-note/#watch)에서 116개월의 실적 선별 명단을 확인합니다. [191종목의 급락과 기존 8종목 대조](method/watch.md)에 기관 수급, 200일선, 가격 반전과 10% 하락 후 청산 결과를 정리했습니다.
 - [기관 순매수 후 큰 상승](https://box3101.github.io/chip-note/#conviction)에서 666건의 기관 매수 강도·주체·거래량·업종 ETF·영업이익을 비교합니다. [11개 조건별 검증](method/conviction.md)에 63거래일 성과와 연도별 예측 오차를 정리했습니다.
 - [급락 뒤 기관 순매수와 WTI 저점](https://box3101.github.io/chip-note/#oil-flow)에서 SK하이닉스 10건의 당시 조건을 확인하고, [추가 191종목에서 시장 반등과 종목 차이를 나눈 결과](method/oil-flow.md)를 비교합니다.
