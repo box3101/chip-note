@@ -26,6 +26,7 @@
 <script defer src="paunch-data.js"></script><script defer src="paunch.js"></script>
 <script defer src="money-data.js"></script><script defer src="money.js"></script>
 <script defer src="four.js"></script>
+<script defer src="memory-data.js"></script><script defer src="memory.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -95,6 +96,34 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="memory" class="paper research-panel">
+  <summary>반도체 급락과 매집 · 첫 10일에 알 수 있었던 것</summary>
+  <div class="fc-top"><h2>기관 매수를 얼마나 기다려야 했을까?</h2>
+    <select id="mem-stock" aria-label="첫 급락 연구 대상">
+      <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="extra">추가 191종목</option>
+    </select>
+  </div>
+  <p>13주간 10% 이상 처음 하락한 주의 마지막 거래일이 기준이에요. 이후 기관 순매매 수량을 모아 하루 더 기다리고 다음 시가에 진입했어요. 각 칸은 63거래일 동안 상승한 횟수와 수익률 중앙값입니다.</p>
+  <div id="mem-table"></div>
+  <p id="mem-risk"></p>
+  <h2>첫 10일 순매수 후 청산일을 바꾸면</h2>
+  <div id="mem-exit"></div>
+  <p id="mem-caution"></p>
+  <section id="mem-sector">
+    <div class="fc-top"><h2>급락일에 보였던 업황</h2>
+      <select id="mem-filter" aria-label="메모리 업황 비교">
+        <option value="strong">마이크론이 SOX보다 강세</option><option value="stock">마이크론 재고 감소</option>
+        <option value="lighter">매출 대비 재고 감소</option><option value="dram">D램 가격 하락 폭 축소</option>
+        <option value="nand">낸드 가격 상승</option>
+      </select>
+    </div>
+    <p id="mem-note"></p>
+    <div id="mem-summary"></div>
+    <div class="fc-top"><label for="mem-event">급락일별 기록</label><select id="mem-event"></select></div>
+    <div id="mem-path" aria-live="polite"></div>
+  </section>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/memory.md">공시와 검증 결과 ↗</a><a href="#four">4주 뒤 매집 비교 ↓</a></div>
+</details>
 <details id="four" class="paper research-panel">
   <summary>급락 4주 뒤 기관 순매수 · 하이닉스와 191종목</summary>
   <div class="fc-top"><h2>하이닉스에서 보인 차이가 다른 종목에도 있을까?</h2>
