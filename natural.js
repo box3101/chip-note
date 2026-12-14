@@ -6,6 +6,8 @@
   const demo={main:'182일 EMA · 고정',second:'126일 EMA · 대조',bridge:'로그 추세 제거',
     price:'연초 대비 종가',past:'182일 EMA · 2009년 제외'};
   const periods={all:'전체 기간',ten:'최근 10년',digit:'끝자리 일치'};
+  const rippleRules={sign36:'등락 부호 · 36차',sign12:'등락 부호 · 12차',signBox:'등락 부호 · 5칸 평균',
+    log36:'로그 변화 · 36차',log12:'로그 변화 · 12차',logBox:'로그 변화 · 5칸 평균'};
   const driftRules={trend:'최근 55년 연간선 + 추세',base:'최근 55년 연간선',line:'추세 직선만',
     fitted:'원본 맞춤 · 배율과 추세',height:'원본 맞춤 · 높이 반올림',step:'원본 맞춤 · 변화 반올림'};
   const switches=[...el('switch').querySelectorAll('button')];
@@ -53,6 +55,37 @@
     el('reversals').textContent=row.year+'년 복원선의 방향 전환은 '+data.main.turns[0]+'회입니다. 직선과 12차 연간파를 합치면 한 주기 안에 최대 24회입니다. 각 높이에 ±1눈금 오차를 허용하면 최소 '+data.main.turns[1]+'회로 줄어듭니다.';
     el('limits').innerHTML=[4,12,24].map(k=>'<tr><th scope="row">'+k+'차</th>'+
       ['height','step'].map(s=>'<td>'+data.main.tests['calendar-'+k+'-'+s].toFixed(3)+'</td>').join('')+'</tr>').join('');
+    return overlay(row,c);
+  }
+  function showRipple(row,key){
+    const data=rippleData.find(a=>a.year===row.year),c=data.cases[key];
+    el('summary').textContent='5칸 변화 상관 '+c.five.toFixed(3)+' · 변곡점 '+c.hits+'/'+c.total+'개 일치';
+    el('note').textContent='과거 5개 해를 무작위로 고른 1,000회 중 '+c.random+'회가 이 선 이상의 변화 상관을 보였고, '+c.randomHits+'회가 변곡점을 '+c.hits+'개 이상 맞혔습니다. 두 그림 모두 이전 연구에서 본 자료입니다.';
+    el('years').textContent='계산선의 변곡점 '+c.generated+'개 중 '+(c.generated-c.hits)+'개는 원본과 짝이 없었습니다. 여섯 방식 모두 '+data.years.join('·')+'년의 종가를 사용했습니다.';
+    const offset=difference?5:0;
+    const points=data.turns.map(([j,type])=>{
+      const hit=c.pairs.find(p=>p[1]===j),kind=type===1?'고점':'저점';
+      const label=row.dates[j].slice(5)+' '+kind;
+      const detail=hit?'계산선 '+row.dates[hit[0]].slice(5)+' ('+(hit[0]===j?'같은 칸':Math.abs(hit[0]-j)+'칸 '+(hit[0]<j?'앞':'뒤'))+')':'앞뒤 5칸 안에 일치 없음';
+      const btn=document.createElement('button');
+      btn.type='button';btn.dataset.hit=String(!!hit);
+      btn.textContent=label+(hit?' ✓':'');
+      btn.setAttribute('aria-label',label+' · '+detail);
+      btn.onclick=()=>{el('pos').value=j-offset;draw()};
+      return {btn,at:j-offset,hit:hit?hit[0]-offset:null,label,detail};
+    });
+    el('points').replaceChildren(...points.map(p=>p.btn));
+    const x=i=>32+27*i,y=v=>12+78*(1-v);
+    const poly=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
+    const grid=[1,.5,0,-.5,-1].map(v=>'<path d="M28 '+y(v)+'H338" stroke="'+(v?'#dce4ed':'#91a2b7')+'"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('');
+    el('profile').innerHTML='<svg viewBox="0 0 348 196">'+grid+
+      data.profile.map((_,i)=>'<text x="'+x(i)+'" y="188" text-anchor="middle">'+(i+1)+'</text>').join('')+
+      '<polyline points="'+poly(data.profile)+'" fill="none" stroke="#2257c4" stroke-width="2"/>'+
+      '<polyline points="'+poly(c.typical.median)+'" fill="none" stroke="#d65312" stroke-width="2" stroke-dasharray="5 3"/></svg>';
+    el('distance').textContent='원본과 중앙값의 평균제곱근 차이는 '+c.typical.distance.toFixed(3)+'입니다. 별도 500개 중 '+c.typical.closer+'개가 원본보다 중앙값에 가까웠습니다. 차이가 작아도 변곡점 날짜가 일치한다는 뜻은 아닙니다.';
+    return {...overlay(row,c),points};
+  }
+  function overlay(row,c){
     const line=normalize(c.path),ref=normalize(row.ref);
     if(!difference)return {labels:row.dates,line,ref};
     const delta=a=>a.slice(5).map((v,i)=>v-a[i]);
@@ -67,6 +100,7 @@
     el('source').href=maker?'https://www.timingsolution.com/TS/Articles/patterned_cycles/'+key+'.gif':
       key==='2026'?'https://ireallytrade.com/resources/images/forecastimages/Natural-2026.png':'https://note.com/731_to/n/nc40a1ffc0f61';
     if(view==='drift')return showDrift(row,el('rule').value);
+    if(view==='ripple')return showRipple(row,el('rule').value);
     el('summary').textContent='높이 상관 '+c.score[0].toFixed(3)+' · '+(maker?'5일':'5칸')+' 변화 상관 '+c.score[1].toFixed(3);
     el('note').textContent=maker?(key==='p5'?'계산법을 정한 뒤 처음 대조한 제작사 그림입니다.':'계산법을 고를 때 참고한 제작사 그림입니다.')+
       ' 2009년 6월 25일까지의 다우 종가와 12차 배음을 사용했습니다.':
@@ -94,6 +128,19 @@
     if(ref)plot(ref,'#2257c4','none');
     plot(line,'#d65312',ref?'6 3':'none');
     const i=+el('pos').value;
+    if(series.points){
+      let note='원본의 고점·저점을 눌러 확인하세요. ✓는 앞뒤 5칸 안에 일치한 지점입니다.';
+      for(const point of series.points){
+        const active=point.at===i;
+        point.btn.setAttribute('aria-pressed',String(active));
+        if(!difference||active)svg+='<circle cx="'+x(point.at)+'" cy="'+y(ref[point.at])+'" r="'+(active?5:3)+'" fill="#2257c4" stroke="white"/>';
+        if(active){
+          note='원본 '+point.label+' · '+point.detail;
+          if(point.hit!==null)svg+='<circle cx="'+x(point.hit)+'" cy="'+y(line[point.hit])+'" r="6" fill="none" stroke="#d65312" stroke-width="2"/>';
+        }
+      }
+      el('match').textContent=note;
+    }
     svg+='<path d="M'+x(i)+' 6V'+(h-30)+'" stroke="#475974" stroke-dasharray="3 3"/>';
     svg+='<circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="4" fill="#d65312" stroke="white"/>';
     el('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'</svg>';
@@ -122,14 +169,16 @@
   function setView(next){
     view=next;
     difference=false;
-    el('bound').hidden=el('switch').hidden=next!=='drift';
+    el('bound').hidden=next!=='drift';
+    el('ripple').hidden=next!=='ripple';
+    el('switch').hidden=!['drift','ripple'].includes(next);
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.nc===next));
     el('input').hidden=next!=='make';
     el('compare').hidden=el('source').hidden=next==='make';
     if(next!=='make'){
       const choices=next==='demo'?['p5','p1','p3']:['2026','2023'];
       el('panel').replaceChildren(...choices.map(k=>new Option(names[k],k)));
-      options('rule',next==='demo'?demo:next==='drift'?driftRules:periods);
+      options('rule',{demo,drift:driftRules,ripple:rippleRules,dow:periods}[next]);
     }
     el('pos').value=0;
     update();
@@ -151,6 +200,7 @@
   for(const s of document.querySelectorAll('#natural select'))s.onchange=update;
   el('pos').oninput=draw;
   new ResizeObserver(draw).observe(el('chart'));
-  window.addEventListener('hashchange',()=>{if(location.hash==='#drift')setView('drift')});
-  setView(location.hash==='#drift'?'drift':'demo');
+  const linkedView=()=>({'#drift':'drift','#ripple':'ripple'})[location.hash];
+  window.addEventListener('hashchange',()=>{if(linkedView())setView(linkedView())});
+  setView(linkedView()||'demo');
 })();

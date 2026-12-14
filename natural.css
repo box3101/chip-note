@@ -6,7 +6,17 @@
 #natural p{margin:9px 0}
 #nc-tabs,#nc-key{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 #natural button[aria-pressed=true]{background:#214fc6;border-color:#214fc6;color:#fff}
-#drift{display:block;scroll-margin-top:180px}
+#drift,#ripple{display:block;scroll-margin-top:180px}
+#nc-ripple{margin:12px 0;font-size:14px;line-height:1.6}
+#nc-ripple a{color:#204cbe}
+#nc-ripple summary{cursor:pointer;font-weight:650}
+#nc-ripple details{padding:10px 0}
+#nc-profile svg{display:block;width:100%;max-width:540px;height:auto}
+#nc-profile text{font:11px system-ui;fill:#526379;stroke:none}
+#nc-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:5px}
+#nc-points button{font-size:13px;padding:4px}
+#nc-points button[data-hit=true]:not([aria-pressed=true]){background:#e0f4ee;color:#09624d;border-color:#9ad7c7}
+#natural #nc-match{font-weight:600;color:#1c3b6f}
 #nc-switch{display:flex;gap:6px}
 #nc-bound{margin:12px 0;color:#233956;font-size:14px;line-height:1.6}
 #nc-bound strong{display:block;padding:10px 12px;background:#f0f5ff;border-radius:8px}
@@ -30,6 +40,7 @@
 #natural #nc-source{color:#204cbe}
 @media(max-width:550px){
  #nc-tabs{display:grid;grid-template-columns:1fr 1fr}
+ #nc-tabs button:last-child{grid-column:1/-1}
  #natural .nc-pair#nc-compare{grid-template-columns:1fr}
  #nc-tabs button{flex:auto;padding:6px 4px;font-size:12px}
  #nc-val{width:100%}

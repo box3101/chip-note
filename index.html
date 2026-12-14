@@ -100,10 +100,12 @@
     <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/natural.md">계산과 검증 ↗</a>
   </div>
   <span id="drift"></span>
+  <span id="ripple"></span>
   <div id="nc-tabs" role="group" aria-label="자연주기선 작업">
     <button type="button" data-nc="demo">제작사 예시</button>
     <button type="button" data-nc="dow">윌리엄스 연간선</button>
     <button type="button" data-nc="drift">추세와 굴곡</button>
+    <button type="button" data-nc="ripple">단기파와 등락 누적</button>
     <button type="button" data-nc="make">종가로 만들기</button>
   </div>
   <div class="nc-pair" id="nc-compare">
@@ -126,6 +128,18 @@
   <div id="nc-key"><span id="nc-origin">그림 측정값</span><span id="nc-model">종가 계산선</span></div>
   <div id="nc-chart" role="img" aria-label="월별 자연주기선"></div>
   <label id="nc-track">날짜 확인 <input type="range" id="nc-pos" min="0" value="0"><output for="nc-pos" id="nc-val"></output></label>
+  <div id="nc-ripple" hidden>
+    <p id="nc-match" aria-live="polite"></p>
+    <div id="nc-points" role="group" aria-label="원본 고점과 저점으로 이동"></div>
+    <p id="nc-years"></p>
+    <details>
+      <summary>날짜와 별개로 굴곡 간격이 비슷한가요?</summary>
+      <p>한 칸 변화가 1~12칸 뒤의 변화와 얼마나 비슷한지 비교합니다. 파란 선은 원본, 주황 점선은 과거 5개 해를 무작위로 골라 만든 500개 선의 중앙값입니다.</p>
+      <div id="nc-profile" role="img" aria-label="시차별 자기상관 비교"></div>
+      <p id="nc-distance"></p>
+    </details>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/ripple.md">짧은 파동과 등락 누적 검증 ↗</a>
+  </div>
   <p id="nc-note"></p>
   <p id="nc-units">각 선의 최저·최고를 0과 100으로 표시합니다. 높이는 연중 상대 위치이며 수익률이나 목표 가격을 뜻하지 않습니다.</p>
   <div id="nc-bound" hidden>
@@ -143,6 +157,7 @@
 <script src="natural-engine.js"></script>
 <script src="natural-data.js"></script>
 <script src="drift-data.js"></script>
+<script src="ripple-data.js"></script>
 <script src="natural.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>

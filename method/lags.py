@@ -14,8 +14,7 @@ COMMON = 106
 EPOCH = date(1970,1,1)
 
 
-def levels(axis,offset=0,truncate=False):
-    year = axis["year"]
+def history():
     raw = archive("path-history.js")["DJI"]
     days = np.cumsum(raw["days"])
     prices = np.cumsum(raw["moves"])
@@ -28,6 +27,15 @@ def levels(axis,offset=0,truncate=False):
     days = np.insert(days,i,[d for d,v in extra[1:-1]])
     prices = np.insert(prices,i,[v for d,v in extra[1:-1]])
     assert 0<np.diff(days).min() and np.diff(days).max()<=14
+    return days,prices
+
+
+def levels(axis,offset=0,truncate=False):
+    return historical_grid(*history(),axis,offset,truncate)
+
+
+def historical_grid(days,prices,axis,offset=0,truncate=False):
+    year = axis["year"]
     cut = (date.fromisoformat(axis["cut"])-EPOCH).days
     if truncate:
         prices = prices[:np.searchsorted(days,cut,side="right")]

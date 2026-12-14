@@ -50,4 +50,4 @@ for(const year of years){
   for(const [i,v] of alt.find(a=>a.year===year).alternate)other[i]=v;
   base[year]={axis,y,votes,other,levels};
 }
-export {base,years,read,data};
+export {base,years,read,data,sorted};
