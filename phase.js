@@ -3,7 +3,65 @@
   const asset=el('asset'),date=el('date'),model=el('model'),cursor=el('cursor'),chart=el('chart');
   const labels={phase:'종목별 합성파',lag:'선택 변위',calendar:'달력 평균',blend:'혼합선'};
   const sign=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2);
-  let data,loading=false,series=[],row;
+  let data,selection,loading=false,series=[],row;
+  const sl=k=>document.getElementById('sl-'+k);
+  const names={fixed:'고정 B식',lag:'가변 B식',phase:'합성파',calendar:'달력 평균',blend:'혼합선'};
+  function selectionReport(){
+    if(!row||!selection)return;
+    const a=selection[asset.value],idx=date.selectedIndex;
+    const r=idx<2?a.views[idx]:a.history[a.history.length+1-idx];
+    if(r.date!==row.dates[0]){
+      sl('result').textContent='기준일이 맞지 않습니다. 새로 고침해 주세요.';
+      sl('context').textContent=sl('test').textContent=sl('table').textContent='';
+      return;
+    }
+    const horizon=sl('horizon');
+    horizon.options[0].textContent='2월 중순 기준 · '+a.days+'거래일';
+    horizon.disabled=idx===1;
+    if(horizon.disabled)horizon.value='full';
+    const h=horizon.value,q=r[h+'Pick'],n=h==='full'?63:a.days;
+    const [p,v,t]=r.inputs;
+    const arrow=a=>a[3]>a[1]?'↑':a[3]<a[1]?'↓':'→';
+    sl('context').textContent=r.date+' 기준 · 가격'+arrow(p)+' · VIX'+arrow(v)+' ('+v[2]+') · 미국 금리'+arrow(t)+' ('+t[2]+')'+
+      (q?' · 같은 여건 '+q.same+'/16구간':'');
+    if(!q){
+      sl('result').textContent='이력 부족 · 아직 16개 검증 구간이 완성되지 않았습니다.';
+      sl('table').textContent=sl('test').textContent='';
+      return;
+    }
+    const key=q.pick;
+    const direction=k=>row.paths[k][n]>0?'상승':row.paths[k][n]<0?'하락':'보합';
+    const why=!q.base?'과거 성적을 통과한 선이 없습니다.':q.same<4?'같은 여건의 이력이 4개 미만입니다.':
+      '성적을 통과한 선도 같은 여건에서 평균 상관이 0 이하였습니다.';
+    const forecast=key?names[key]+' 선택 · '+n+'거래일 방향 '+direction(key):'선택 보류 · '+why;
+    const actual=idx<2?'실제 결과 미정':'실제 '+sign(100*Math.expm1(row.actual[n]/100))+'%';
+    sl('result').textContent=forecast+' · '+actual+' · 성적만 적용하면 '+(names[q.base]||'보류')+
+      (idx===1?' · 10월 기준 63일과 아래의 12월~2월 비교는 기간이 다릅니다.':'');
+    const f=x=>x==null?'—':x.toFixed(3).replace('-','−');
+    const rows=Object.keys(names).map((k,i)=>{
+      const [pos,avg,last,same]=q.stats[i];
+      const title=k==='fixed'?'고정 B식':'<button type="button" data-key="'+k+'">'+names[k]+'</button>';
+      return '<tr class="'+(k===key?'sl-winner':'')+'"><th scope="row">'+title+'</th><td>'+pos+'/16</td><td>'+
+        f(avg)+'</td><td>'+last+'/3</td><td>'+f(same)+'</td><td>'+direction(k)+'</td></tr>';
+    });
+    sl('table').innerHTML='<table><caption>아래 차트의 주황색은 고정 B식입니다. 밑줄 친 선 이름을 누르면 파란색 비교선이 바뀝니다.</caption>'+
+      '<thead><tr><th>예상선</th><th>양의<br>상관</th><th>평균<br>상관</th><th>최근<br>양수</th><th>같은 여건<br>평균 상관</th><th>방향</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+    const [total,up,active,hits,matched]=a.offsets[0][h];
+    const wins=a.offsets.filter(x=>x[h][3]>x[h][4]).length;
+    sl('test').textContent=n+'거래일 방향 검증 · '+total+'구간 중 선을 고른 '+active+'구간에서 '+hits+
+      '회 적중했습니다. 같은 구간에 매번 상승을 예상하면 '+matched+'회, 전체에서는 '+up+'/'+total+'회입니다. 시작일을 달리한 63개 일정 중 '+wins+'개에서만 선택 방식이 앞섰습니다.';
+  }
+  sl('horizon').onchange=selectionReport;
+  sl('table').onclick=e=>{
+    const k=e.target.closest('button')?.dataset.key;
+    if(!k)return;
+    model.value=k;
+    compare();
+    const n=sl('horizon').value==='full'?63:selection[asset.value].days;
+    cursor.value=n;
+    draw();
+    el('caption').scrollIntoView({block:'center'});
+  };
   function choose(){
     const a=data.assets[asset.value];
     series=[...a.views,...a.history.slice().reverse()];
@@ -38,6 +96,7 @@
       '개 일정 중 '+shifts.filter(v=>v>0).length+'개에서 '+labels[k]+'의 적중 수가 매번 상승 예상을 넘었습니다. 일정끼리 관측 기간이 겹칩니다.';
     cursor.max=dates.length-1;
     cursor.value=end;
+    selectionReport();
     draw();
   }
   function draw(){
@@ -84,12 +143,17 @@
       el('loading').hidden=true;
       el('body').hidden=false;
       choose();
+      const scores=document.createElement('script');
+      scores.src='selection-data.js';
+      scores.onload=()=>{selection=selectionData;selectionReport()};
+      scores.onerror=()=>{sl('result').textContent='선택 이력을 읽을 수 없습니다. 페이지를 새로 고쳐 주세요.'};
+      document.head.append(scores);
     };
     script.onerror=()=>{loading=false;el('loading').textContent='자료를 불러오지 못했습니다. 닫았다가 다시 열어 주세요.'};
     document.head.append(script);
   }
   function reveal(){
-    if(location.hash!=='#phase')return;
+    if(!['#phase','#selection'].includes(location.hash))return;
     panel.open=true;
     requestAnimationFrame(()=>panel.scrollIntoView({behavior:'instant'}));
   }

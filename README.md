@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [예상선 선택과 보류](https://box3101.github.io/chip-note/#selection)에서 직전 16구간의 성적과 시장 여건을 확인합니다. [같은 시점에서 비교한 결과](method/selection.md)에 63거래일과 2월 중순에 맞춘 41·43거래일 검증을 나눠 기록했습니다.
+
 - [예상선 비교](https://box3101.github.io/chip-note/#phase)에서 기준일을 바꾸며 고정 B식과 종목별 합성파, 달력 평균을 비교합니다. [공개 그림의 이동 일수와 예측력 검증](method/phase.md)에 133가지 변위와 63개 시작 일정 결과를 기록했습니다.
 
 - [2월 중순 전망과 급락 후 상승 지속](https://box3101.github.io/chip-note/#continuation)에서 과거 겨울과 63일 반등 사례를 선택해 당시 조건을 확인합니다. [주기선이 급락을 반복하는 이유](method/continuation.md)와 404건의 연장 보유 결과를 정리했습니다.

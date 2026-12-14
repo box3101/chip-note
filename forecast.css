@@ -241,6 +241,25 @@
 }
 
 #phase .fc-tools,#phase select{min-width:0;max-width:100%}
+#selection{margin:14px 0 20px;border-block:1px solid var(--ln);padding:14px 0;scroll-margin-top:100px}
+#sl-heading{font-size:16px;color:#183657}
+#selection p,#selection details{font-size:14px;line-height:1.65}
+#sl-result{font-weight:650;color:#163d88;background:#f2f6fc;padding:10px 12px;border-radius:8px}
+#sl-table table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#sl-table :is(th,td){text-align:right;border-bottom:1px solid var(--ln);padding:7px 4px}
+#sl-table th:first-child{text-align:left}
+#sl-table tr.sl-winner{background:#e5f5f0;color:#085b4e}
+#sl-table button{font:inherit;border:0;background:none;color:#2354ae;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px 0}
+#sl-table caption{text-align:left;font-size:12px;color:var(--mut);padding:8px 0 3px}
+#selection details{margin-top:10px}
+#selection details summary{font-size:14px}
+@media(max-width:600px){
+ #selection p,#selection details{font-size:13px}
+ #sl-table table{font-size:12px}
+ #sl-table :is(th,td){padding:6px 2px}
+ #sl-table th:first-child{max-width:74px;word-break:keep-all}
+ #sl-horizon{width:100%}
+}
 #ph-chart svg{display:block;width:100%;height:255px;stroke:none;stroke-width:1;cursor:crosshair}
 #ph-key{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:14px;font-size:13px}
 #ph-key span:before{content:"";display:inline-block;width:14px;margin-right:5px;vertical-align:middle;border-top:3px solid #245ac1}

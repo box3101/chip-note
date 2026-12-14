@@ -101,7 +101,7 @@
 </article>
 <div id="fc-state"></div>
 <details id="phase" class="paper research-panel">
-  <summary>예상선 비교 · 132일 이동과 종목별 주기</summary>
+  <summary>예상선 비교 · 과거 성적과 시장 여건으로 선 고르기</summary>
   <p id="ph-loading" role="status">주기선과 과거 비교 자료를 불러오고 있습니다.</p>
   <div id="ph-body" hidden>
     <div class="fc-top">
@@ -115,6 +115,24 @@
         </select>
       </div>
     </div>
+    <section id="selection" aria-labelledby="sl-heading">
+      <div class="fc-top">
+        <h3 id="sl-heading">당시 어떤 선이 기준을 통과했을까?</h3>
+        <select id="sl-horizon" aria-label="선택 성적 평가 기간">
+          <option value="short">2월 중순과 같은 기간</option><option value="full">63거래일</option>
+        </select>
+      </div>
+      <p id="sl-context"></p>
+      <p id="sl-result" role="status">선택 이력을 불러오고 있습니다.</p>
+      <div id="sl-table"></div>
+      <p id="sl-test"></p>
+      <details><summary>통과 기준과 검증 범위</summary>
+        <p>직전 16구간에서 예상선과 실제 종가 흐름의 상관이 양수인 구간이 9개 이상이고, 평균 상관도 양수이며 최근 3구간 중 2개 이상이 양수여야 합니다. 양의 상관은 상승 적중을 뜻하지 않습니다.</p>
+        <p>63일 주가 상승, 5일 VIX 하락, 21일 미국 10년물 금리 하락 중 2개 이상인지로 여건을 구분합니다. 같은 여건이 4회 이상이면 통과선 중 해당 평균 상관이 가장 높은 양수인 선을 고릅니다. 없으면 보류합니다.</p>
+        <p>처음 16구간은 이력을 쌓는 데 썼습니다. 아래 적중 수는 전체 검증 기간의 사후 집계이며 그날의 선택에 쓰지 않았습니다. 이 규칙은 칩노트의 연구 가설입니다.</p>
+        <a href="https://github.com/box3101/chip-note/blob/main/method/selection.md">가설과 실패 사례 ↗</a>
+      </details>
+    </section>
     <p id="ph-caption"></p>
     <div id="ph-key"><span id="ph-name"></span><span>132일 고정 B식</span><span id="ph-real">실제 종가 흐름</span></div>
     <div id="ph-chart" role="img" aria-label="기준일 이후 두 예상선과 관측된 실제 가격의 상대적인 모양"></div>
