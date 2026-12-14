@@ -34,7 +34,7 @@ def levels(axis,offset=0,truncate=False):
     return historical_grid(*history(),axis,offset,truncate)
 
 
-def historical_grid(days,prices,axis,offset=0,truncate=False):
+def historical_grid(days,prices,axis,offset=0,truncate=False,limit=None):
     year = axis["year"]
     cut = (date.fromisoformat(axis["cut"])-EPOCH).days
     if truncate:
@@ -55,7 +55,8 @@ def historical_grid(days,prices,axis,offset=0,truncate=False):
         except ValueError:
             old = date(d.year-lag,2,28)
         return (old-EPOCH).days+offset
-    grid = np.array([[prior(t,lag) for t in dates] for lag in range(2,year-1916+1)])
+    end=year-1916 if limit is None else limit
+    grid = np.array([[prior(t,lag) for t in dates] for lag in range(2,end+1)])
     idx = np.searchsorted(days,grid,side="right")-1
     assert grid.max()<=cut and idx.min()>=0 and (grid-days[idx]).max()<=14
     return prices[idx]

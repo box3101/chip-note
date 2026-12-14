@@ -15,10 +15,10 @@ def calendar(year):
     return span(year,{2023:"weekdays",2026:"sessions"}[year])
 
 
-def library(days,prices,year):
-    axis=dict(year=year,cut=f"{year-1}-12-11",dates=calendar(year))
+def library(days,prices,year,dates=None):
+    axis=dict(year=year,cut=f"{year-1}-12-11",dates=calendar(year) if dates is None else dates)
     cut=int(np.datetime64(axis["cut"]).astype(int))
-    paths=historical_grid(days,prices,axis)[:55,20:]
+    paths=historical_grid(days,prices,axis,limit=56)[:,20:]
     eligible=days<=cut
     shifts=np.floor(np.arange(2,57)*365.25+.5).astype(int)
     rank=scores(days[eligible],np.exp(prices[eligible]/1e6),252,shifts)
@@ -58,6 +58,10 @@ def simulate(moves,target,rounded):
 
 def generate(year,ids=None):
     rank,x=library(*history(),year)
+    return compose(year,rank,x,ids)
+
+
+def compose(year,rank,x,ids=None):
     top=np.argsort(-rank,kind="stable")[:5]
     choices=top[None,:] if ids is None else np.vstack([top,ids])
     moves=np.diff(x,axis=1)
