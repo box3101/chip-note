@@ -1,0 +1,8 @@
+{
+  "source": "92766c23f139520b9b44c191ce8c96291882ffc2",
+  "start": "2017-01-01", "cutoff": "2026-08-21",
+  "split": "2022-01-01", "walk": 2020, "minimum": 10,
+  "days": [5,10], "hold": 63, "near": 5,
+  "actors": ["institution","pension","trust","privateequity","financial","individual","foreign"],
+  "seed": 9231, "replicates": 5000
+}
