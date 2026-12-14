@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [급락 직후 10일 수급](https://box3101.github.io/chip-note/#pressure)에서 기관·외국인의 순매수 전환과 매도세 둔화를 비교합니다. [검증 기록](method/pressure.md)에 거래량 대비 순매매, ProGo·Williams A/D, 추세 확인과 청산 실험을 정리했습니다.
 - [급락 후 첫 20거래일](https://box3101.github.io/chip-note/#early)에서 세 조건의 첫 충족일과 4주 차를 비교합니다. [진입 시점과 반등 전 수급 검증](method/early.md)에서 기존 비교에서 빠진 사건과 실패 사례도 다룹니다.
 - [급락 후 저점과 주기 확인](https://box3101.github.io/chip-note/#confirmation)에서 기관 순매수·VIX·코스피 상승 종목 수가 겹친 사례와 주기별 예상선을 비교합니다. [시작일과 자료 시차에 따른 결과](method/confirmation.md)를 함께 확인하세요.
 - [윌리엄스 VIX 발표선 비교](https://box3101.github.io/chip-note/#harmonics)에서 2019년 차트 세 장과 실제 VIX를 겹쳐 봅니다. [주기 선택·배음 검증](method/harmonics.md)에 국내 3개 대상의 63거래일 평가와 삼성전자 시작일 민감도를 정리했습니다.

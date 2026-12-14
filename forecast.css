@@ -49,12 +49,12 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-:is(#harmonics,#confirmation,#early){margin:14px 0;scroll-margin-top:90px;color:var(--fg);font-size:14px}
-:is(#harmonics,#confirmation,#early) summary{font-weight:650;color:#254eaa;cursor:pointer;font-size:16px}
-:is(#harmonics,#confirmation,#early) h2{font-size:19px}
-:is(#harmonics,#confirmation,#early) .fc-top{margin:20px 0 8px}
-:is(#harmonics,#confirmation,#early) select{padding:8px;border-radius:7px;border:1px solid var(--ln);background:white;color:inherit;font:inherit}
-:is(#harmonics,#confirmation,#early) p{line-height:1.65;color:var(--mut);margin-top:8px}
+.research-panel{margin:14px 0;scroll-margin-top:90px;color:var(--fg);font-size:14px}
+.research-panel summary{font-weight:650;color:#254eaa;cursor:pointer;font-size:16px}
+.research-panel h2{font-size:19px}
+.research-panel .fc-top{margin:20px 0 8px}
+.research-panel select{padding:8px;border-radius:7px;border:1px solid var(--ln);background:white;color:inherit;font:inherit}
+.research-panel p{line-height:1.65;color:var(--mut);margin-top:8px}
 .hm-key{display:flex;gap:5px 16px;flex-wrap:wrap;margin:12px 0}
 .hm-key label{display:flex;align-items:center;gap:4px;color:#bf4e22;cursor:pointer;font-weight:600}
 .hm-key label:nth-child(2){color:#08776d}
@@ -64,21 +64,35 @@
 :is(#hm-scores,#cf-summary,#ea-summary){display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
 :is(#hm-scores,#cf-summary,#ea-summary) div{padding:10px 2px;background:#f2f6fa;color:#485d75;border-radius:8px;text-align:center}
 :is(#hm-scores,#cf-summary,#ea-summary) strong{display:block;font-size:18px;color:#183657}
-#hm-table table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
-#hm-table :is(td,th){padding:6px 0;text-align:right;border-bottom:1px solid var(--ln)}
-#hm-table th:first-child{text-align:left}
-:is(#harmonics,#confirmation,#early) .fc-links{margin-bottom:0}
+:is(#hm-table,#ps-table,#ps-summary) table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:is(#hm-table,#ps-table,#ps-summary) :is(td,th){padding:6px 0;text-align:right;border-bottom:1px solid var(--ln)}
+:is(#hm-table,#ps-table,#ps-summary) th:first-child{text-align:left}
+.research-panel .fc-links{margin-bottom:0}
 @media(max-width:720px){
- :is(#harmonics,#confirmation,#early){font-size:13px;padding:13px}
- :is(#harmonics,#confirmation,#early) summary{font-size:14px}
- :is(#harmonics,#confirmation,#early) h2{font-size:17px}
- #hm-table{font-size:12px}
+ .research-panel{font-size:13px;padding:13px}
+ .research-panel summary{font-size:14px}
+ .research-panel h2{font-size:17px}
+ :is(#hm-table,#ps-table,#ps-summary){font-size:12px}
  :is(#hm-scores,#cf-summary,#ea-summary) div,:is(#hm-plot,#cf-plot) text{font-size:11px}
  .hm-key{font-size:12px;gap:8px}
 }
 
-:is(#confirmation,#early) select{max-width:100%;min-width:0}
-#early label{font-weight:650}
+:is(#confirmation,#early,#pressure) select{max-width:100%;min-width:0}
+:is(#early,#pressure) label{font-weight:650}
+#pressure .fc-tools{display:grid;grid-template-columns:auto auto auto;gap:6px;max-width:100%}
+#ps-plot{height:252px;margin-top:8px}
+#ps-plot text{font-size:12px}
+#ps-summary tbody tr:first-child{background:#eaf6f3;color:#086a62}
+#ps-summary :is(th,td){padding-inline:6px}
+#ps-table tbody th{font-weight:500}
+#ps-case strong,#ps-outcome strong{color:#183657}
+@media(max-width:540px){
+ #pressure .fc-tools{grid-template-columns:1fr 1.65fr;width:100%}
+ #pressure select{font-size:12px;width:100%}
+ #ps-price{grid-column:1/-1}
+ #ps-plot text{font-size:11px}
+ #ps-summary :is(th,td){padding-inline:2px}
+}
 #ea-plot{height:266px;margin-top:12px}
 #ea-plot text{font-size:12px}
 #early .tracktime{padding:0 12px 0 52px}

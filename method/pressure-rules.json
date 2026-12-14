@@ -1,0 +1,8 @@
+{
+  "start": "2005-01-01", "end": "2026-12-11", "split": "2017-01-01",
+  "signal": 11, "sizes": [3,5,10], "strong": 5, "low": 5, "hold": 63,
+  "pro": 14, "confirmThrough": 20, "trendDays": 5, "exitDays": 5,
+  "walkStart": 2011,
+  "phases": ["persistent","switch","slowing","selling","lost"],
+  "actors": ["institution","foreign"]
+}
