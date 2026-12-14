@@ -79,7 +79,7 @@ def spectrum_basis(horizon):
     return periods, t, basis, fit
 
 
-def spectrum(prices, horizon, *, by_power=False):
+def spectrum_scores(prices, horizon, *, by_power=False):
     # Cache only price-independent trigonometry, never coefficients or forecasts.
     periods, t, basis, fit = spectrum_basis(horizon)
     x = np.log(prices[-1008:])
@@ -103,6 +103,11 @@ def spectrum(prices, horizon, *, by_power=False):
         strength = np.linalg.norm(coefficients(1008), axis=1)
     else:
         strength = np.mean([score(stop) for stop in range(504, 1008, 63)], axis=0)
+    return periods, strength, project(1008)
+
+
+def spectrum(prices, horizon, *, by_power=False):
+    periods, strength, waves = spectrum_scores(prices, horizon, by_power=by_power)
     rank = np.argsort(-strength, kind="stable")
     selected = []
     for i in rank:
@@ -110,7 +115,7 @@ def spectrum(prices, horizon, *, by_power=False):
             selected.append(i)
         if len(selected) == 3:
             break
-    return 100*project(1008)[selected].sum(axis=0), periods[selected].tolist()
+    return 100*waves[selected].sum(axis=0), periods[selected].tolist()
 
 
 def replay(p, calendar, year):

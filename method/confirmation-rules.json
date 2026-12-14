@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-11",
+  "primaryStart": "2011-01-01",
+  "panelStart": "2017-01-01",
+  "split": "2022-01-01",
+  "periods": [21,252,3],
+  "formation": 504,
+  "folds": 8,
+  "horizon": 63,
+  "offsets": [0,21,42],
+  "bottomDays": 5,
+  "oscillator": [5,35],
+  "multiples": [2,3],
+  "maxPeaks": 3,
+  "laggedWindows": [20,5,5],
+  "marketTolerance": 0.05,
+  "test": ["legacy","peaks","confirmed","weighted","short","long"],
+  "groups": ["all","institution","vix","breadth","market","joint","cycle","jointCycle"]
+}

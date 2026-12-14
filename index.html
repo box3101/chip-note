@@ -18,6 +18,7 @@
 <script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
 <script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
 <script defer src="harmonics-data.js"></script><script defer src="harmonics.js"></script>
+<script defer src="confirmation-data.js"></script><script defer src="confirmation.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -87,6 +88,30 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="confirmation" class="paper">
+  <summary>급락 후 저점 검증 · 기관 매집과 시장 회복</summary>
+  <div class="fc-top"><h2>첫 급락 4주 뒤, 저점이 가까웠을까?</h2>
+    <select id="cf-group" aria-label="추가 조건"></select>
+  </div>
+  <p>2017년 이후 국내 8종목을 비교했어요. 판단 다음 날부터 63거래일 중 최저 종가가 첫 5거래일에 나오면 저점 근접으로 셌어요.</p>
+  <div id="cf-summary" aria-live="polite"></div>
+  <p id="cf-risk"></p>
+  <p id="cf-delay"></p>
+  <div class="fc-top"><label for="cf-event">사례별 결과 · 수익률 낮은 순</label><select id="cf-event"></select></div>
+  <div id="cf-case" aria-live="polite"></div>
+  <div class="fc-top"><h2>주기 확인 방식에 따른 예상선</h2>
+    <div class="fc-tools">
+      <select id="cf-asset" aria-label="주기 대조 대상"><option value="KOSPI">코스피</option><option value="005930">삼성전자</option><option value="000660">SK하이닉스</option></select>
+      <select id="cf-model" aria-label="주기 선택과 가중치"></select>
+    </div>
+  </div>
+  <p>2026년 10월 30일 종가까지만 사용한 역설계 실험이에요. 2배·3배 길이에서도 강한 주기가 보이는지 확인했어요.</p>
+  <div class="rp-key"><span>선택한 추정식</span><span>기존 주파수 순차 검증</span></div>
+  <div id="cf-plot" class="plot" role="img"></div>
+  <p id="cf-picks" aria-live="polite"></p>
+  <p id="cf-test"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/confirmation.md">검증 방법과 실패 사례 ↗</a><a href="https://timingsolution.com/TI/16/index.htm">Q-Spectrum 공개 설명 ↗</a></div>
+</details>
 <details id="harmonics" class="paper">
   <summary>윌리엄스의 VIX 예상선과 실제 변동성 비교</summary>
   <div class="fc-top">

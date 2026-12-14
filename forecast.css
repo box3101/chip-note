@@ -49,32 +49,43 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#harmonics{margin:14px 0;scroll-margin-top:90px;color:var(--fg);font-size:14px}
-#harmonics summary{font-weight:650;color:#254eaa;cursor:pointer;font-size:16px}
-#harmonics h2{font-size:19px}
-#harmonics .fc-top{margin:20px 0 8px}
-#harmonics select{padding:8px;border-radius:7px;border:1px solid var(--ln);background:white;color:inherit;font:inherit}
-#harmonics p{line-height:1.65;color:var(--mut);margin-top:8px}
+:is(#harmonics,#confirmation){margin:14px 0;scroll-margin-top:90px;color:var(--fg);font-size:14px}
+:is(#harmonics,#confirmation) summary{font-weight:650;color:#254eaa;cursor:pointer;font-size:16px}
+:is(#harmonics,#confirmation) h2{font-size:19px}
+:is(#harmonics,#confirmation) .fc-top{margin:20px 0 8px}
+:is(#harmonics,#confirmation) select{padding:8px;border-radius:7px;border:1px solid var(--ln);background:white;color:inherit;font:inherit}
+:is(#harmonics,#confirmation) p{line-height:1.65;color:var(--mut);margin-top:8px}
 .hm-key{display:flex;gap:5px 16px;flex-wrap:wrap;margin:12px 0}
 .hm-key label{display:flex;align-items:center;gap:4px;color:#bf4e22;cursor:pointer;font-weight:600}
 .hm-key label:nth-child(2){color:#08776d}
 .hm-key label:last-child{color:#315fc0}
 .hm-key input{accent-color:currentColor;color:inherit;width:16px;height:16px;margin:0}
-#hm-plot{height:clamp(225px,32vh,330px)}
-#hm-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
-#hm-scores div{padding:10px 2px;background:#f2f6fa;color:#485d75;border-radius:8px;text-align:center}
-#hm-scores strong{display:block;font-size:18px;color:#183657}
+:is(#hm-plot,#cf-plot){height:clamp(225px,32vh,330px)}
+:is(#hm-scores,#cf-summary){display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
+:is(#hm-scores,#cf-summary) div{padding:10px 2px;background:#f2f6fa;color:#485d75;border-radius:8px;text-align:center}
+:is(#hm-scores,#cf-summary) strong{display:block;font-size:18px;color:#183657}
 #hm-table table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
 #hm-table :is(td,th){padding:6px 0;text-align:right;border-bottom:1px solid var(--ln)}
 #hm-table th:first-child{text-align:left}
-#harmonics .fc-links{margin-bottom:0}
+:is(#harmonics,#confirmation) .fc-links{margin-bottom:0}
 @media(max-width:720px){
- #harmonics{font-size:13px;padding:13px}
- #harmonics summary{font-size:14px}
- #harmonics h2{font-size:17px}
+ :is(#harmonics,#confirmation){font-size:13px;padding:13px}
+ :is(#harmonics,#confirmation) summary{font-size:14px}
+ :is(#harmonics,#confirmation) h2{font-size:17px}
  #hm-table{font-size:12px}
- #hm-scores div,#hm-plot text{font-size:11px}
+ :is(#hm-scores,#cf-summary) div,:is(#hm-plot,#cf-plot) text{font-size:11px}
  .hm-key{font-size:12px;gap:8px}
+}
+
+#confirmation select{max-width:100%}
+#confirmation .fc-tools{max-width:100%;gap:6px}
+#cf-case{border-left:3px solid #466bc5;margin-top:10px;padding:4px 12px 12px;background:#f3f7fc}
+#cf-case strong,#cf-picks strong{color:#183657}
+#confirmation label{font-weight:650}
+#cf-delay{border-bottom:1px solid var(--ln);padding-bottom:14px}
+@media(max-width:500px){
+ #confirmation .fc-tools{display:grid;grid-template-columns:2fr 3fr;width:100%}
+ #confirmation select{min-width:0;font-size:12px}
 }
 
 /* October interview replay */
