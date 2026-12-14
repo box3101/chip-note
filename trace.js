@@ -52,15 +52,33 @@
     const change=i?'최근 '+k+'칸의 입력 ['+recent.join(', ')+']의 평균 '+fixed(recent.reduce((a,b)=>a+b)/k)+'을 직전 값에 더했습니다. ':'초기 높이를 조정했습니다. ';
     el('input').textContent=change+'반올림 전 '+fixed(latent[i])+' → 표시 '+path[i]+'눈금. 한 표가 한 눈금이고 매 칸마다 정수 입력을 자유롭게 고른다는 가정입니다.';
   }
-  function showLags(row,model,axis){
-    const {cases,stop}=row;
-    const name=fit.value==='lagtransfer'?'2023년 전체에서 고른 시차별 비중을 옮겨 앞 절반에서 높이만 맞췄습니다.':
+  let kind='sign';
+  const kindButtons=el('kind').querySelectorAll('[data-kind]');
+  const labels={sign:'등락 방향',price:'가격 변동 폭',log:'로그 수익률'};
+  function showLags(row,model,axis,all){
+    const {stop}=row;
+    const cases=all[kind],direct=fit.value==='lagdirect';
+    const name=direct?'원본 높이를 쓰지 않고 과거 경로를 평균했습니다. 배율은 1, 처음 높이는 0입니다.':
+      fit.value==='lagtransfer'?'2023년 전체에서 고른 시차별 비중을 옮겨 앞 절반에서 높이만 맞췄습니다.':
       fit.value==='lagequal'?'모든 해를 똑같이 반영하고 앞 절반에서 배율과 높이를 맞췄습니다.':'앞 절반에서 연도와 비중을 골랐습니다.';
-    el('error').textContent=name+' '+axis.dates[stop]+'부터의 음영 구간은 가렸습니다.';
-    el('lag-score').textContent='가린 구간의 평균 절대 오차 '+fixed(model.mae)+'눈금 · 최대 '+fixed(model.peak)+'눈금';
-    el('lag-compare').textContent='평균 절대 오차는 연도 선택 '+fixed(cases.selected.mae)+', 동일 비중 '+fixed(cases.equal.mae)+
-      ', 중앙점 높이 유지 '+fixed(cases.flat.mae)+'눈금입니다. 선택한 선의 5칸 변화 상관은 '+(model.corr===null?'계산할 수 없습니다.':fixed(model.corr)+'입니다.')+
-      ' 겹치지 않는 5칸 방향은 '+model.hits+'/'+model.count+' 일치합니다.';
+    for(const b of kindButtons){
+      b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+      b.disabled=direct&&b.dataset.kind==='sign';
+    }
+    el('kind-note').textContent={sign:'상승은 +1, 하락은 −1, 보합은 0으로 셉니다.',
+      price:'각 해의 첫 가격을 100으로 맞춘 뒤 이웃한 두 칸의 가격 차이를 씁니다.',
+      log:'이웃한 두 칸의 종가 비율에 자연로그를 취하고 100을 곱합니다.'}[kind];
+    el('error').textContent=name+' '+axis.dates[stop]+'부터의 음영은 평가 구간입니다.';
+    el('lag-score').textContent='뒤 절반의 평균 절대 오차 '+fixed(model.mae)+'눈금 · 최대 '+fixed(model.peak)+'눈금';
+    const key=fit.value.slice(3);
+    const results=Object.entries(all).filter(([,m])=>m[key]).map(([input,m])=>{
+      const a=m[key];
+      return labels[input]+' '+fixed(a.mae)+'눈금, '+a.hits+'/'+a.count+' 일치';
+    });
+    el('lag-base').textContent='평균 절대 오차와 5칸 방향 비교 · '+results.join(' / ');
+    el('lag-compare').textContent='현재 입력에서 연도를 고르면 평균 오차는 '+fixed(cases.selected.mae)+
+      '눈금, 동일 비중으로 배율과 높이만 조절하면 '+fixed(cases.equal.mae)+'눈금입니다. 5칸 변화 상관은 '+
+      (model.corr===null?'계산할 수 없습니다.':fixed(model.corr)+'입니다.');
     const total=model.weights.reduce((s,x)=>s+x,0);
     const used=model.weights.map((w,i)=>({w,y:row.year-2-i})).filter(a=>a.w>1e-8).sort((a,b)=>b.w-a.w);
     el('lag-years').textContent=total<1e-8?'앞 절반에서 구한 배율이 0이어서 수평선이 됐습니다.':
@@ -70,7 +88,13 @@
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
     const lags=lagsData.find(r=>r.year===d.year);
-    const lag=fit.value.startsWith('lag')?lags.cases[fit.value.slice(3)]:null;
+    const moves=amplitudeData.find(r=>r.year===d.year).cases;
+    const all={sign:lags.cases,price:{},log:{}};
+    for(const key of ['selected','equal','transfer','direct']){
+      all.price[key]=moves['price'+key];all.log[key]=moves['log'+key];
+    }
+    if(fit.value==='lagdirect'&&kind==='sign')kind='price';
+    const lag=fit.value.startsWith('lag')?all[kind][fit.value.slice(3)]:null;
     const axis=axisData.find(r=>r.year===d.year);
     const aligned=({axisW:axis.cases.value,axisE:axis.cases.equal})[fit.value];
     const record=roundingData.find(r=>r.year===d.year);
@@ -78,7 +102,7 @@
     const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
-    const generated=vote||aligned||price;
+    const generated=vote||aligned||price||fit.value==='lagdirect';
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -140,9 +164,10 @@
     const time='추정 '+axis.dates[i]+alt;
     el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
-    el('legend').textContent=lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
+    el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
     el('toggle').hidden=!!(inverse||vote||lag);
     el('lags').hidden=!lag;
+    el('kind').hidden=!lag;
     el('toggle').textContent=generated?'그림에서 복원':'과거 가격에서 생성';
     el('round').hidden=!(inverse||vote);
     el('axis').hidden=!aligned;
@@ -150,7 +175,7 @@
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
     if(lag){
-      showLags(lags,lag,axis);
+      showLags(lags,lag,axis,all);
     }else if(inverse||vote){
       showVotes(vote,inverse,i,axis,d);
     }else if(aligned){
@@ -201,6 +226,7 @@
   el('toggle').onclick=()=>{fit.value=el('analog').hidden&&el('axis').hidden?'axisE':'step';draw()};
   el('switch').onclick=()=>{fit.value=fit.value.startsWith('round')?'five':'round5';draw()};
   el('lag-swap').onclick=()=>{fit.value=fit.value==='lagequal'?'lagselected':'lagequal';draw()};
+  for(const b of kindButtons)b.onclick=()=>{kind=b.dataset.kind;draw()};
   el('lag-jump').onclick=()=>{
     at.value=lagsData.find(r=>r.year===traceData[year.value].year).stop;
     zoom.value='1';draw();
@@ -216,7 +242,10 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#lags')fit.value='lagselected';
+    if(location.hash==='#amplitude'||location.hash==='#lags'){
+      kind=location.hash==='#amplitude'?'price':'sign';
+      fit.value='lagselected';
+    }
     else if(location.hash==='#rounding')fit.value='round5';
     else if(location.hash==='#axis')fit.value='axisE';
     else if(location.hash==='#mixture')fit.value='mix';
@@ -227,7 +256,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

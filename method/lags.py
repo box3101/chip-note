@@ -14,7 +14,7 @@ COMMON = 106
 EPOCH = date(1970,1,1)
 
 
-def inputs(axis,offset=0,truncate=False):
+def levels(axis,offset=0,truncate=False):
     year = axis["year"]
     raw = archive("path-history.js")["DJI"]
     days = np.cumsum(raw["days"])
@@ -50,7 +50,11 @@ def inputs(axis,offset=0,truncate=False):
     grid = np.array([[prior(t,lag) for t in dates] for lag in range(2,year-1916+1)])
     idx = np.searchsorted(days,grid,side="right")-1
     assert grid.max()<=cut and idx.min()>=0 and (grid-days[idx]).max()<=14
-    return np.sign(np.diff(prices[idx],axis=1))
+    return prices[idx]
+
+
+def inputs(axis,offset=0,truncate=False):
+    return np.sign(np.diff(levels(axis,offset,truncate),axis=1))
 
 
 def design(votes,k):
@@ -218,17 +222,17 @@ def run(root,check):
         screens.append(dict(year=y,stop=len(targets[y])//2+1,cases=cases,controls=controls))
     return dict(planned=records,extended=extended),screens
 
-def proof_masks(root,screens):
+def proof_masks(root,screens,prefix="lag"):
     result = {}
     for screen in screens:
         year = screen["year"]
         for key,model in screen["cases"].items():
             if "png" not in model:
                 continue
-            name = f"nc-{year}-lag{key}"
+            name = f"nc-{year}-{prefix}{key}"
             record = json.loads((root/f"{name}-rea.json").read_text(encoding="utf-8-sig"))
             hashes = {}
-            for slot,tag in [("before","ref"),("after","lag"+key)]:
+            for slot,tag in [("before","ref"),("after",prefix+key)]:
                 data = json.loads((root/f"nc-{year}-{tag}.json").read_text())
                 assert record["parameters"][slot+"_artifact_sha256"]==data["sha256"]
                 hashes[slot] = data["sha256"]

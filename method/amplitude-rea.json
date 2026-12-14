@@ -1,0 +1,50 @@
+{
+  "nc-2023-amplogselected": {
+    "id": "ev_37a8f516add98180e1eeefc7da820df5303f1bc9841b21fe24e6405139ec63d0",
+    "changed": 6341,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "b0a908bb8bb00e4d749e7b61b7145e818f2bd13ed8cdba8567298f013c220937"
+  },
+  "nc-2023-amplogdirect": {
+    "id": "ev_f062a833dc780eea1ded6f824a45b8719153c133d75a9c3783ee0c90fd4a3358",
+    "changed": 6584,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "75a4853b88dcb92658cff86c0c8ec555be0f3f2760073b8a4abc53094b281b6f"
+  },
+  "nc-2023-amppriceselected": {
+    "id": "ev_9f45cf0bfc3b97bfdebe185c14b27f679acb6c533c1d39abf062a81b983e47e7",
+    "changed": 8335,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "dc0ffeab6dd09d27bd9d176dbdb30a60f658470f8f0279aefdfebd4c986e827d"
+  },
+  "nc-2023-amppricedirect": {
+    "id": "ev_fb27adde8196ad40bcf2a8cb2158a58b550d9aa4104e4f9ab88fe58d624aeda6",
+    "changed": 6622,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "3eacca286df7c8d641e697b6758e92406227dc674bd4a7544ec0a77fdde67a44"
+  },
+  "nc-2026-amplogselected": {
+    "id": "ev_bd925eef189e42c1c8470132e72e60024c28feb712e2bd26835c059973119871",
+    "changed": 23560,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "a8a53c61b76cb163e4ddd8f440899763c0bdc2c2daad91f7d108d09d3758e7bd"
+  },
+  "nc-2026-amplogdirect": {
+    "id": "ev_957a371abc75cdc6e97a7a8d74a1a3990c7a215e3d9c5cd83019def41854f35c",
+    "changed": 21565,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "04af165e1f6c213f4c9d889f5e824479e30a759dd62f2e62b22f9af2b52fabc6"
+  },
+  "nc-2026-amppriceselected": {
+    "id": "ev_3c40957f94ccc85e33f51f2c7eafa7b9816d816f868ef3b682b72ade1dcafdda",
+    "changed": 19970,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "959d1f79e76fa7c57c37301ff70b4e6e95164092ed9d06a313e942937ef9dcbd"
+  },
+  "nc-2026-amppricedirect": {
+    "id": "ev_94ecc7fd2d945bc69dbd2498eeebfbea52a03e8d29d91a5f93d5e1cc8dbcbb77",
+    "changed": 21776,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "cf60fee7482f22c15be1eafb28705320cb706be51a5ae625af56c6fec038be8f"
+  }
+}
