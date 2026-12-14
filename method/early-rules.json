@@ -1,0 +1,15 @@
+{
+  "from": "2017-01-01",
+  "cutoff": "2026-12-11",
+  "split": "2022-01-01",
+  "firstDay": 1,
+  "lastDay": 20,
+  "netDays": 20,
+  "vixDays": 5,
+  "breadthDays": 5,
+  "reboundPct": 5,
+  "earlyLow": 5,
+  "hold": 63,
+  "delays": [0,1],
+  "controlWeeks": 4
+}

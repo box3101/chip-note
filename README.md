@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [급락 후 첫 20거래일](https://box3101.github.io/chip-note/#early)에서 세 조건의 첫 충족일과 4주 차를 비교합니다. [진입 시점과 반등 전 수급 검증](method/early.md)에서 기존 비교에서 빠진 사건과 실패 사례도 다룹니다.
 - [급락 후 저점과 주기 확인](https://box3101.github.io/chip-note/#confirmation)에서 기관 순매수·VIX·코스피 상승 종목 수가 겹친 사례와 주기별 예상선을 비교합니다. [시작일과 자료 시차에 따른 결과](method/confirmation.md)를 함께 확인하세요.
 - [윌리엄스 VIX 발표선 비교](https://box3101.github.io/chip-note/#harmonics)에서 2019년 차트 세 장과 실제 VIX를 겹쳐 봅니다. [주기 선택·배음 검증](method/harmonics.md)에 국내 3개 대상의 63거래일 평가와 삼성전자 시작일 민감도를 정리했습니다.
 - [인터뷰 당시 차트 재현](https://box3101.github.io/chip-note/#replay)에서 2026년 10월 30일까지의 가격으로 구성한 8개 방식을 비교합니다. [사용 도구와 공식 공개선 대조](method/projection.md)에 재현 과정과 확인되지 않은 설정을 구분했습니다.

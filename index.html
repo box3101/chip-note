@@ -19,6 +19,7 @@
 <script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
 <script defer src="harmonics-data.js"></script><script defer src="harmonics.js"></script>
 <script defer src="confirmation-data.js"></script><script defer src="confirmation.js"></script>
+<script defer src="early-data.js"></script><script defer src="early.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -88,6 +89,24 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="early" class="paper">
+  <summary>급락 후 첫 20거래일 · 세 조건이 겹친 날</summary>
+  <div class="fc-top"><h2>첫 충족과 4주 대기 비교</h2>
+    <select id="ea-group" aria-label="비교할 급락 사례"></select>
+  </div>
+  <p>국내 8종목에서 13주간 10% 이상 처음 급락한 뒤, 기관 순매수·VIX 하락·코스피 상승 종목 우세가 함께 나타난 날을 찾았어요.</p>
+  <div id="ea-summary" aria-live="polite"></div>
+  <p id="ea-note"></p>
+  <p id="ea-match"></p>
+  <div class="fc-top"><label for="ea-event">급락일별 사례 · 수익률 낮은 순</label><select id="ea-event"></select></div>
+  <p id="ea-case" aria-live="polite"></p>
+  <div id="ea-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input type="range" id="ea-range" min="1" max="20" value="1" aria-label="급락 후 거래일"></div>
+  <output id="ea-read" for="ea-range"></output>
+  <p>파란 선은 급락일 종가 대비 등락률, 초록 칸은 각 조건이 맞은 날이에요. 주황색 점은 첫 충족일이에요. 날짜 막대를 움직여 계산에 사용한 전일 수급과 시장 자료를 확인하세요.</p>
+  <p>저점 근접은 다음 거래일부터 63거래일 중 첫 5일 안에 최저 종가가 나온 경우예요. 기존 4주 성적을 알기 전에 매수 여부를 결정해야 하므로 두 방식이 겹친 사례는 사후 비교용이에요.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/early.md">실패 사례와 계산 방법 ↗</a><a href="#confirmation">4주 검증 보기 ↓</a></div>
+</details>
 <details id="confirmation" class="paper">
   <summary>급락 후 저점 검증 · 기관 매집과 시장 회복</summary>
   <div class="fc-top"><h2>첫 급락 4주 뒤, 저점이 가까웠을까?</h2>
