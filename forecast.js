@@ -12,6 +12,7 @@
   const signal=n=>n.toFixed(1);
   const amber='#b95218', navy='#285ed4';
   let index=2, cursor=mid, prices, dates, model, wave, pad;
+  let replay=location.hash==='#replay';
   function draw() {
     const w=plot.clientWidth,h=plot.clientHeight;
     if (!w || !dates) return;
@@ -58,6 +59,12 @@
   }
   function render(i, sync=false) {
     index=i;
+    if(i===0) replay=false;
+    $('show-replay').setAttribute('aria-pressed',String(replay));
+    $('show-now').setAttribute('aria-pressed',String(!replay));
+    $('forecast').hidden=replay;
+    $('replay').hidden=!replay;
+    if(replay) interviewReplay.show(codes[i]);
     const m=auditData.markets[i],code=codes[i];
     const version=+$('fc-model').value;
     model=m.variants[version];
@@ -83,8 +90,19 @@
     draw();
   }
   bind('fc-assets',i=>{
-    history.replaceState(null,'','#outlook');
+    history.replaceState(null,'',replay && i!==0?'#replay':'#outlook');
     render(i,true);
+  });
+  function switchView(enabled){
+    replay=enabled;
+    history.replaceState(null,'',enabled?'#replay':'#outlook');
+    // The interview's December–February statement concerns the Korean market.
+    render(enabled?3:index,true);
+  }
+  $('show-replay').onclick=()=>switchView(true);
+  $('show-now').onclick=()=>switchView(false);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#replay' && !replay) switchView(true);
   });
   $('fc-model').onchange=()=>render(index);
   $('fc-overlay').onchange=draw;
@@ -106,6 +124,6 @@
   window.addEventListener('hashchange',openResearch);
   document.querySelector('.mainnav a[href="#cycles"]').addEventListener('click',()=>{research.open=true});
   const initial=codes.indexOf(location.hash.slice(1));
-  render(initial<0?2:initial);
+  render(replay?3:initial<0?2:initial,replay);
   openResearch();
 })();

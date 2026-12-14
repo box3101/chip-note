@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="panic.css">
 <link rel="stylesheet" href="forecast.css">
 <script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
-<script defer src="panic.js"></script><script defer src="forecast-data.js"></script><script defer src="forecast.js"></script>
+<script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
+<script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -39,12 +40,32 @@
 
 <div class="fc-top">
   <h1>시장 예상 차트</h1>
-  <time datetime="2026-12-11">2026. 12. 11. 종가 기준</time>
+  <div class="fc-modes" role="group" aria-label="분석 기준일">
+    <button id="show-now" aria-pressed="true">12월 11일 · 단기 주기선</button>
+    <button id="show-replay" aria-pressed="false">10월 30일 · 인터뷰 재현</button>
+  </div>
 </div>
 <div id="fc-assets" role="group" aria-label="예상 차트 종목">
   <button data-i="3">코스피</button><button data-i="1">삼성전자</button>
   <button data-i="2">SK하이닉스</button><button data-i="0">미국 SOX</button>
 </div>
+<article class="paper" id="replay" hidden aria-labelledby="rp-title">
+  <div class="fc-top">
+    <div><h2 id="rp-title"></h2><p id="rp-caption"></p></div>
+    <select id="rp-model" aria-label="인터뷰 재현 방식"></select>
+  </div>
+  <div class="rp-key"><span>10월 30일에 계산한 선</span><span>이후 실제 등락률 · 12월 11일까지</span></div>
+  <div id="rp-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input id="rp-range" type="range" min="0" max="96" value="71" aria-label="재현 차트 날짜"><output id="rp-value" for="rp-range"></output></div>
+  <div id="rp-summary" aria-live="polite"></div>
+  <p id="rp-score"></p>
+  <details id="rp-more"><summary>8개 방식의 결과와 사용한 데이터</summary>
+    <div id="rp-table"></div><p id="rp-source"></p>
+    <p id="rp-dow"></p>
+    <p>윌리엄스는 한국 증시의 12월 초 반등과 이듬해 2월 중순까지의 상승 가능성을 언급했어요. 3월 중순 매수 기회는 반도체 관련 별도 발언이에요. 날짜 표시는 비교용이고 매매 신호가 아니에요.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/projection.md">원본 차트 대조와 재현 방법 ↗</a>　<a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s">인터뷰 ↗</a>
+  </details>
+</article>
 <article class="paper" id="forecast">
   <div class="fc-top">
     <div><h2 id="fc-title"></h2><p id="fc-scope"></p></div>

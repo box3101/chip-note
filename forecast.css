@@ -48,3 +48,45 @@
  #forecast{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* October interview replay */
+#outlook [hidden]{display:none!important}
+#replay{scroll-margin-top:210px}
+.fc-modes,.rp-key{display:flex;align-items:center;gap:6px}
+.fc-modes{padding:4px;border:1px solid #dbe3ee;border-radius:10px;background:#e9eef5}
+.fc-modes button{padding:8px 14px;font-size:14px;color:#53657b;border-radius:7px}
+.fc-modes [aria-pressed=true]{color:#214dac;background:white;box-shadow:0 1px 4px #25385c15}
+#rp-caption,#rp-score,#rp-more p,.rp-key{font-size:14px;color:var(--mut)}
+#rp-caption,#rp-score,#rp-more p{margin-top:6px}
+#rp-model{cursor:pointer;font:inherit;border-radius:7px;padding:9px;background:white;border:1px solid #d1dbe8}
+.rp-key{margin:18px 0 8px;gap:8px 22px;flex-wrap:wrap}
+.rp-key span:before{content:'';display:inline-block;width:16px;height:3px;vertical-align:middle;background:#08776d;margin-right:6px}
+.rp-key span+span:before{background:#3c69db}
+.rp-index .rp-key span+span{display:none}
+#rp-plot{height:clamp(255px,35vh,350px)}
+#replay .tracktime{display:flex;align-items:center;gap:12px;margin:7px 0 14px}
+#rp-value{flex:none;font-size:14px;font-weight:650}
+#rp-summary>div{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#rp-summary button{border:1px solid #dbe4ed;background:#f6f9fc;color:#526780;border-radius:8px;padding:9px 3px;font-size:14px}
+#rp-summary b{display:block;font-size:17px;color:#183657}
+#rp-summary button:hover{border-color:#08776d}
+#rp-summary p,#rp-more{margin-top:14px}
+#rp-summary strong{color:#08776d}
+#rp-more summary,#rp-more a{color:#254eaa;font-weight:650;cursor:pointer}
+#rp-table table{width:100%;margin-top:8px;border-collapse:collapse}
+#rp-table :is(td,th){padding:4px 0;text-align:right;border-bottom:1px solid var(--ln)}
+#rp-table :is(th,td):first-child{text-align:left}
+#rp-table button{color:#2955ab;padding:6px 0}
+#rp-table [aria-pressed=true]{text-decoration:underline;color:#08776d}
+@media(max-width:720px){
+ .fc-modes{width:100%;gap:2px}
+ .fc-modes button{padding:9px 1px;font-size:clamp(12px,3.5vw,14px);flex:1}
+ #replay{padding:14px}
+ #rp-model{width:100%}
+ #rp-title{font-size:18px}
+ #rp-plot text{font-size:10px}
+ #replay .tracktime{flex-direction:column;gap:1px}
+ #rp-value,#rp-caption,.rp-key,#rp-summary button,#rp-table,#rp-score,#rp-more p{font-size:12px}
+ #rp-summary p,#rp-more summary{font-size:14px}
+ #rp-summary b{font-size:15px}
+}
