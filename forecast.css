@@ -267,6 +267,37 @@
 @media(max-width:380px){#yr-blocks{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #yr-source[hidden]{display:none}
 #annual [hidden]{display:none}
+#yr-match h3{margin:10px 0;font-size:15px;color:#1d395d}
+.ma-controls,#ma-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ma-controls h3{margin-right:auto!important}
+#ma-feb{cursor:pointer;padding:8px 10px;border:1px solid var(--ln);border-radius:7px;font:inherit;background:#f1f6ff;color:#1e4f9e}
+#ma-key{font-size:13px;margin:12px 0}
+#ma-key span:before{content:"";display:inline-block;width:16px;vertical-align:middle;margin-right:5px;border-top:3px solid #255bc4}
+#ma-key span:nth-child(2):before{border-color:#b74c1a}
+#ma-key span:nth-child(3):before{border-color:#147864;border-top-style:dashed}
+#ma-plot svg{display:block;width:100%;height:225px;stroke:none;stroke-width:1;cursor:crosshair}
+#ma-week{width:calc(100% - 60px);margin:4px 14px 4px 46px;accent-color:#215abf}
+#ma-point{display:block;color:#163b70;font-weight:650;line-height:1.6;font-variant-numeric:tabular-nums}
+#ma-score{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#ma-score div{background:#f0f5fc;border-radius:8px;text-align:center;padding:9px 2px;font-size:13px}
+#ma-score b{display:block;font-size:17px;color:#183657}
+#ma-years{width:100%;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;border-collapse:collapse}
+#ma-years :is(td,th){padding:7px 3px;text-align:center;border-bottom:1px solid var(--ln)}
+#ma-years th{color:#38516f;background:#f3f7fc;font-size:13px}
+#ma-years td:last-child{text-align:right;padding-right:8px}
+#ma-years .aligned{font-weight:700;color:#0e7060}
+#ma-note,#ma-caption{font-size:13px}
+@media(max-width:740px){
+ #yr-match .ma-controls{display:grid;grid-template-columns:1fr 1.2fr;gap:7px}
+ #yr-match :is(#ma-feb,#ma-list,h3){grid-column:1/-1}
+ #ma-years,#ma-years th,#ma-score div,#ma-key{font-size:12px}
+ #ma-years :is(td,th){padding:7px 1px}
+ #ma-score b{font-size:15px}
+}
+@media(max-width:370px){
+ #ma-years,#ma-years th{font-size:11px}
+ #ma-years td:last-child{padding-right:0}
+}
 #st-controls,#st-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 #st-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
 #st-controls label{font-size:13px;line-height:1.6;color:#465d7b}

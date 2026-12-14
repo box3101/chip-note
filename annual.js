@@ -20,9 +20,15 @@
   }
   const reference=()=>year.value==='2026';
   function setYear(){
-    const steps=year.value==='steps';
-    market.hidden=model.hidden=el('standard').hidden=el('links').hidden=steps;
+    const steps=year.value==='steps',match=year.value==='match';
+    market.hidden=model.hidden=el('standard').hidden=el('links').hidden=steps||match;
     el('steps').hidden=!steps;
+    el('match').hidden=!match;
+    if(match){
+      el('title').textContent='가격과 시장 조건으로 과거 연도 선택';
+      showMatch();
+      return;
+    }
     if(steps){
       el('title').textContent='다우 · 두 해의 자연주기선';
       showSteps(data);
@@ -127,7 +133,7 @@
     draw();
   }
   function draw(){
-    if(!view||year.value==='steps'||!panel.open||!plot.clientWidth)return;
+    if(!view||el('standard').hidden||!panel.open||!plot.clientWidth)return;
     const {ref,row,calc,source,actual}=view,dates=row.dates,w=plot.clientWidth,n=Number(slider.value);
     const curves=[[calc,'#255bc4'],[actual,'#137e71'],[source,'#bb531c']].filter(([v])=>v?.length);
     const all=curves.flatMap(([v])=>v),lo=Math.min(...all),hi=Math.max(...all);
@@ -163,7 +169,7 @@
     el('point').textContent=dates[n]+' 주 · 표준화 값 · '+overlay+(view.blocks?'전체 ':'계산선 ')+num(calc[n],2)+' · 실제 '+(n<actual.length?num(actual[n],2):'미관측');
   }
   function showRoute(){
-    if(location.hash==='#steps'){year.value='steps';setYear();return}
+    if(['#steps','#match'].includes(location.hash)){year.value=location.hash.slice(1);setYear();return}
     const archive=location.hash==='#natural23',pair=location.hash==='#annual-vote';
     year.value=archive?'2023':pair?'2027':'2026';
     setYear();
@@ -179,7 +185,7 @@
     script.src='annual-data.js?v=2';
     script.onload=()=>{
       data=annualData;
-      year.replaceChildren(new Option('2026년 공개선','2026'),new Option('2027년 실험','2027'),new Option('다우 두 해 비교','steps'),
+      year.replaceChildren(new Option('2026년 공개선','2026'),new Option('2027년 실험','2027'),new Option('시장 조건 비교','match'),new Option('다우 두 해 비교','steps'),
         ...data.outlook[0].rows.slice(0,10).reverse().map(r=>new Option(r.year+'년 재현',r.year)));
       el('body').hidden=false;
       el('loading').hidden=true;
@@ -189,7 +195,7 @@
     document.head.append(script);
   }
   function reveal(){
-    if(!['#annual','#annual-vote','#natural23','#steps'].includes(location.hash))return;
+    if(!['#annual','#annual-vote','#natural23','#steps','#match'].includes(location.hash))return;
     panel.open=true;
     if(data)showRoute();
     requestAnimationFrame(()=>panel.scrollIntoView({behavior:'instant'}));

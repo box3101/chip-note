@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
 <link rel="stylesheet" href="audit.css"><script defer src="audit-data.js"></script><script defer src="audit.js"></script>
 <link rel="stylesheet" href="panic.css">
-<link rel="stylesheet" href="forecast.css?v=3">
+<link rel="stylesheet" href="forecast.css?v=4">
 <script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
 <script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
 <script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
@@ -33,7 +33,8 @@
 <script defer src="phase.js"></script>
 <script defer src="annual-vote.js"></script>
 <script defer src="steps.js"></script>
-<script defer src="annual.js?v=3"></script>
+<script defer src="match.js"></script>
+<script defer src="annual.js?v=4"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -115,6 +116,41 @@
         <select id="yr-model" aria-label="연간 예상선 계산 방식"></select>
       </div>
     </div>
+    <section id="yr-match" hidden>
+      <p id="ma-loading" role="status">과거 연도와 당시 발표 자료를 불러오고 있습니다.</p>
+      <div id="ma-body" hidden>
+        <div class="ma-controls">
+          <select id="ma-asset" aria-label="조건 비교 대상"></select>
+          <select id="ma-year" aria-label="조건 비교 연도"></select>
+          <button id="ma-feb" type="button">2월 중순 보기</button>
+        </div>
+        <p id="ma-cut"></p>
+        <div id="ma-key"><span>가격과 조건</span><span>가격만</span><span id="ma-real">실제 종가</span></div>
+        <div id="ma-plot" role="img" aria-label="연초 대비 과거 5개 연도 평균 등락률 비교"></div>
+        <input type="range" id="ma-week" min="0" max="51" aria-label="비교할 주 선택">
+        <output id="ma-point" for="ma-week"></output>
+        <p id="ma-caption">각 선은 첫 금요일 대비 변화율입니다. 과거 5개 연도의 평균은 목표 수익률이 아닙니다. 휴장일은 직전 종가를 씁니다.</p>
+        <h3>4주 방향 적중 · 2004~2026년</h3>
+        <div id="ma-score"></div>
+        <p id="ma-outcome"></p>
+        <div class="ma-controls">
+          <h3>참조한 다섯 해</h3>
+          <select id="ma-list" aria-label="참조 연도 선택 기준">
+            <option value="full">가격과 당시 조건</option>
+            <option value="price">가격만</option>
+            <option value="revised">개정치 사용 시 · 사후 비교</option>
+          </select>
+        </div>
+        <p id="ma-input"></p>
+        <table id="ma-years" aria-label="과거 연도별 가격 상관과 시장 조건 일치 여부">
+          <thead><tr><th>연도</th><th>가격<br>상관</th><th>금리</th><th>유가</th><th>산업<br>생산</th><th>임기</th><th id="ma-date"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="ma-note"></p>
+        <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/match.md">선정 기준과 실패 사례 ↗</a>
+          <a href="#annual">2026년 공개선 보기</a></div>
+      </div>
+    </section>
     <section id="yr-steps" hidden>
       <p id="st-loading" role="status">두 해의 계산 결과를 불러오고 있습니다.</p>
       <div id="st-body" hidden>
@@ -164,6 +200,7 @@
     <button type="button" id="yr-winner" hidden></button>
     </div>
     <div class="fc-links" id="yr-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+      <a href="#match">가격과 시장 조건으로 연도 선택</a>
       <a href="#steps">다우 2023년·2026년 비교</a>
       <a href="#annual-vote">연초~2월 중순 비교</a>
       <a href="#natural23">2023년 자연주기선</a>

@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [시장 조건으로 과거 연도 선택](https://box3101.github.io/chip-note/#match)에서 가격만으로 고른 다섯 해와 금리·WTI·산업생산·대통령 임기를 반영한 다섯 해를 비교합니다. [23년 검증과 2월 중순 사례](method/match.md)에 당시 발표 자료와 개정치의 차이를 기록했습니다.
 - [다우 자연주기선 두 해 비교](https://box3101.github.io/chip-note/#steps)에서 2023년과 2026년의 공개선에 같은 계산법을 적용합니다. 참조 연도·등락 누계·파동 설정을 바꾸고 [108개 조합의 재현성과 실제 방향 적중](method/steps.md)을 확인할 수 있습니다.
 - [연초에서 2월 중순까지](https://box3101.github.io/chip-note/#annual-vote) 두 연간 평균선의 방향을 확인하고, 4주 단위로 비교합니다. [2023년 자연주기선](https://box3101.github.io/chip-note/#natural23)의 지수 판독과 [다우·S&P 500의 22년 검증](method/committee.md)을 함께 볼 수 있습니다.
 - [연간 예상 차트](https://box3101.github.io/chip-note/#annual)에서 윌리엄스의 2026년 다우·엔비디아 공개선과 실제 종가를 비교합니다. 7개 시장의 2016~2025년 재현과 2027년 실험에는 [별도로 검증한 8가지 계산법](method/annual.md)을 사용합니다.
