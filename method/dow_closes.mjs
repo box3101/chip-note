@@ -10,6 +10,7 @@ export function dowCloses(root){
     if(date>='1914-12'&&date<'1985')prices.set(date,Number(x));
   }
   for(const row of read(join(root,'dow.raw')).split(/\r?\n/).slice(1)){
+    if(!row.trim())continue;
     const [date,x]=row.split(',');
     if(date<'1999')prices.set(date,Number(x));
   }

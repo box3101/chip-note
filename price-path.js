@@ -1,0 +1,244 @@
+function mountPricePath(engine,history,tests){
+  'use strict';
+  const panel=document.getElementById('generate');
+  panel.innerHTML=`
+  <style>
+    #generate{font-family:inherit;scroll-margin-top:115px;color:#182940;min-width:0;overflow-wrap:anywhere;margin:12px 0 28px;line-height:1.55}
+    #generate *{box-sizing:border-box}
+    #generate h2{margin:0;font-size:clamp(19px,3vw,25px);letter-spacing:-.04em}
+    #generate p{margin:6px 0 12px;font-size:14px;line-height:1.55;color:#526379}
+    #generate .pg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    #generate .pg-fields{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:10px;margin:16px 0 10px}
+    #generate label{display:block;min-width:0;font-size:13px;font-weight:600;color:#526379}
+    #generate :is(button,select,input:not([type=range],[type=checkbox])){font:inherit;min-width:0;min-height:40px;background:white;border:1px solid #c7d3e4;color:#203c67;border-radius:9px;cursor:pointer;padding:7px 10px}
+    #generate :is(select,input[type=date]){display:block;width:100%;margin-top:4px;font-size:15px}
+    #generate button{font-size:14px;font-weight:600}
+    #generate button:hover{background:#f0f5ff}
+    #generate #pg-export{background:#164ec5;border-color:#164ec5;color:white}
+    #generate button:disabled{opacity:.5;cursor:default}
+    #generate .pg-keys{font-size:13px;margin:16px 0 4px;gap:8px 16px}
+    #generate .pg-keys span:before{content:'';display:inline-block;width:17px;margin-right:5px;border-top:3px solid #215bd6;vertical-align:middle}
+    #generate .pg-keys span:nth-child(2):before{border-top:3px dashed #b75900}
+    #generate .pg-keys span:nth-child(3):before{border-color:#344255}
+    #generate input{accent-color:#215bd6;vertical-align:middle}
+    #generate #pg-time{margin:0;width:100%;height:36px;cursor:pointer}
+    #pg-graph{min-width:0;cursor:crosshair;touch-action:pan-y}
+    #pg-graph svg{width:100%;height:auto;display:block}
+    #pg-graph svg text{fill:#526379;font-size:12px;stroke:none;font-weight:500}
+    #pg-graph svg :is(rect,polygon){stroke:none}
+    #pg-values{font-size:14px;display:block;padding:11px 12px;border-radius:9px;background:#f2f6fd;font-variant-numeric:tabular-nums;line-height:1.7}
+    #generate #pg-error{color:#a52626}
+    #generate details{margin:14px 0;font-size:14px;border-top:1px solid #dae3f0;padding-top:12px}
+    #generate summary{cursor:pointer;font-weight:650}
+    #generate #pg-sources{max-height:215px;overflow:auto;margin:6px 0;font-variant-numeric:tabular-nums}
+    #generate #pg-sources div{display:flex;gap:6px;justify-content:space-between;border-bottom:1px solid #edf1f7;padding:5px 0}
+    #generate #pg-sources span{white-space:nowrap}
+    #generate #pg-fit{color:#163d83;background:#eef4ff;padding:10px;border-radius:9px}
+    #generate [hidden]{display:none!important}
+    @media(max-width:620px){
+      #generate .pg-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px}
+      #generate .pg-fields label:last-child{grid-column:1/-1}
+      #generate :is(button,select,input[type=date]){font-size:13px;padding:6px}
+      #generate .pg-keys{gap:5px 10px;font-size:12px}
+      #pg-sources{font-size:12px}
+    }
+  </style>
+  <h2 id="pg-title">종가로 그리는 예상선</h2>
+  <p>기준일을 100으로 두고 그날까지의 종가로 계산한 칩노트 실험선입니다. 윌리엄스의 원래 공식은 확인되지 않았습니다.</p>
+  <div class="pg-fields">
+    <label>시장·종목<select id="pg-code"></select></label>
+    <label>계산 기준일<input type="date" id="pg-date"></label>
+    <label>표시 기간<select id="pg-span"><option value="183">앞으로 6개월</option><option value="365">앞으로 1년</option><option value="full" selected>다다음 해 말까지</option></select></label>
+  </div>
+  <div class="pg-row">
+    <button id="pg-last" type="button">마지막 종가</button>
+    <button id="pg-winter" type="button">코스피 · 인터뷰 시점</button>
+    <button id="pg-import" type="button">내 종가 CSV</button>
+    <input type="file" id="pg-file" accept=".csv,text/csv" hidden>
+  </div>
+  <p id="pg-error" role="alert" hidden></p>
+  <div id="pg-body">
+    <div class="pg-keys pg-row"><span>유사도 가중</span><span>동일 비중</span><span>실제 종가</span>
+      <label><input type="checkbox" id="pg-band"> 과거 중간 50%</label>
+      <label><input type="checkbox" id="pg-show"> 이후 실제값</label>
+    </div>
+    <div id="pg-graph" role="img" aria-label="기준일 전후 실제 종가와 두 예상 경로"></div>
+    <input id="pg-time" type="range" aria-label="경로 날짜 선택" min="0" step="1">
+    <output id="pg-values" for="pg-time"></output>
+    <p id="pg-turn-note">가중선에서 앞뒤 21일 기준으로 굴곡이 뚜렷한 날</p>
+    <div id="pg-turns" class="pg-row" style="margin:10px 0" aria-label="표시 기간의 가중 경로에서 저점과 고점 찾기"></div>
+    <p id="pg-window"></p>
+    <p id="pg-fit"></p>
+    <details><summary>참조 연도와 계산 기준</summary>
+      <p id="pg-info"></p>
+      <p>과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
+      <p>가중 경로에서 앞뒤 21일 안의 고점과 저점 중 양쪽 변화 폭이 가장 큰 지점을 표시합니다. 이 날짜는 곡선의 굴곡을 확인하기 위한 것이며 실제 매매 신호로 검증되지 않았습니다.</p>
+      <p>아래는 시작일과 종료일, 유사도 가중치입니다. 과거 중간 50%는 참조 경로들의 25~75백분위입니다. 경로 간 기간이 겹치며 실제 미래가 이 안에 들 확률을 뜻하지 않습니다.</p>
+      <div id="pg-sources"></div>
+      <p>과거 날짜를 선택하면 이후 실제값을 별도로 켤 수 있습니다. 기준일 이전의 실제 종가는 기준일 종가를 100으로 맞췄습니다. 휴장일은 직전 종가로 표시합니다.</p>
+    </details>
+    <div class="pg-row">
+      <button type="button" id="pg-export">예상선 CSV 저장</button>
+      <button type="button" id="pg-offline">오프라인 도구 저장</button>
+    </div>
+  </div>
+  <p>내 CSV는 date,close 두 열의 일별 종가를 권장합니다. 날짜는 YYYY-MM-DD, 종가는 천 단위 쉼표 없이 입력하세요. 업로드한 자료는 브라우저 안에서만 계산하고 오프라인 도구에는 기본 9개 시장만 담습니다.</p>`;
+  const el=k=>panel.querySelector('#pg-'+k);
+  const code=el('code'),date=el('date'),span=el('span'),slider=el('time'),graph=el('graph');
+  const {day,iso,asof,unpack}=engine;
+  const cache=new Map();
+  let rows,result,visible,guide,px,name;
+  const fmt=x=>x.toFixed(2);
+  for(const [k,v] of Object.entries(history))code.add(new Option(v.name,k));
+  function move(){
+    if(!guide)return;
+    const i=+slider.value,p=result.points[i],v=visible[i];
+    const x=px(i);
+    guide.setAttribute('transform','translate('+x+',0)');
+    const label=[p.date,'유사도 가중 '+fmt(p.value),'동일 비중 '+fmt(p.equal)];
+    if(el('band').checked)label.push('중간 50% '+fmt(p.low)+'~'+fmt(p.high));
+    if(v!=null)label.push('실제 '+fmt(v));
+    el('values').textContent=label.join(' · ');
+    slider.setAttribute('aria-valuetext',el('values').textContent);
+  }
+  function turns(points){
+    const buttons=[];
+    for(const sign of [-1,1]){
+      let best=0,idx;
+      for(let i=21;i+21<points.length;i++){
+        const block=points.slice(i-21,i+22).map(p=>sign*p.value);
+        const peak=block[21];
+        if(block.indexOf(Math.max(...block))!==21)continue;
+        const change=peak-Math.max(Math.min(...block.slice(0,21)),Math.min(...block.slice(22)));
+        if(change>best){best=change;idx=i}
+      }
+      if(idx!==undefined){
+        const b=document.createElement('button');
+        b.type='button';b.textContent=(sign===1?'국지 고점 ':'국지 저점 ')+points[idx].date;
+        b.onclick=()=>{slider.value=idx;move()};
+        buttons.push(b);
+      }
+    }
+    el('turn-note').hidden=!buttons.length;
+    el('turns').replaceChildren(...buttons);
+  }
+  function draw(){
+    if(!result||!graph.clientWidth)return;
+    const cut=day(result.date),max=result.points.length-1;
+    const n=span.value==='full'?max:Math.min(+span.value,max),past=Math.min(60,Math.floor(n/5));
+    slider.max=n;
+    const w=graph.clientWidth,h=w<520?250:325,L=42,R=w-12,B=h-29;
+    const p=result.points.slice(0,n+1);
+    turns(p);
+    const anchor=asof(rows,cut)[1],last=rows.at(-1)[0];
+    function real(i){
+      const d=cut+i;
+      if(d>last||(i>0&&!el('show').checked))return null;
+      const r=asof(rows,d);
+      return r&&d-r[0]<=14?100*Math.exp(r[1]-anchor):null;
+    }
+    const actual=Array.from({length:n+past+1},(_,i)=>real(i-past));
+    visible=actual.slice(past);
+    const band=el('band').checked;
+    const all=p.flatMap(x=>band?[x.low,x.high,x.value,x.equal]:[x.value,x.equal]).concat(actual.filter(v=>v!=null));
+    const a=Math.min(...all),b=Math.max(...all);
+    const step=Math.max(.5,Math.ceil((b-a)/5*2)/2);
+    const min=Math.floor((a-.25*step)/step)*step,maxY=Math.ceil((b+.25*step)/step)*step;
+    px=i=>L+(R-L)*(i+past)/(n+past);
+    const y=v=>B-(B-22)*(v-min)/(maxY-min);
+    const pt=(i,v)=>px(i).toFixed(2)+','+y(v).toFixed(2);
+    let body='';
+    for(let v=min;v<=maxY;v+=step){
+      body+='<path stroke="#dde6ef" d="M'+L+' '+y(v)+'H'+R+'"/><text text-anchor="end" x="37" y="'+(y(v)+4)+'">'+v+'</text>';
+    }
+    if(band)body+='<polygon fill="#dfebfd" opacity=".68" points="'+p.map((v,i)=>pt(i,v.low)).concat(p.map((v,i)=>pt(i,v.high)).reverse()).join(' ')+'"/>';
+    body+='<path stroke="#8b9bb0" stroke-dasharray="4 4" d="M'+L+' '+y(100)+'H'+R+'M'+px(0)+' 17V'+B+'"/><text x="'+px(0)+'" y="12" text-anchor="middle">기준일</text>';
+    const count=Math.max(2,Math.floor((R-px(0))/83));
+    for(let j=0;j<=count;j++){
+      const i=Math.round(n*j/count);
+      body+='<text x="'+px(i)+'" y="'+(B+20)+'" text-anchor="'+(j===count?'end':'middle')+'">'+p[i].date.slice(0,7)+'</text>';
+    }
+    for(const [key,color] of [['equal','#b75900'],['value','#215bd6']]){
+      body+='<polyline fill="none" stroke="'+color+'" stroke-width="2.25" '+(key==='equal'?'stroke-dasharray="5 3"':'')+' points="'+p.map((v,i)=>pt(i,v[key])).join(' ')+'"/>';
+    }
+    const observed=actual.map((v,i)=>v==null?'':(actual[i-1]==null?'M':'L')+pt(i-past,v)).join('');
+    body+='<path d="'+observed+'" stroke="#344255" stroke-width="2" fill="none"/><g id="pg-guide"><path d="M0 18V'+B+'" stroke="#215bd6" stroke-dasharray="2 3"/></g>';
+    graph.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+body+'</svg>';
+    guide=el('guide');
+    el('window').textContent='마지막 입력 '+result.through+' · '+result.inputs.length+'개 과거 경로 · 표시 종료 '+p[n].date;
+    move();
+  }
+  function calculate(){
+    result=null;guide=null;el('error').hidden=true;
+    try{
+      result=engine.generate(rows,date.value);
+      el('title').textContent=name+' 예상선';
+      el('body').hidden=false;
+      el('show').checked=false;
+      el('show').disabled=day(result.date)>=rows.at(-1)[0];
+      slider.max=result.points.length-1;
+      slider.value=Math.min(66,+slider.max);
+      const back=tests[code.value];
+      const finished=back?.origins.filter(a=>day(a[0]+'-12-11')+364<=day(result.date))||[];
+      const hit=[1,2,3].map(i=>finished.reduce((n,a)=>n+a[i],0));
+      el('fit').textContent=finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
+      el('info').textContent=result.date+' 기준으로 '+result.points.at(-1).date+'까지 계산했습니다. CSV에는 전체 기간이 들어갑니다.';
+      el('sources').replaceChildren(...result.inputs.map(a=>{
+        const row=document.createElement('div'),w=document.createElement('span');
+        row.textContent=a.start+' ~ '+a.end;
+        w.textContent=(100*a.weight).toFixed(2)+'%';row.append(w);return row;
+      }));
+      draw();
+    }catch(e){
+      el('title').textContent=name+' 예상선';el('body').hidden=true;
+      el('error').hidden=false;el('error').textContent=e.message;
+    }
+  }
+  function select(forceLast=false){
+    const key=code.value;
+    if(!cache.has(key))cache.set(key,unpack(history[key]));
+    rows=cache.get(key);
+    name=history[key]?.name||'내 CSV';
+    date.min=iso(rows[0][0]);date.max=iso(rows.at(-1)[0]);
+    if(forceLast||!date.value||date.value>date.max||date.value<date.min)date.value=date.max;
+    calculate();
+  }
+  function save(text,type,filename){
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([text],{type}));link.download=filename;
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  }
+  el('file').onchange=async e=>{
+    const input=e.target,file=input.files[0];
+    if(!file)return;
+    try{
+      if(file.size>8000000)throw Error('8MB 이하의 일별 CSV를 선택하세요.');
+      const parsed=engine.csv(await file.text());
+      if(!cache.has('local'))code.add(new Option('내 CSV','local'));
+      cache.set('local',parsed);code.value='local';select(true);
+    }catch(err){el('error').textContent='CSV를 열지 못했습니다. 기존 자료를 유지합니다. '+err.message;el('error').hidden=false}
+    finally{input.value=''}
+  };
+  el('import').onclick=()=>el('file').click();
+  el('last').onclick=()=>select(true);
+  el('winter').onclick=()=>{
+    code.value='KOSPI';span.value='183';date.value='2026-10-30';select();
+    slider.value=day('2027-02-15')-day(result.date);move();
+  };
+  el('export').onclick=()=>save(engine.exportCSV(result),'text/csv;charset=utf-8',code.value+'-'+result.date+'.csv');
+  el('offline').onclick=()=>{
+    const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칩노트 예상선</title><body style="font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 12px"><main id="generate"></main><script>'+
+      makePricePath.toString()+'\n'+mountPricePath.toString()+'\nmountPricePath(makePricePath(),'+JSON.stringify(history)+','+JSON.stringify(tests)+');<\/script></body></html>';
+    save(html,'text/html;charset=utf-8','chip-note-path.html');
+  };
+  graph.onpointerdown=e=>{
+    const x=e.clientX-graph.getBoundingClientRect().left;
+    slider.value=Math.round((x-px(0))/(px(1)-px(0)));move();
+  };
+  code.onchange=()=>select();date.onchange=calculate;
+  span.onchange=el('band').onchange=el('show').onchange=draw;
+  slider.oninput=move;
+  select(true);
+  new ResizeObserver(draw).observe(graph);
+}
+mountPricePath(PricePath,pathHistory,pathTest);
