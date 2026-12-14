@@ -29,6 +29,7 @@
 <script defer src="memory-data.js"></script><script defer src="memory.js"></script>
 <script defer src="absorb-study.js"></script><script defer src="absorb.js"></script>
 <script defer src="exit.js"></script>
+<script defer src="continuation.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -98,6 +99,34 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="continuation" class="paper research-panel">
+  <summary>2월 중순 전망과 급락 후 상승 지속 · 조건별 검증</summary>
+  <p id="ct-loading" role="status">비교 자료를 불러오고 있습니다.</p>
+  <div id="ct-body" hidden>
+    <div class="fc-top"><h2>코스피는 2월 중순까지 올랐을까?</h2>
+      <select id="ct-year" aria-label="비교할 겨울"></select>
+    </div>
+    <p>12월 11일 기준으로 다시 계산한 칩노트 가설입니다. 인터뷰의 12월 7일 전후 반등 전망과 시작일이 달라요.</p>
+    <div id="ct-winter"></div>
+    <p id="ct-result" aria-live="polite"></p>
+    <p id="ct-check"></p>
+    <div class="fc-top"><h2>급락 후 63일째 수익이 났다면</h2>
+      <select id="ct-group" aria-label="반등 종목군"><option value="all">전체 종목</option>
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="others">기존 6종목</option><option value="extra">추가 191종목</option></select>
+    </div>
+    <p>첫 10거래일 기관 순매수 후 12일째 시가에 샀다고 가정했어요. 주기선·SOX·거시 여건에 수급 지속을 더해, 64일 시가부터 126일 종가까지 추가로 오른 비율과 수익률 중앙값을 비교합니다.</p>
+    <div id="ct-bars"></div>
+    <p id="ct-bias"></p>
+    <label for="ct-case">급락일별 사례</label>
+    <select id="ct-case"></select>
+    <div id="ct-signs"></div>
+    <p id="ct-detail" aria-live="polite"></p>
+    <p id="ct-ref"></p>
+    <p>세금·비용·배당을 반영하지 않은 과거 모의 결과입니다. 윌리엄스의 원본 계산식과 일치하는지는 확인되지 않았습니다.</p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/continuation.md">검증 결과와 실패 사례 ↗</a><a href="#exits">매도일별 비교 ↓</a></div>
+  </div>
+</details>
 <details id="exits" class="paper research-panel">
   <summary>언제 팔았어야 할까? · 63일, 70일, 조건별 매도 비교</summary>
   <div class="fc-top"><h2>기관 매수 뒤 보유 기간별 성과</h2>
