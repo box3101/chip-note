@@ -13,6 +13,27 @@ const near=(x,y)=>assert(Math.abs(x-y)<1e-6);
 const eq=(x,y)=>assert(sameJsonValue(x,y));
 const check=(a,b)=>a.forEach((x,i)=>near(x,b[i]));
 const {overlap:q,apple:d,markets}=data;
+const forecast=JSON.parse(read('../forecast-data.js').split('=')[1].trim().slice(0,-1));
+const daily=runInNewContext(read('../cycle-data.js')+'\ncycleData.daily');
+assert.equal(forecast.dates.length,67);
+assert.equal(forecast.dates.at(-1),'2026-12-11');
+assert.equal(daily.dates[66],forecast.dates.at(-1));
+const sox=math.soxInput(daily.tests,markets[0].prior);
+const inputs=[sox,...['005930','000660','KOSPI'].map(k=>forecast[k].relative)];
+markets.forEach((m,j)=>{
+  const prices=inputs[j];
+  assert.equal(prices.length,262);
+  assert.equal(m.dates[0],forecast.dates.at(-1));
+  assert.equal(m.dates.length,67);
+  assert(prices.every(p=>p>0));
+  for(const [i,v] of m.variants.entries()){
+    const wave=math.series(prices,195,133,i);
+    check(wave.slice(66),v.now);
+    assert(v.turns.every(k=>k>0&&k<66));
+    // The final 66 prices are never needed for this projection.
+    check(math.series(prices.slice(0,-66),195,133,i),wave);
+  }
+});
 assert.equal(q.dates.length,38);near(math.corr(q.first,q.second),q.repeat);near(math.corr(q.first,q.price),q.actual);
 const dirs=a=>math.change(a).map(Math.sign);
 for(const [x,n] of [[q.second,34],[q.price,17]])assert.equal(dirs(q.first).filter((v,i)=>v===dirs(x)[i]).length,n);

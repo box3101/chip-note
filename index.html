@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f7f9"><title>칩노트 · 반도체 주기와 3개월 전망</title>
+<meta name="theme-color" content="#f4f7f9"><title>칩노트 · 시장 예상 차트와 패닉·매집</title>
 <link rel="stylesheet" href="ispark-ui.css">
 <link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="icon" href="chip.svg"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
 <link rel="stylesheet" href="audit.css"><script defer src="audit-data.js"></script><script defer src="audit.js"></script>
 <link rel="stylesheet" href="panic.css">
+<link rel="stylesheet" href="forecast.css">
+<script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
+<script defer src="panic.js"></script><script defer src="forecast-data.js"></script><script defer src="forecast.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -29,17 +32,113 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </defs></svg>
 <header><div class="wrap top"><a class="brand" href="#top"><img src="chip.svg" width="35" height="35" alt="">칩노트</a>
-<div class="ui-tab size-md mainnav"><nav class="ui-tab-inner" aria-label="그래프 바로가기"><a class="ui-tab-item" href="#outlook"><span class="ui-tab-item-label">3개월 전망</span></a><a class="ui-tab-item" href="#demand"><span class="ui-tab-item-label">수요·이익</span></a><a class="ui-tab-item" href="#earn"><span class="ui-tab-item-label">실적·주가</span></a><a class="ui-tab-item" href="#lab"><span class="ui-tab-item-label">기대치</span></a><a class="ui-tab-item" href="#oil"><span class="ui-tab-item-label">유가</span></a><a class="ui-tab-item" href="#after"><span class="ui-tab-item-label">발표 후</span></a></nav></div>
+<div class="ui-tab size-md mainnav"><nav class="ui-tab-inner" aria-label="그래프 바로가기"><a class="ui-tab-item" href="#outlook"><span class="ui-tab-item-label">예상 차트</span></a><a class="ui-tab-item" href="#panic"><span class="ui-tab-item-label">패닉·매집</span></a><a class="ui-tab-item" href="#peers"><span class="ui-tab-item-label">8종목 비교</span></a><a class="ui-tab-item" href="#cycles"><span class="ui-tab-item-label">주기 검증</span></a><a class="ui-tab-item" href="#demand"><span class="ui-tab-item-label">수요·이익</span></a><a class="ui-tab-item" href="#earn"><span class="ui-tab-item-label">실적·주가</span></a><a class="ui-tab-item" href="#oil"><span class="ui-tab-item-label">유가</span></a></nav></div>
 <button type="button" class="src ui-button variant-outline size-md shape-rounded" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></div></header>
 <main class="wrap" id="top">
 <section id="outlook">
-<div class="ui-page-header size-md">
-  <div class="ui-page-header-main"><div class="ui-page-header-title-row">
-    <h1 class="ui-page-header-title">반도체 시장 전망</h1><span class="ui-badge variant-primary shape-pill size-md">3개월</span>
-  </div><div class="ui-page-header-details"><p class="ui-page-header-description"><a class="feb-link" href="#chips">2월 반도체 비교 ↓</a>　<a class="feb-link" href="#interview">코스피 검증 ↓</a>　<a class="feb-link" href="#audit">주기선 검산 ↓</a>　<a class="feb-link" href="panic.html#000660">패닉과 매집 →</a>　 <a class="feb-link" href="#chipForecast">반도체 전망 바로 가기 ↓</a></p></div></div>
-  <div class="ui-page-header-actions"><span class="asof"><svg><use href="#calendar"/></svg><time datetime="2026-12-11">2026. 12. 11.</time> 종가 기준</span></div>
+
+<div class="fc-top">
+  <h1>시장 예상 차트</h1>
+  <time datetime="2026-12-11">2026. 12. 11. 종가 기준</time>
 </div>
-<div class="cycle-section" id="cycles">
+<div id="fc-assets" role="group" aria-label="예상 차트 종목">
+  <button data-i="3">코스피</button><button data-i="1">삼성전자</button>
+  <button data-i="2">SK하이닉스</button><button data-i="0">미국 SOX</button>
+</div>
+<article class="paper" id="forecast">
+  <div class="fc-top">
+    <div><h2 id="fc-title"></h2><p id="fc-scope"></p></div>
+    <div class="fc-tools"><label><input id="fc-overlay" type="checkbox" checked> 과거 주기선 겹치기</label>
+    <select aria-label="주기선 추정식" id="fc-model">
+      <option value="1">B식 · 21·42·63일 평균</option>
+      <option value="0">A식 · 21·63일 가중</option>
+    </select></div>
+  </div>
+  <div id="fc-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input id="fc-range" type="range" min="0" max="132" value="66" aria-label="차트 날짜"><output id="fc-value" for="fc-range"></output></div>
+  <div id="fc-turns" role="group" aria-label="주기선 전환점 후보로 이동"></div>
+  <p id="fc-check"></p>
+  <details><summary>윌리엄스 공개 차트와 어떻게 다른가요?</summary>
+    <p>칩노트가 공개 그림에서 추정한 주기선이에요. 기준일에서 132거래일 전부터 과거 등락률을 옮겨 그렸어요. 주기선의 높이는 가격이나 기대 수익률을 뜻하지 않아요. 고점과 저점은 양옆의 변동 폭이 큰 내부 전환점이라 전체 최고·최저와 다를 수 있어요.</p>
+    <p>국내 종가는 패닉 분석과 같은 네이버 자료예요. 아래의 과거 연구는 다른 시세 자료를 사용해 12월 11일 삼성전자와 SK하이닉스 종가가 달라요. 두 시세로 계산한 향후 66거래일 주기선은 반올림 오차 안에서 일치했어요. 미국 SOX의 과거 주기선은 기존 연구에 저장된 등락률로 복원한 근삿값이에요.</p>
+    <a href="#curve">공개 차트와 비교 ↓</a>　<a href="#audit">추정식 검증 ↓</a>
+  </details>
+</article>
+<div id="fc-state"></div>
+<section id="panic" class="study" aria-labelledby="panic-title">
+  <div class="row section-title"><h2 id="panic-title">패닉과 매집</h2><a href="#how">계산 기준</a></div>
+  <div role="group" id="panic-assets" aria-label="시장과 종목"></div>
+  <noscript>이 화면의 계산 결과를 보려면 자바스크립트를 켜 주세요.</noscript>
+  <section class="box" id="conditions" aria-label="현재 가격과 수급"></section>
+  <section id="compare" aria-labelledby="question">
+    <div class="row section-title"><h2 id="question">수급에 따라 달라진 63거래일</h2><span id="scope"></span></div>
+    <div class="columns">
+      <div class="box comparison">
+        <div class="controls">
+          <label>판단 시점<select id="panic-when"></select></label>
+          <label>수급 기준<select id="who"></select></label>
+          <label id="period-label">급락 발생 연도<select id="panic-period"></select></label>
+        </div>
+        <p id="rule"></p>
+        <div id="results" aria-live="polite"></div>
+        <div id="finding"></div>
+        <details id="robust"><summary>급락 폭과 대기 기간을 바꾸면?</summary><div id="grid"></div></details>
+      </div>
+      <article class="box" id="example" aria-labelledby="example-h">
+        <div class="row"><h3 id="example-h">한 건씩 살펴보기</h3><span id="case-no"></span></div>
+        <div class="row picker">
+          <button type="button" id="prev" aria-label="이전 사례">‹</button>
+          <select id="panic-pick" aria-label="사례 날짜"></select>
+          <button type="button" id="next" aria-label="다음 사례">›</button>
+        </div>
+        <div id="case-detail" aria-live="polite"></div>
+      </article>
+    </div>
+    <details class="box" id="all"><summary>모든 사례와 수급 확인하기</summary><p>판단일을 누르면 위 그래프에 해당 사례가 표시돼요.</p><div id="records"></div></details>
+  </section>
+  <section id="peers" class="box macro" aria-labelledby="peers-h">
+    <h2 id="peers-h">기관 순매수 효과가 다른 종목에서도 나타났을까?</h2>
+    <p>첫 급락 후 판단일 전 거래일까지의 기관 수급을 비교했어요. 이 표는 위 조건과 별도로 <strong>다음 거래일 시가</strong>에 진입해 63번째 거래일 종가까지 측정해요.</p>
+    <div class="controls">
+      <label>대기 기간과 수급<select id="lag"><option value="rows">4주 뒤 · 기관 20일</option><option value="fast">2주 뒤 · 기관 10일 (추가 탐색)</option></select></label>
+      <label>판단 연도<select id="era"><option value="all">2005~2026</option><option>2005~2010</option><option>2011~2018</option><option>2019~2026</option></select></label>
+    </div>
+    <div class="columns">
+      <div>
+        <p>종목을 눌러 위험과 실패 사례를 확인하세요. 각 칸은 상승 건수와 수익률 중앙값이에요.</p>
+        <div id="peer-list"></div>
+      </div>
+      <div id="peer-detail" aria-live="polite"></div>
+    </div>
+    <p>전체 기간 하이닉스는 2주와 4주 뒤의 수급 분류가 25건 모두 같았어요. 2주 뒤 순매수 10건 중 9건은 이미 첫 급락일보다 올랐고, 2주 차 진입 시가에서 4주 차 진입 시가까지 오른 건 6건이에요. 두 결과는 같은 급락을 사용해요.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/flow.md">시기별 검증과 데이터 한계 ↗</a>
+  </section>
+  <section aria-labelledby="macro-h" class="box macro">
+    <h2 id="macro-h">코스피와 함께 볼 세 변수</h2>
+    <p>각각 마지막 관측일과 4주 전을 비교했어요. 위 수급 분류에는 반영하지 않았어요.</p>
+    <div id="macro"></div>
+    <p>금은 환헤지한 금선물 ETF로 측정해 현물 금값과 다를 수 있어요. 유가와 코스피 사이의 시차는 별도로 검증해야 해요.</p>
+  </section>
+  <section id="how" class="box">
+    <h2>신호를 읽는 순서</h2>
+    <ol>
+      <li><strong>수요와 이익</strong>　<a href="#demand">수요·이익</a>에서 주문과 실적 전망이 유지되는지 먼저 살펴보세요. 이 분석은 기업의 질을 평가하지 않아요.</li>
+      <li><strong>첫 급락</strong>　주 마지막 종가가 13주 전보다 10% 이상 낮고 직전 13주에는 이런 하락이 없었던 주예요. 방송 차트에 근접한 대용 지표를 사용했어요. 윌리엄스의 원식은 확인하지 못했어요.</li>
+      <li><strong>수급 확인</strong>　국내는 판단일 전 거래일까지의 순매수 수량을 봐요. 코스피는 삼성전자와 SK하이닉스 모두 같은 조건을 충족해야 해요. 미국은 해당 지수선물에서 자산운용사의 매수 계약 수와 순포지션이 4주간 함께 늘었는지 봐요. 기준 주 금요일보다 10일 이상 앞선 자료만 쓰고 공표가 지연된 기간은 제외했어요.</li>
+      <li><strong>가격 전환</strong>　이번 주 종가가 직전 두 주의 종가를 모두 넘었는지 별도로 표시해요. 매집 주체의 의도나 추세 지속 여부는 확인할 수 없어요.</li>
+      <li><strong>이후 경로</strong>　판단일 종가에서 63거래일 뒤까지 배당·비용을 제외한 가격 변화를 봐요. 추가 하락은 판단일을 포함한 최저 종가 기준이에요. 7일 내 저점은 그 최저점까지 달력으로 7일 이내였다는 뜻이에요. 실제 체결 성과와는 달라요.</li>
+    </ol>
+    <p>가격과 수급은 고정된 과거 자료예요. 여러 조건을 살피다 발견한 결과에는 우연이 섞일 수 있어요.</p>
+    <div class="sources">
+      <a href="https://github.com/box3101/chip-note/blob/main/method/panic.md">검증 기록과 출처 ↗</a>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/panic.py">계산 코드 ↗</a>
+      <a href="#oil">유가 비교로 이동 →</a>
+    </div>
+  </section>
+</section>
+<details id="cycles" class="cycle-section">
+<summary>주기 검증과 과거 전망</summary>
+<div class="fc-links"><a href="#chips">2월 반도체 비교</a><a href="#interview">코스피 인터뷰</a><a href="#curve">공개선 복원</a><a href="#chipForecast">전환점 분석</a></div>
 <section id="chips" class="paper feb" aria-labelledby="chip3Title">
 <div class="feb-head"><div><span class="feb-kicker">주기 · 유가 · 계절성　/　2026. 12. 11. 종가 기준</span><h2 id="chip3Title">2월에 올라 있어도 지금이 바닥일까?</h2></div><span class="ui-badge variant-warning size-md">바닥 확인 전</span></div>
 <p class="feb-text">세 곳 모두 중간에 더 내려간 사례가 많았어요. <b>2월 중순에 오른 사례는 SK하이닉스가 가장 많았고, 삼성전자는 반반</b>이었어요. 각 8건 기준이에요.</p>
@@ -297,9 +396,9 @@
 </div><div><h3>한국 <span class="ui-badge size-md variant-warning">외국인 매도 · 가격 혼조</span></h3>
 <p>12월 11일 외국인이 삼성전자 약 581만 주, SK하이닉스 약 92만 주를 순매도했어요. 서버 D램 계약가는 버티지만 현물가는 약해요. 두 회사의 12개월 예상 주당이익은 한 달간 각각 +0.31%, −0.19%로 거의 그대로예요.</p></div></div>
 <p class="fine">수급과 이익 전망은 현재 상황을 해석할 때만 사용했어요. 과거 각 시점의 자료가 부족해 예측선과 적중률 계산에서는 뺐어요.</p></div>
-</div>
+</details>
 
-<div class="subtitle"><div class="stamp"><svg><use href="#bars"/></svg></div><div><h2>현재 주가와 반등 조건</h2><p>종목을 누르면 20일 평균과 비교해요. 같은 종목을 다시 누르면 한·미 ETF 비교로 돌아와요.</p></div></div>
+<div class="subtitle"><div class="stamp"><svg><use href="#bars"/></svg></div><div><h2>한 달 주가와 반등 조건</h2><p>기존 연구 자료라 국내 종가는 상단 차트와 다를 수 있어요. 종목을 누르면 20일 평균과 비교하고 다시 누르면 한·미 ETF 비교로 돌아와요.</p></div></div>
 <div id="markets" role="group" aria-label="종목별 종가와 한 달 등락률. 종목을 다시 누르면 한·미 비교로 돌아갑니다."></div>
 <div class="marketgrid">
 <article class="paper outlookcard">
@@ -324,7 +423,7 @@
 <div class="flow-note">
   <div><span>패닉과 매집</span><h3>급락한 뒤, 누가 샀을까?</h3>
   <p>첫 급락과 4주 뒤를 나눠서 외국인·기관 수급과 이후 63거래일의 추가 하락을 비교해 보세요.</p></div>
-  <div class="flow-links"><a href="panic.html#KOSPI">코스피</a><a href="panic.html#DJI">다우 방송 4회</a><a class="flow-primary" href="panic.html#000660">반도체 수급 보기 →</a></div>
+  <div class="flow-links"><a href="#KOSPI">코스피</a><a href="#DJI">다우 방송 4회</a><a class="flow-primary" href="#000660">반도체 수급 보기 →</a></div>
 </div>
 <div class="demandgrid">
 <div class="paper checks"><h3>수요를 보여주는 다섯 가지 신호</h3>
@@ -390,7 +489,7 @@
 <section id="after"><div class="subtitle"><div class="stamp melon"><svg><use href="#bars"/></svg></div><div><h2>최근 실적 발표 뒤엔 어땠을까?</h2><p>발표 직전 종가에서 얼마나 올랐는지, 얼마나 내렸는지 비교해 보세요.</p></div></div>
 <article class="paper recent"><div class="daytitle"><div class="ui-tab size-md variant-toggle" id="horizon" role="group" aria-label="발표 후 비교 종가"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="4"><span class="ui-tab-item-label">첫날</span></button><button class="ui-tab-item" data-i="5"><span class="ui-tab-item-label">5거래일째</span></button><button class="ui-tab-item" data-i="6"><span class="ui-tab-item-label">12월 11일</span></button></div></div><span id="daynote"></span></div>
 <div id="eventchart"></div><p class="micro"><svg><use href="#info"/></svg><span id="eventmemo"></span></p></article></section>
-<div class="archives"><a href="Semiconductor_Cycles_10Y.html"><small>10년 비교 · 40개 구간</small><strong>실적이 꺾인 뒤 3개월 수익률</strong></a><a href="SOXX_20261211.html"><small>미국 반도체 · 과거 사례</small><strong>SOXX 반등과 래리 윌리엄스의 분석법</strong></a></div><footer><span>칩노트　·　2026년 12월 13일 기준</span><button class="src ui-button variant-outline size-md shape-rounded" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></footer>
+<div class="archives"><a href="Semiconductor_Cycles_10Y.html"><small>10년 비교 · 40개 구간</small><strong>실적이 꺾인 뒤 3개월 수익률</strong></a><a href="SOXX_20261211.html"><small>미국 반도체 · 과거 사례</small><strong>SOXX 반등과 래리 윌리엄스의 분석법</strong></a></div><footer><span>칩노트　·　2026년 12월 14일 분석</span><button class="src ui-button variant-outline size-md shape-rounded" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></footer>
 </main>
-<dialog id="sources" aria-labelledby="srctitle"><div class="dialogtop"><img src="mascot.svg" width="46" height="42" alt=""><h2 id="srctitle">자료와 계산 방법</h2><button id="close" aria-label="닫기" onclick="sources.close()">×</button></div><div id="refs"></div></dialog>
+<dialog id="sources" aria-labelledby="srctitle"><div class="dialogtop"><img src="mascot.svg" width="46" height="42" alt=""><h2 id="srctitle">자료와 계산 방법</h2><button id="close" aria-label="닫기" onclick="sources.close()">×</button></div><div id="refs"><h3>예상 차트와 패닉·매집</h3><a href="https://github.com/box3101/chip-note/blob/main/method/audit.md">주기선 자료</a><a href="#how" onclick="sources.close()">패닉과 수급 계산 기준</a></div></dialog>
 </body></html>

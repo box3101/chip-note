@@ -48,14 +48,16 @@
     return '<div class="flow">' + table(['종목','누적','외국인','기관'],records) +
       '<p>' + stamp(f.date) + '까지 · 순매수, 만 주 · 음수는 순매도</p></div>';
   }
-  function selectAsset() {
-    const id = location.hash.slice(1);
-    if (!names.has(id) && key) return;
+  function selectAsset(id) {
     key = names.has(id) ? id : '000660';
     asset = assets[key];
     stock = ['005930','000660'].includes(key);
+    if (stock) {
+      selectedPeer = peers.find(x => x.code === key);
+      renderPeers();
+    }
     kr = stock || key === 'KOSPI';
-    for (const btn of $('assets').children) btn.setAttribute('aria-pressed',String(btn.dataset.key === key));
+    for (const btn of $('panic-assets').children) btn.setAttribute('aria-pressed',String(btn.dataset.key === key));
     const n = asset.now;
     const recent = asset.events.at(-1);
     $('conditions').innerHTML = '<div class="latest"><h2>' + names.get(key) + ' · 최근 13주</h2><div class="tags"><b>' +
@@ -64,11 +66,11 @@
       stamp(recent.date) + '에 나왔어요. ' + (n.hit && !n.first ? '이번 주는 새 신호에서 제외했어요.' : '') + '</p></div>' + flow(n.flow);
     const dates = [['events','첫 급락'],['later','4주 뒤']];
     if (key === 'DJI') dates.push(['tv','방송 4회']);
-    options('when',dates,stock?'later':key==='DJI'?'tv':'events');
+    options('panic-when',dates,stock?'later':key==='DJI'?'tv':'events');
     options('who',kr ? [['ok','동반 순매수 20일'],['institution20','기관 20일'],['foreign20','외국인 20일'],
       ['institution5','기관 5일'],['foreign5','외국인 5일']] :
       [['ok','매수·순포지션 증가'],['net','순포지션 증가'],['ratio','순포지션 비율 상승']],stock?'institution20':'ok');
-    options('period',[['all','2004~2026 합계'],['main','2011~2026'],['early','2004~2010']],'all');
+    options('panic-period',[['all','2004~2026 합계'],['main','2011~2026'],['early','2004~2010']],'all');
     $('all').open = false;
     $('robust').open = false;
     render();
@@ -80,8 +82,8 @@
       near:done.filter(r => r.gap <= 7).length, better:done.filter(r => r.r63 > r.market).length};
   }
   function render() {
-    const mode = $('when').value, who = $('who').value;
-    const period = stock && mode === 'later' ? $('period').value : 'main';
+    const mode = $('panic-when').value, who = $('who').value;
+    const period = stock && mode === 'later' ? $('panic-period').value : 'main';
     const tv = mode === 'tv', later = mode === 'later', inst = who === 'institution20';
     $('period-label').hidden = !stock || !later;
     rows = period === 'all' ? [...asset.older,...asset.later] : period === 'early' ? asset.older : asset[mode];
@@ -131,7 +133,7 @@
           [Number(cut)===10 && (!delay || delay===4)?'em':'',cut+'% · '+delay+'주',
             n?w+'/'+n+'　'+pct(m):'—',l?v+'/'+l+'　'+pct(z):'—']));
     }
-    options('pick',rows.map((r,i) => [String(i),stamp(r.date)+'　'+label(r)]));
+    options('panic-pick',rows.map((r,i) => [String(i),stamp(r.date)+'　'+label(r)]));
     $('records').innerHTML = table(['판단일','수급','21일','63일','추가 하락','저점까지','전환'],
       rows.map((r,i) => ['', '<button type="button" data-i="'+i+'">'+stamp(r.date)+'</button>',label(r),ink(r.r21),
         ink(r.r63),ink(r.low),r.gap == null?'—':r.gap+'일',r.turn?'돌파':'미확인']));
@@ -161,7 +163,7 @@
   function show(index) {
     pos = (index + rows.length) % rows.length;
     const r = rows[pos];
-    $('pick').value = String(pos);
+    $('panic-pick').value = String(pos);
     $('case-no').textContent = (pos+1)+' / '+rows.length;
     const stat = (name,x) => '<span>'+name+'<b>'+ink(x,pct(x,2))+'</b></span>';
     $('case-detail').innerHTML = '<div class="track"><strong>' +
@@ -178,8 +180,12 @@
     btn.type = 'button';
     btn.dataset.key = id;
     btn.textContent = name;
-    btn.onclick = () => { if (location.hash === '#'+id) selectAsset(); else location.hash = id; };
-    $('assets').appendChild(btn);
+    btn.onclick = () => {
+      history.replaceState(null, '', '#'+id);
+      selectAsset(id);
+      document.dispatchEvent(new CustomEvent('panic-selected', {detail:id}));
+    };
+    $('panic-assets').appendChild(btn);
   }
   $('macro').innerHTML = [['DGS10','미국 10년물 금리','%'],['GOLD','KODEX 골드선물(H)','원'],['WTI','WTI 현물 · 배럴당','달러']]
     .map(([code,name,unit]) => {
@@ -188,16 +194,16 @@
       return '<article><h3>'+name+'</h3><div class="row"><b>'+m.value.toLocaleString('ko-KR')+unit+'</b><strong>'+
         ink(m.change,change)+'</strong></div><p>'+md(m.start)+' → '+md(m.date)+' · 4주 변화</p></article>';
     }).join('');
-  $('pick').onchange = () => show(Number($('pick').value));
+  $('panic-pick').onchange = () => show(Number($('panic-pick').value));
   $('prev').onclick = () => show(pos-1);
   $('next').onclick = () => show(pos+1);
   $('records').onclick = e => {
     if (!e.target.matches('button[data-i]')) return;
     show(Number(e.target.dataset.i));
-    $('pick').focus({preventScroll:true});
+    $('panic-pick').focus({preventScroll:true});
     $('example').scrollIntoView({block:'start'});
   };
-  for (const id of ['when','who','period']) $(id).onchange = render;
+  for (const id of ['panic-when','who','panic-period']) $(id).onchange = render;
   const peers = window.FLOW_STUDY;
   let selectedPeer = peers.find(x => x.code === location.hash.slice(1)) || peers[0];
   function renderPeers() {
@@ -243,6 +249,15 @@
   };
   $('lag').onchange = $('era').onchange = renderPeers;
   renderPeers();
-  window.addEventListener('hashchange',selectAsset);
-  selectAsset();
+  document.addEventListener('forecast-selected', e => selectAsset(e.detail));
+  function openLink() {
+    const id = location.hash.slice(1);
+    if (!names.has(id)) return;
+    selectAsset(id);
+    document.dispatchEvent(new CustomEvent('panic-selected', {detail:id}));
+    $('panic').scrollIntoView({behavior:'instant'});
+  }
+  window.addEventListener('hashchange',openLink);
+  selectAsset(location.hash.slice(1));
+  if (names.has(location.hash.slice(1))) requestAnimationFrame(openLink);
 })();

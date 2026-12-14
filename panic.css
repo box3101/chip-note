@@ -7,12 +7,11 @@
 .flow-links a.flow-primary{background:#345ecd;color:white}.flow-links a:hover{box-shadow:0 0 0 2px #cadaff}
 @media(max-width:980px){.flow-note{flex-direction:column;align-items:flex-start;gap:13px;padding:17px}}
 @media(max-width:450px){.flow-links{gap:5px}.flow-links a{font-size:12px;padding:11px 8px}.flow-note h3{font-size:18px}}
-/* Standalone study */
+/* Integrated panic study */
 .study{--ink:#172b49;--dim:#556682;--line:#dbe3ec;--blue:#315ecc;--teal:#08746a;margin:0;background:var(--color-background,#f4f7f9);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.024em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 .study *{box-sizing:border-box}
 .study :is(h1,h2,h3,p){margin:0}
-.study h1,.study h2,.study h3{line-height:1.4;letter-spacing:-.04em}
-.study h1{font-size:clamp(25px,3.1vw,34px);margin:7px 0}
+.study h2,.study h3{line-height:1.4;letter-spacing:-.04em}
 .study h2{font-size:21px}.study h3{font-size:17px}
 .study p{color:var(--dim);font-size:14px}
 .study a{color:var(--blue);font-weight:650;text-decoration:none}
@@ -21,19 +20,11 @@
 .study :is(button,select):hover{border-color:var(--blue)}
 .study :focus-visible{outline:3px solid #7ba1fe;outline-offset:2px}
 .study [hidden]{display:none!important}
-.study .frame{width:min(1120px,calc(100% - 48px));margin:auto}
 .study .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.study header{background:white;border-bottom:1px solid var(--line)}
-.study header .frame{min-height:64px;font-size:14px;gap:25px}
-.study .home{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;letter-spacing:-.055em;color:var(--ink);margin-right:auto}
-.study .back{color:var(--dim)}
-.study .intro{margin:29px 0 20px}
-.study .intro span{color:var(--blue);font-size:14px;font-weight:750}
-.study .intro time,.study .section-title span,.study #case-no{font-size:13px;color:var(--dim)}
-.study .intro p{font-size:15px}
-.study #assets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}
-.study #assets button{font-size:15px;white-space:nowrap;padding:9px 3px}
-.study #assets button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.study .section-title span,.study #case-no{font-size:13px;color:var(--dim)}
+.study #panic-assets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}
+.study #panic-assets button{font-size:15px;white-space:nowrap;padding:9px 3px}
+.study #panic-assets button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
 .study .box{background:white;padding:22px;border:1px solid var(--line);border-radius:12px;min-width:0;box-shadow:0 2px 3px #1e334705}
 .study #conditions{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:32px}
 .study .latest{padding-right:20px;border-right:1px solid var(--line)}
@@ -111,7 +102,6 @@
 .study li{margin-bottom:7px}
 .study li strong{color:var(--ink)}
 .study .sources{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:14px}
-.study footer{font-size:13px;color:var(--dim);padding:22px 0 36px}
 @media(max-width:960px){
  .study .columns{grid-template-columns:1fr 1fr;gap:11px}
  .study .box{padding:16px}
@@ -123,12 +113,8 @@
  .study #macro{gap:8px}.study #macro article{padding:12px}
 }
 @media(max-width:790px){
- .study .frame{width:min(620px,calc(100% - 28px))}
- .study header .frame{font-size:13px;gap:16px;min-height:57px}
- .study .home{font-size:19px}.study .home img{width:28px;height:28px}
- .study .intro{margin:20px 0 15px}.study .intro p{font-size:14px}
- .study #assets{grid-template-columns:repeat(3,1fr)}
- .study #assets button{font-size:14px}
+ .study #panic-assets{grid-template-columns:repeat(3,1fr)}
+ .study #panic-assets button{font-size:14px}
  .study #conditions,.study .columns,.study #macro{grid-template-columns:1fr}
  .study #conditions{gap:10px}
  .study .latest{border:0;padding:0}
@@ -152,11 +138,9 @@
  .study #results th,.study #grid th{font-size:11px}
  .study #grid :is(td,th),.study #records :is(td,th){padding-inline:2px}
  .study #grid td,.study #records td,.study #records button{font-size:12px}
- .study footer{font-size:12px}
  .study #results :is(td,td:first-child){font-size:12px}
 }
 @media(max-width:370px){
- .study .frame{width:calc(100% - 20px)}.study .box{padding:11px}
  .study #results :is(td,th){padding-inline:2px}
  .study #results th{font-size:10px}
  .study #grid :is(th,td){font-size:11px}

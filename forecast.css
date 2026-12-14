@@ -1,0 +1,50 @@
+.fc-top,.fc-links,#fc-turns{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#outlook>.fc-top{padding:23px 0 15px}
+.fc-top h1{font-size:clamp(22px,3vw,29px)}
+.fc-top time,#forecast p,#fc-state{color:var(--mut);font-size:14px}
+#fc-assets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#fc-assets button,#fc-turns button,#fc-model{padding:10px 8px;border-radius:8px;background:white;border:1px solid var(--ln);font-size:15px;min-height:42px;color:var(--fg)}
+#fc-assets .is-active{background:#2859c5;color:#fff;border-color:#2859c5}
+#fc-assets button:hover,#fc-turns button:hover{border-color:#2859c5}
+#fc-model{font-size:14px;cursor:pointer;font-family:inherit}
+.fc-tools,.fc-tools label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fc-tools label{font-size:14px;cursor:pointer;gap:6px;color:#874117}
+.fc-tools input{margin:0;width:17px;height:17px;accent-color:#b95218}
+#fc-title{font-size:22px;margin-bottom:3px}
+#fc-plot{height:clamp(270px,36vh,380px);margin-top:12px}
+#fc-plot .past{fill:#285ed4;font-weight:700}
+#fc-plot .future{fill:#aa4713;font-weight:700}
+#forecast .tracktime{display:flex;align-items:center;gap:18px;margin:4px 0 10px}
+#fc-value{width:auto;flex:none;font-size:14px;font-weight:650;color:var(--fg)}
+#fc-turns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fc-turns button{background:#f6f8fc;font-size:14px;font-weight:500;color:var(--mut)}
+#fc-turns b{color:#203857;margin-left:8px;font-size:16px}
+#fc-check,#forecast details,#forecast details p,#fc-state:not(:empty){margin-top:10px}
+#forecast summary,#cycles>summary,.fc-links a,#forecast details a{color:#254eaa;font-weight:650;cursor:pointer}
+#forecast details a{display:inline-block;margin-top:10px}
+#cycles{margin-top:20px}
+#cycles>summary{font-size:18px;border-radius:10px;border:1px solid var(--ln);background:white;padding:18px}
+.fc-links{justify-content:flex-start;gap:10px 24px;margin:16px 0}
+.mainnav nav{overflow-x:auto;scrollbar-width:none}
+.mainnav.ui-tab .ui-tab-item{flex-shrink:0;white-space:nowrap}
+#panic #case-detail svg{stroke:none}
+#panic #case-detail text{fill:#556682}
+#panic{background:transparent}
+@media(max-width:720px){
+ .mainnav.ui-tab .ui-tab-item{padding-inline:10px}
+ #fc-assets button{font-size:13px;padding:7px 1px}
+ #fc-assets,#fc-turns{gap:4px}
+ #fc-title{font-size:19px}
+ .fc-tools{width:100%;justify-content:space-between;gap:6px}
+ .fc-tools label,#fc-model{font-size:12px}
+ #fc-model{max-width:100%;padding:6px}
+ #fc-value{font-size:12px;text-align:center}
+ #fc-turns button{font-size:12px;padding:7px 1px}
+ #fc-turns b{display:block;margin:3px 0 0;font-size:13px}
+ #forecast .tracktime{flex-direction:column;gap:0}
+ #fc-plot text{font-size:11px}
+ #forecast p,#fc-state,.fc-top time{font-size:13px}
+ #outlook>.fc-top{padding:16px 0 12px}
+ #forecast{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -2,7 +2,7 @@
 
 [후속 연구 · 국내 8종목의 다음 거래일 시가 진입, 2주와 4주 비교](flow.md)
 
-[화면 열기](https://box3101.github.io/chip-note/panic.html#000660) · [사전에 기록한 기준](panic-plan.md) · [계산](panic.py) · [검산](check_panic.py)
+[화면 열기](https://box3101.github.io/chip-note/#000660) · [사전에 기록한 기준](panic-plan.md) · [계산](panic.py) · [검산](check_panic.py)
 
 2026년 12월 14일 분석. 가격은 12월 11일 종가까지 고정했다. 조건을 비교한 연구로 실시간 거래 기능은 없다.
 

@@ -15,11 +15,21 @@ const curveMath=(()=>{
     return a.map(x=>(x-m)/(sd||1));
   };
   function corr(a,b){const y=z(b);return z(a).reduce((s,x,i)=>s+x*y[i],0)/a.length}
+  // Recover the 66 older closes needed to draw a retrospective SOX overlay.
+  // Rebase each archived return path to its successor at their shared endpoint.
+  function soxInput(tests,prior){
+    let relative=[100];
+    for(const {actual} of tests.slice(-4).reverse()){
+      const base=relative[0]/(100+actual.at(-1));
+      relative=actual.slice(0,-1).map(r=>base*(100+r)).concat(relative);
+    }
+    return relative.slice(-262,-196).concat(prior.map(p=>100*p/prior.at(-1)));
+  }
   function sample(r,v){
     const wave=series(r.prior,196,r.level.length,v);
     return {wave,shape:corr(wave,r.level),diff:corr(change(wave),change(r.level)),
       shift:corr(series(r.prior,196,r.level.length,v,133),r.level),
       value:series(r.prior,r.prior.length-1+(r.forward?66:0),1,v)[0]};
   }
-  return {series,sample,z,change,corr};
+  return {series,sample,z,change,corr,soxInput};
 })();

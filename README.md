@@ -2,16 +2,21 @@
 
 국내외 반도체 주가와 수요, 실적, 투자자 수급을 비교하는 정적 대시보드입니다. 페이지에 적힌 기준일의 자료를 사용합니다.
 
-[칩노트 열기](https://box3101.github.io/chip-note/) · [수요·이익](https://box3101.github.io/chip-note/#demand) · [패닉과 매집](https://box3101.github.io/chip-note/panic.html#000660)
+[예상 차트](https://box3101.github.io/chip-note/) · [패닉과 매집](https://box3101.github.io/chip-note/#panic) · [수요·이익](https://box3101.github.io/chip-note/#demand)
 
 ## 화면과 분석
 
 - [연구 결과와 미해결 과제](method/status.md)에서 기존 가설의 판정과 데이터 차이를 확인합니다.
-- [국내 8종목 수급 비교](panic.html#peers)와 [검증 기록](method/flow.md)에서 급락 2주·4주 뒤 기관 수급과 다음 거래일 진입 성과를 비교합니다.
-
+- [국내 8종목 수급 비교](index.html#peers)와 [검증 기록](method/flow.md)에서 급락 2주·4주 뒤 기관 수급과 다음 거래일 진입 성과를 비교합니다.
 - [시장 전망과 수요](index.html)에서 주기선, 실적 전망, 유가 및 발표 후 주가를 비교합니다.
-- [급락 이후 수급](panic.html)에서 첫 급락과 4주 뒤를 나누어 외국인과 기관의 순매매를 확인합니다.
+- [급락 이후 수급](index.html#panic)에서 첫 급락과 4주 뒤를 나누어 외국인과 기관의 순매매를 확인합니다. 기존 panic.html 주소는 같은 페이지로 이동합니다.
 - [주기선 검증](method/README.md)과 [수급 분석 기록](method/panic.md)에 계산 기준, 출처와 한계를 정리했습니다.
+
+## 예상 차트
+
+코스피, 삼성전자, SK하이닉스, 미국 SOX의 과거 66거래일과 향후 66거래일을 한 시간축으로 표시합니다. 파란색은 종가, 주황색은 과거 주기선과 미래 연장선입니다. 두 선의 세로 범위는 각각 맞췄습니다. 높이와 교차는 매매 신호로 해석할 수 없습니다. 기본 B식과 비교용 A식은 [공개 차트에서 추정한 계산식](method/README.md)입니다.
+
+국내 차트는 [수급 분석용 원자료](method/flow.md)로 저장소 루트에서 `python -B method/forecast.py .research`를 실행해 입력을 만듭니다. 미국 SOX는 기존 주기 연구의 마지막 네 구간 수익률로 오래된 66개 입력을 근사하고 검산 자료의 196개 가격 비율과 연결합니다. check_audit.mjs에서 네 시장의 두 추정식을 다시 계산해 기존 예상선과 대조합니다. 최근 66거래일의 가격은 미래 주기선 산식에 들어가지 않습니다.
 
 ## 실행과 검산
 

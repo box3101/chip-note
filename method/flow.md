@@ -1,6 +1,6 @@
 # 첫 급락 뒤 기관 수급이 알려 준 것
 
-[8종목 비교 화면](https://box3101.github.io/chip-note/panic.html#peers) · [집계 전 계획](flow-plan.md) · [계산](flow_study.py) · [검산](check_flow.py)
+[8종목 비교 화면](https://box3101.github.io/chip-note/#peers) · [집계 전 계획](flow-plan.md) · [계산](flow_study.py) · [검산](check_flow.py)
 
 2026년 12월 14일 분석, 12월 11일까지 관측. **하이닉스에서는 기관 순매수에 따라 이후 수익률이 크게 갈렸다. 8종목 공통 매수 규칙으로는 채택하지 않는다.** 2주 뒤 확인하는 방법은 후속 관찰 후보로만 남긴다.
 
