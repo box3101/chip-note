@@ -6,6 +6,9 @@
 
 ## 화면과 분석
 
+- [연구 결과와 미해결 과제](method/status.md)에서 기존 가설의 판정과 데이터 차이를 확인합니다.
+- [국내 8종목 수급 비교](panic.html#peers)와 [검증 기록](method/flow.md)에서 급락 2주·4주 뒤 기관 수급과 다음 거래일 진입 성과를 비교합니다.
+
 - [시장 전망과 수요](index.html)에서 주기선, 실적 전망, 유가 및 발표 후 주가를 비교합니다.
 - [급락 이후 수급](panic.html)에서 첫 급락과 4주 뒤를 나누어 외국인과 기관의 순매매를 확인합니다.
 - [주기선 검증](method/README.md)과 [수급 분석 기록](method/panic.md)에 계산 기준, 출처와 한계를 정리했습니다.
@@ -25,6 +28,7 @@ cd method
 python3 -B check_model.py
 python3 -B check_timing.py
 python3 -B check_panic.py
+python3 -B check_flow.py
 for test in check_*.mjs
 do
   node "$test" || exit 1

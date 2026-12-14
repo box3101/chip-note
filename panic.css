@@ -43,6 +43,18 @@
 .study .tag{font-weight:700;font-size:12px;padding:4px 9px;background:#edf2f7;border-radius:6px;color:#4b5b72}
 .study .alert{color:#924412;background:#fff2db}
 .study .good{color:var(--teal);background:#e2f6f0}
+.study #peers .controls{margin:15px 0;flex-wrap:wrap}
+.study #peers .controls label:first-child{flex:1.6 1 220px}
+.study #peers .columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));margin-bottom:15px}
+.study #peers .columns>div{min-width:0}
+.study #peers table{margin:7px 0;font-size:clamp(12px,2.9vw,14px)}
+.study #peers :is(td,th){padding:5px 2px;white-space:normal}
+.study #peer-list button{font-size:inherit;min-height:40px;padding:5px}
+.study #peer-list button[aria-pressed=true]{color:#fff;background:var(--blue)}
+.study #peer-list span{display:inline-block;min-width:58px;font-weight:700}
+.study #peer-detail{background:#f5f8fc;padding:14px;border-radius:9px}
+.study #peer-detail p+p{margin-top:8px}
+.study #peers>a{display:inline-block;margin-top:8px;font-size:14px}
 .study .up{color:#b83c32}.study .down{color:#2558c0}
 .study table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
 .study :is(th,td){text-align:right;padding:8px 5px;white-space:nowrap}

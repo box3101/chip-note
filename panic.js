@@ -198,6 +198,51 @@
     $('example').scrollIntoView({block:'start'});
   };
   for (const id of ['when','who','period']) $(id).onchange = render;
+  const peers = window.FLOW_STUDY;
+  let selectedPeer = peers.find(x => x.code === location.hash.slice(1)) || peers[0];
+  function renderPeers() {
+    const mode = $('lag').value, era = $('era').value;
+    const [first,last] = era.split('~');
+    const sample = x => x[mode].filter(r => era === 'all' ||
+      (r.date.slice(0,4) >= first && r.date.slice(0,4) <= last));
+    const split = x => [true,false].map(b => sample(x).filter(r => r.buy === b));
+    const cell = group => {
+      const s = stats(group);
+      return s.n ? s.wins+'/'+s.n+' '+ink(s.med) : '—';
+    };
+    $('peer-list').innerHTML = table(['종목','순매수','미충족'], peers.map(x =>
+      ['', '<button type="button" data-code="'+x.code+'" aria-pressed="'+(selectedPeer===x)+'">'+x.name+'</button>',
+        ...split(x).map(cell)]));
+    const [yes,no] = split(selectedPeer);
+    const scored = sample(selectedPeer).filter(r => r.vote);
+    const hits = i => scored.filter(r => r.vote[i] === (r.r63 > 0)).length;
+    const risk = (name,fn) => ['',name,...[yes,no].map(g => g.length ? fn(g) : '—')];
+    const worst = yes.reduce((a,b) => !a || a.low > b.low ? b : a,null);
+    const failures = yes.filter(r => r.r63 <= 0);
+    $('peer-detail').innerHTML = '<h3>'+selectedPeer.name+' · 진입 후 위험</h3>' +
+      table(['지표','순매수','미충족'],[
+        risk('21일 중앙값',g => ink(median(g.map(r => r.r21)))),
+        risk('63일 평균',g => ink(g.reduce((s,r) => s+r.r63,0)/g.length)),
+        risk('코스피 초과',g => stats(g).better+'/'+g.length),
+        risk('최악 추가 하락',g => ink(stats(g).worst)),
+        risk('최대 낙폭',g => ink(Math.min(...g.map(r => r.mdd)))),
+        risk('저점 후 미회복',g => g.filter(r => r.recovery == null).length+'/'+g.length)
+      ]) +
+      '<p>추가 하락은 진입가, 최대 낙폭은 그때까지의 최고가 기준이에요. 진입 시가와 이후 종가만 써요. 관찰 기간 중 최저점을 찍은 뒤 청산일까지 진입가를 회복했는지 봐요.</p>' +
+      (worst ? '<p><strong>순매수 후 가장 깊은 하락</strong>　'+stamp(worst.date)+' 판단 후 '+pct(worst.low)+'까지 내려갔고 63일 수익률은 '+pct(worst.r63)+'예요.</p>' : '') +
+      (failures.length ? '<details><summary>순매수 후 비상승 '+failures.length+'건</summary>'+
+        table(['판단일','63일','추가 하락'],failures.map(r => ['',stamp(r.date),ink(r.r63),ink(r.low)]))+'</details>' : '') +
+      (scored.length ? '<p><strong>2011년 이후 선택 기간 중 '+scored.length+'건의 방향 적중</strong><br>매번 상승 '+stats(scored).wins+'건 · 과거 급락 전체 '+hits(0)+'건 · 기관 수급별 '+hits(1)+'건. 매년 직전 연말까지 결과가 나온 사례로 다수 방향을 정했어요. 규칙은 과거 결과를 보고 골랐어요.</p>' : '');
+  }
+  $('peer-list').onclick = e => {
+    const btn = e.target.closest('button[data-code]');
+    if (!btn) return;
+    selectedPeer = peers.find(x => x.code === btn.dataset.code);
+    renderPeers();
+    $('peer-list').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  };
+  $('lag').onchange = $('era').onchange = renderPeers;
+  renderPeers();
   window.addEventListener('hashchange',selectAsset);
   selectAsset();
 })();

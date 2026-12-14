@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="ispark-ui.css">
   <link rel="stylesheet" href="panic.css">
   <script defer src="panic-data.js"></script>
+  <script defer src="flow-data.js"></script>
   <script defer src="panic.js"></script>
 </head>
 <body class="study">
@@ -51,6 +52,23 @@
       </article>
     </div>
     <details class="box" id="all"><summary>모든 사례와 수급 확인하기</summary><p>판단일을 누르면 위 그래프에 해당 사례가 표시돼요.</p><div id="records"></div></details>
+  </section>
+  <section id="peers" class="box macro" aria-labelledby="peers-h">
+    <h2 id="peers-h">기관 순매수 효과가 다른 종목에서도 나타났을까?</h2>
+    <p>첫 급락 후 판단일 전 거래일까지의 기관 수급을 비교했어요. 이 표는 위 조건과 별도로 <strong>다음 거래일 시가</strong>에 진입해 63번째 거래일 종가까지 측정해요.</p>
+    <div class="controls">
+      <label>대기 기간과 수급<select id="lag"><option value="rows">4주 뒤 · 기관 20일</option><option value="fast">2주 뒤 · 기관 10일 (추가 탐색)</option></select></label>
+      <label>판단 연도<select id="era"><option value="all">2005~2026</option><option>2005~2010</option><option>2011~2018</option><option>2019~2026</option></select></label>
+    </div>
+    <div class="columns">
+      <div>
+        <p>종목을 눌러 위험과 실패 사례를 확인하세요. 각 칸은 상승 건수와 수익률 중앙값이에요.</p>
+        <div id="peer-list"></div>
+      </div>
+      <div id="peer-detail" aria-live="polite"></div>
+    </div>
+    <p>전체 기간 하이닉스는 2주와 4주 뒤의 수급 분류가 25건 모두 같았어요. 2주 뒤 순매수 10건 중 9건은 이미 첫 급락일보다 올랐고, 2주 차 진입 시가에서 4주 차 진입 시가까지 오른 건 6건이에요. 두 결과는 같은 급락을 사용해요.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/flow.md">시기별 검증과 데이터 한계 ↗</a>
   </section>
   <section aria-labelledby="macro-h" class="box macro">
     <h2 id="macro-h">코스피와 함께 볼 세 변수</h2>
