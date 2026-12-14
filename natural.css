@@ -6,7 +6,15 @@
 #natural p{margin:9px 0}
 #nc-tabs,#nc-key{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 #natural button[aria-pressed=true]{background:#214fc6;border-color:#214fc6;color:#fff}
-#drift,#ripple,#oak{display:block;scroll-margin-top:180px}
+#drift,#ripple,#oak,#ranked{display:block;scroll-margin-top:180px}
+#nc-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#natural #nc-groups button{padding:9px 1px;font-weight:650;font-variant-numeric:tabular-nums}
+#nc-groups span{display:block;margin-top:4px;font-size:12px;font-weight:400}
+#nc-order>div{max-height:280px;overflow:auto}
+#nc-order table{width:100%;font-size:13px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#nc-order :is(th,td){text-align:right;padding:5px 3px;border-bottom:1px solid #dae3f2}
+#nc-order thead th{position:sticky;top:0;background:#edf4ff;color:#123b80}
+#nc-order tr.chosen{background:#e0f4ee;color:#09624d}
 #nc-ripple{margin:12px 0;font-size:14px;line-height:1.6}
 #nc-ripple a{color:#204cbe}
 #nc-ripple summary{cursor:pointer;font-weight:650}
@@ -40,6 +48,7 @@
 #natural #nc-source{color:#204cbe}
 @media(max-width:550px){
  #nc-tabs{display:grid;grid-template-columns:1fr 1fr}
+ #nc-tabs button:last-child{grid-column:1/-1}
  #natural .nc-pair#nc-compare{grid-template-columns:1fr}
  #nc-tabs button{flex:auto;padding:6px 4px;font-size:12px}
  #nc-val{width:100%}

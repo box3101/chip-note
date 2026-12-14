@@ -8,6 +8,10 @@
   const periods={all:'전체 기간',ten:'최근 10년',digit:'끝자리 일치'};
   const axes={'DJI-sessions':'다우 · 거래일 (주검사)','DJI-weekdays':'다우 · 평일',
     'SPX-sessions':'S&P 500 · 거래일','SPX-weekdays':'S&P 500 · 평일'};
+  const rankRules={trailRpo:'252거래일 · 이평선 괴리율',yearRpo:'1월부터 · 이평선 괴리율',
+    trailPrice:'252거래일 · 종가',yearPrice:'1월부터 · 종가'};
+  const groups=[...el('groups').querySelectorAll('button')];
+  let subset='Top';
   const rippleRules={sign36:'등락 부호 · 36차',sign12:'등락 부호 · 12차',signBox:'등락 부호 · 5칸 평균',
     log36:'로그 변화 · 36차',log12:'로그 변화 · 12차',logBox:'로그 변화 · 5칸 평균'};
   const driftRules={trend:'최근 55년 연간선 + 추세',base:'최근 55년 연간선',line:'추세 직선만',
@@ -59,12 +63,35 @@
       ['height','step'].map(s=>'<td>'+data.main.tests['calendar-'+k+'-'+s].toFixed(3)+'</td>').join('')+'</tr>').join('');
     return overlay(row,c);
   }
-  function showRipple(row,key){
-    const fresh=view==='oak',data=fresh?row:rippleData.find(a=>a.year===row.year),c=data.cases[key];
+  function showRanked(row,year,rule){
+    const data=rankedData.find(r=>r.year===year),r=data.rules[rule];
+    const name=s=>s==='all'?s:rule+s;
+    const sinceJan=rule.startsWith('year');
+    el('window').textContent='다우 '+data.starts[+sinceJan]+' ~ '+data.end+' ('+(sinceJan?data.n:252)+'거래일)'+
+      (rule.endsWith('Rpo')?' · 50일 지수이동평균 대비 괴리율':' · 종가')+
+      ' 기준으로 과거를 비교했습니다. 버튼에 5칸 변화 상관과 변곡점 일치 수를 표시합니다.'+
+      (year===2024?' 공개선의 지수는 미확인이고 날짜는 거래일로 환산했습니다.':'');
+    for(const b of groups){
+      const c=data.cases[name(b.dataset.set)];
+      b.setAttribute('aria-pressed',String(b.dataset.set===subset));
+      b.querySelector('span').textContent=c.five.toFixed(3)+' · '+c.hits+'/'+c.total;
+    }
+    const chosen=subset==='all'?r.order:subset==='Top'?r.order.slice(0,5):r.order.slice(-5);
+    el('selected').textContent='계산에 쓴 이듬해 · '+(subset==='all'?(year-56)+'~'+(year-2)+'년 전체':
+      chosen.map(i=>year-2-i).join(' · ')+'년');
+    el('rho').textContent='유사도는 비교 기간의 상관, 재현도는 각 이듬해만으로 그린 선과 공개선의 5칸 변화 상관입니다. 두 순위의 상관은 '+r.rho.toFixed(3)+'입니다.';
+    el('body').innerHTML=r.order.map((i,k)=>'<tr class="'+(chosen.includes(i)?'chosen':'')+'"><th scope="row">'+(k+1)+
+      '</th><td>'+(year-3-i)+'</td><td>'+r.scores[i].toFixed(3)+'</td><td>'+(year-2-i)+'</td><td>'+data.fit[i].toFixed(3)+'</td></tr>').join('');
+    return showRipple(row,name(subset),data);
+  }
+  function showRipple(row,key,data){
+    const fresh=view==='oak',ranked=view==='ranked',c=data.cases[key];
     el('summary').textContent=(fresh?'높이 상관 '+c.level.toFixed(3)+' · ':'')+'5칸 변화 상관 '+c.five.toFixed(3)+' · 변곡점 '+c.hits+'/'+c.total+'개 일치';
-    el('note').textContent='과거 5개 해를 무작위로 고른 1,000회 중 '+c.random+'회가 이 선 이상의 변화 상관을 보였고, '+c.randomHits+'회가 변곡점을 '+c.hits+'개 이상 맞혔습니다. '+
-      (fresh?'두 횟수가 모두 50회 이하여야 한다는 사전 기준을 통과한 조합은 24개 중 없습니다.':'두 그림 모두 이전 연구에서 본 자료입니다.');
-    el('years').textContent='계산선의 변곡점 '+c.generated+'개 중 '+(c.generated-c.hits)+'개는 원본과 짝이 없었습니다. 여섯 방식 모두 '+data.years.join('·')+'년의 종가를 사용했습니다.';
+    const random='과거 5개 해를 무작위로 고른 1,000회 중 '+c.random+'회가 이 선 이상의 변화 상관을 보였고, '+c.randomHits+'회가 변곡점을 '+c.hits+'개 이상 맞혔습니다. ';
+    el('note').textContent=(ranked&&subset==='all'?'':random)+(ranked?'이미 본 세 그림을 다시 비교했습니다. 네 가지 연도 선택법 중 세 그림에서 모두 전체 평균을 앞선 방법은 없습니다.':
+      fresh?'두 횟수가 모두 50회 이하여야 한다는 사전 기준을 통과한 조합은 24개 중 없습니다.':'두 그림 모두 이전 연구에서 본 자료입니다.');
+    el('years').textContent='계산선의 변곡점 '+c.generated+'개 중 '+(c.generated-c.hits)+'개는 원본과 짝이 없었습니다. '+
+      (ranked?'모든 조합에서 등락 부호를 평균하고 36차 배음까지 남겨 누적했습니다.':'여섯 방식 모두 '+data.years.join('·')+'년의 종가를 사용했습니다.');
     const offset=difference?5:0;
     const points=data.turns.map(([j,type])=>{
       const hit=c.pairs.find(p=>p[1]===j),kind=type===1?'고점':'저점';
@@ -78,7 +105,7 @@
       return {btn,at:j-offset,hit:hit?hit[0]-offset:null,label,detail};
     });
     el('points').replaceChildren(...points.map(p=>p.btn));
-    if(fresh)return {...overlay(row,c),points};
+    if(fresh||ranked)return {...overlay(row,c),points};
     const x=i=>32+27*i,y=v=>12+78*(1-v);
     const poly=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
     const grid=[1,.5,0,-.5,-1].map(v=>'<path d="M28 '+y(v)+'H338" stroke="'+(v?'#dce4ed':'#91a2b7')+'"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('');
@@ -101,14 +128,17 @@
   function compare(){
     if(view==='oak'){
       el('source').href=oakData.url;
-      return showRipple(oakData.rows.find(r=>r.key===el('panel').value),el('rule').value);
+      const row=oakData.rows.find(r=>r.key===el('panel').value);
+      return showRipple(row,el('rule').value,row);
     }
-    const key=el('panel').value,row=naturalData.find(r=>String(r.year)===key);
-    const c=row.cases[el('rule').value],maker=view==='demo';
+    const key=el('panel').value,maker=view==='demo';
+    const row=key==='2024'?oakData.rows.find(r=>r.key==='DJI-sessions'):naturalData.find(r=>String(r.year)===key);
     el('source').href=maker?'https://www.timingsolution.com/TS/Articles/patterned_cycles/'+key+'.gif':
-      key==='2026'?'https://ireallytrade.com/resources/images/forecastimages/Natural-2026.png':'https://note.com/731_to/n/nc40a1ffc0f61';
+      key==='2024'?oakData.url:key==='2026'?'https://ireallytrade.com/resources/images/forecastimages/Natural-2026.png':'https://note.com/731_to/n/nc40a1ffc0f61';
+    if(view==='ranked')return showRanked(row,+key,el('rule').value);
     if(view==='drift')return showDrift(row,el('rule').value);
-    if(view==='ripple')return showRipple(row,el('rule').value);
+    if(view==='ripple')return showRipple(row,el('rule').value,rippleData.find(a=>a.year===row.year));
+    const c=row.cases[el('rule').value];
     el('summary').textContent='높이 상관 '+c.score[0].toFixed(3)+' · '+(maker?'5일':'5칸')+' 변화 상관 '+c.score[1].toFixed(3);
     el('note').textContent=maker?(key==='p5'?'계산법을 정한 뒤 처음 대조한 제작사 그림입니다.':'계산법을 고를 때 참고한 제작사 그림입니다.')+
       ' 2009년 6월 25일까지의 다우 종가와 12차 배음을 사용했습니다.':
@@ -178,22 +208,26 @@
     view=next;
     difference=false;
     el('bound').hidden=next!=='drift';
-    const fresh=next==='oak';
+    const fresh=next==='oak',ranked=next==='ranked';
+    subset='Top';
+    el('ranking').hidden=el('order').hidden=!ranked;
+    el('rule-title').textContent=ranked?'유사도 기준':'재현 방식';
     el('grid').hidden=!fresh;
     el('panel-title').textContent=fresh?'비교할 지수와 날짜 축':'공개 그림';
-    el('spacing').hidden=fresh;
-    el('paper').href='https://github.com/box3101/chip-note/blob/main/method/'+(fresh?'oak':'ripple')+'.md';
-    el('paper').textContent=fresh?'2024년 검증 결과와 월 눈금 분석 ↗':'짧은 파동과 등락 누적 검증 ↗';
-    el('ripple').hidden=!fresh&&next!=='ripple';
-    el('switch').hidden=!fresh&&!['drift','ripple'].includes(next);
+    el('spacing').hidden=fresh||ranked;
+    el('paper').href='https://github.com/box3101/chip-note/blob/main/method/'+(ranked?'ranked':fresh?'oak':'ripple')+'.md';
+    el('paper').textContent=ranked?'연도 선택 기준과 전체 비교 결과 ↗':fresh?'2024년 검증 결과와 월 눈금 분석 ↗':'짧은 파동과 등락 누적 검증 ↗';
+    el('ripple').hidden=!fresh&&!ranked&&next!=='ripple';
+    el('switch').hidden=el('ripple').hidden&&next!=='drift';
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.nc===next));
     el('input').hidden=next!=='make';
     el('compare').hidden=el('source').hidden=next==='make';
     if(next!=='make'){
       const choices=next==='demo'?['p5','p1','p3']:['2026','2023'];
       if(fresh)options('panel',axes);
+      else if(ranked)el('panel').replaceChildren(...[2026,2024,2023].map(y=>new Option(names[y]||'2024 지수 미확인',y)));
       else el('panel').replaceChildren(...choices.map(k=>new Option(names[k],k)));
-      options('rule',{demo,drift:driftRules,ripple:rippleRules,oak:rippleRules,dow:periods}[next]);
+      options('rule',{demo,drift:driftRules,ripple:rippleRules,oak:rippleRules,ranked:rankRules,dow:periods}[next]);
     }
     el('pos').value=0;
     update();
@@ -206,6 +240,12 @@
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   for(const b of tabs)b.onclick=()=>setView(b.dataset.nc);
+  function scrollOrder(){
+    const box=el('order').querySelector('div');
+    box.scrollTop=subset==='Bottom'?box.scrollHeight:0;
+  }
+  el('order').ontoggle=scrollOrder;
+  for(const b of groups)b.onclick=()=>{subset=b.dataset.set;update();scrollOrder()};
   for(const b of switches)b.onclick=()=>{
     const next=!!+b.dataset.diff;
     if(next===difference)return;
@@ -215,7 +255,7 @@
   for(const s of document.querySelectorAll('#natural select'))s.onchange=update;
   el('pos').oninput=draw;
   new ResizeObserver(draw).observe(el('chart'));
-  const linkedView=()=>({'#drift':'drift','#ripple':'ripple','#oak':'oak'})[location.hash];
+  const linkedView=()=>({'#drift':'drift','#ripple':'ripple','#oak':'oak','#ranked':'ranked'})[location.hash];
   window.addEventListener('hashchange',()=>{if(linkedView())setView(linkedView())});
   setView(linkedView()||'demo');
 })();

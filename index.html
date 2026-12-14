@@ -102,18 +102,29 @@
   <span id="drift"></span>
   <span id="ripple"></span>
   <span id="oak"></span>
+  <span id="ranked"></span>
   <div id="nc-tabs" role="group" aria-label="자연주기선 작업">
     <button type="button" data-nc="demo">제작사 예시</button>
     <button type="button" data-nc="dow">윌리엄스 연간선</button>
     <button type="button" data-nc="drift">추세와 굴곡</button>
     <button type="button" data-nc="ripple">단기파와 등락 누적</button>
     <button type="button" data-nc="oak">2024 공개선</button>
+    <button type="button" data-nc="ranked">닮은 해 찾기</button>
     <button type="button" data-nc="make">종가로 만들기</button>
   </div>
   <p id="nc-grid" hidden>2024년 자연주기선 8번 그림 · 지수명 미표기<br>기사를 읽고 계산선을 고정한 뒤 처음 대조했습니다. 월 눈금은 2023년 평일 간격에 더 가까워 아래 날짜는 2024년 달력으로 환산한 추정치입니다.</p>
   <div class="nc-pair" id="nc-compare">
     <label><span id="nc-panel-title">공개 그림</span><select id="nc-panel"></select></label>
-    <label>재현 방식<select id="nc-rule"></select></label>
+    <label><span id="nc-rule-title">재현 방식</span><select id="nc-rule"></select></label>
+  </div>
+  <div id="nc-ranking" hidden>
+    <p id="nc-window"></p>
+    <div id="nc-groups" role="group" aria-label="계산에 쓸 이듬해 선택">
+      <button type="button" data-set="Top">상위 5개<span></span></button>
+      <button type="button" data-set="Bottom">하위 5개<span></span></button>
+      <button type="button" data-set="all">전체 55개<span></span></button>
+    </div>
+    <p id="nc-selected"></p>
   </div>
   <div class="nc-pair" id="nc-input" hidden>
     <label>시장<select id="nc-market"></select></label>
@@ -135,6 +146,16 @@
     <p id="nc-match" aria-live="polite"></p>
     <div id="nc-points" role="group" aria-label="원본 고점과 저점으로 이동"></div>
     <p id="nc-years"></p>
+    <details id="nc-order" hidden>
+      <summary>비슷한 해와 그 이듬해 55쌍 보기</summary>
+      <p id="nc-rho"></p>
+      <div tabindex="0" role="region" aria-label="과거 연도 유사도 순위">
+        <table>
+          <thead><tr><th scope="col">순위</th><th scope="col">비교한 해</th><th scope="col">유사도</th><th scope="col">이듬해</th><th scope="col">재현도</th></tr></thead>
+          <tbody id="nc-body"></tbody>
+        </table>
+      </div>
+    </details>
     <details id="nc-spacing">
       <summary>날짜와 별개로 굴곡 간격이 비슷한가요?</summary>
       <p>한 칸 변화가 1~12칸 뒤의 변화와 얼마나 비슷한지 비교합니다. 파란 선은 원본, 주황 점선은 과거 5개 해를 무작위로 골라 만든 500개 선의 중앙값입니다.</p>
@@ -162,6 +183,7 @@
 <script src="drift-data.js"></script>
 <script src="ripple-data.js"></script>
 <script src="oak-data.js"></script>
+<script src="ranked-data.js"></script>
 <script src="natural.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>

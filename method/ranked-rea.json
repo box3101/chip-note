@@ -1,0 +1,164 @@
+{
+  "nc-2023-rankall": {
+    "id": "ev_53e11356281e8ddc6d8418314bdef4a06d73bad160e8f51bec9a556bd9e0fb24",
+    "changed": 7421,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "f721da734832c8822fcebb3ba0f0cf333da84a8659bda0eabb835e87d9d15823"
+  },
+  "nc-2023-ranktrailRpoTop": {
+    "id": "ev_85c587cddf3b1973f57b75de349fe07d44d1e24d34944d6ca1202a1cdbf99825",
+    "changed": 9345,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "086af74ab43deae7450259e3688b9537c1f4ef07a00a79723f3bd910ead5daba"
+  },
+  "nc-2023-ranktrailRpoBottom": {
+    "id": "ev_ff9716c321f8956e1ef13d82e91db93886d841225f2b90e5f5f9df65002f91db",
+    "changed": 13800,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "86cdd04ce611c0d0849d0ef76392c8654da11276f369d077344c0e2d755d4c6d"
+  },
+  "nc-2023-rankyearRpoTop": {
+    "id": "ev_06bae58bd09f7ef34bab0e87da50b4124f96953155a0fe393d379d3aa1e5f30e",
+    "changed": 12228,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "e75e14b0c5c70395f3564f3c663b6aebde4f82197ffb4cb3ebe6f9ff6f9da8fa"
+  },
+  "nc-2023-rankyearRpoBottom": {
+    "id": "ev_ff9716c321f8956e1ef13d82e91db93886d841225f2b90e5f5f9df65002f91db",
+    "changed": 13800,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "86cdd04ce611c0d0849d0ef76392c8654da11276f369d077344c0e2d755d4c6d"
+  },
+  "nc-2023-ranktrailPriceTop": {
+    "id": "ev_df2f7a6c78654e5e1d5d2bc11e4232530bf988baa5fd7848f010044c4ef1bef1",
+    "changed": 10554,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "29806cc7fdb1d74f88188512c46352b460ab5418a3e774f0cf2b64551724907b"
+  },
+  "nc-2023-ranktrailPriceBottom": {
+    "id": "ev_6ae97d6005d6dfbcabfddff578b13999071e217f16c6d397c92798d389da7626",
+    "changed": 12033,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "ae7a56ba5cd7921ce913994e4da20f7a7f883a1914d644c4f05346fcf3e994af"
+  },
+  "nc-2023-rankyearPriceTop": {
+    "id": "ev_f102baef29801b117c37677fe2b201986fdfe6a4b0bfdb4aeffdf8eb83b25b42",
+    "changed": 10432,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "3c5d86e7e0db7c43779aefff6539da8f5634f9a92f7f5abb9f89f9f2c7e6fa37"
+  },
+  "nc-2023-rankyearPriceBottom": {
+    "id": "ev_6ae97d6005d6dfbcabfddff578b13999071e217f16c6d397c92798d389da7626",
+    "changed": 12033,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "ae7a56ba5cd7921ce913994e4da20f7a7f883a1914d644c4f05346fcf3e994af"
+  },
+  "nc-2024-rankall": {
+    "id": "ev_ddd9f91e82e5e3032a9a9160264103048f26740fe7b67950f85a60bfa3047755",
+    "changed": 16865,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "ca76cf7b83fee6c4af37f0e5c96adb09ac8b8a3e3925127427a57067fccf225c"
+  },
+  "nc-2024-ranktrailRpoTop": {
+    "id": "ev_0586d20759ada855c81a5692fb5374c36f807d7775672a11706d7cb34b81d0b7",
+    "changed": 23025,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "9620ad93c119a719574a3be3967b824be1373882175e0520155bb83c1fa2fb53"
+  },
+  "nc-2024-ranktrailRpoBottom": {
+    "id": "ev_5be5b1137c7fa5d41ad4dcfd513d21542fa58bf4d5cdcd7ddb717da182a24da0",
+    "changed": 24819,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "7c92772fc74fcb4f3bc1fb1e866eccb59a20ea0a87d91dd9ef4cd453582c76ee"
+  },
+  "nc-2024-rankyearRpoTop": {
+    "id": "ev_b43eee0282624c57e16de7288c5b1802cb9ecd295ef47a0ac6a937b42e39e12c",
+    "changed": 20974,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "61acd6a90513515df9d82701cecfec21da48b1a5922b0330f0eea0b78ded3a92"
+  },
+  "nc-2024-rankyearRpoBottom": {
+    "id": "ev_5be5b1137c7fa5d41ad4dcfd513d21542fa58bf4d5cdcd7ddb717da182a24da0",
+    "changed": 24819,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "7c92772fc74fcb4f3bc1fb1e866eccb59a20ea0a87d91dd9ef4cd453582c76ee"
+  },
+  "nc-2024-ranktrailPriceTop": {
+    "id": "ev_92a651aadcac2e0dffde53c9a5f0f1e3a6010e1dfb4c5bcaf963d02691465384",
+    "changed": 18080,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "861a8226bdadc1452ab7c4261b812267fad3ce81116cf3504b2bbe1815841a19"
+  },
+  "nc-2024-ranktrailPriceBottom": {
+    "id": "ev_4681ea1a0901dd6b4b55229c16708b1cdd01be670ff65327a8313d466dd2f58d",
+    "changed": 24706,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "06486b601275c1c626772ca5e462639148054932432fac4d677f07989e13dc39"
+  },
+  "nc-2024-rankyearPriceTop": {
+    "id": "ev_92a651aadcac2e0dffde53c9a5f0f1e3a6010e1dfb4c5bcaf963d02691465384",
+    "changed": 18080,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "861a8226bdadc1452ab7c4261b812267fad3ce81116cf3504b2bbe1815841a19"
+  },
+  "nc-2024-rankyearPriceBottom": {
+    "id": "ev_4681ea1a0901dd6b4b55229c16708b1cdd01be670ff65327a8313d466dd2f58d",
+    "changed": 24706,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "06486b601275c1c626772ca5e462639148054932432fac4d677f07989e13dc39"
+  },
+  "nc-2026-rankall": {
+    "id": "ev_86f9e047de61e2c7bae2b5c937a5ea878abbeaeafdba13711213a3592de6435b",
+    "changed": 23900,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "2847ab2545620c40a983c6dae75c77e208279595076a865f9e0be81995e9c2d4"
+  },
+  "nc-2026-ranktrailRpoTop": {
+    "id": "ev_32219226a5b3826979979f7cab61c71d4c120af6842ba70e7ee9162fa4ff6a09",
+    "changed": 25259,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "fdde6850e41c7646c99bc93839955e4e7553a904f900bf374b2bed238e009f7f"
+  },
+  "nc-2026-ranktrailRpoBottom": {
+    "id": "ev_4523d31b121f0ae422055b2346af4ad4e9cf051b0813810548e3afc098695726",
+    "changed": 32985,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "3588ba3738c2d0330a03204b35529be1917173cfdbe845351d9ea6a9087f9f0a"
+  },
+  "nc-2026-rankyearRpoTop": {
+    "id": "ev_32219226a5b3826979979f7cab61c71d4c120af6842ba70e7ee9162fa4ff6a09",
+    "changed": 25259,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "fdde6850e41c7646c99bc93839955e4e7553a904f900bf374b2bed238e009f7f"
+  },
+  "nc-2026-rankyearRpoBottom": {
+    "id": "ev_5b7a22460e9820a10a65e510957f183218da902c1c70ebaec57c4ea0f597917f",
+    "changed": 38362,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "1b5405a1dcb583c2bb492af3505b10645791a125accb946bac71a4eadef4c2fe"
+  },
+  "nc-2026-ranktrailPriceTop": {
+    "id": "ev_092027aefd3942adf719a4eea1e16ae977730d14d75c0b6e8ed72d955568ee24",
+    "changed": 29826,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "ad56867e66bcd58d45be46482afb6c9a6e5f6b97829c5ac8d5cee2f099d852b1"
+  },
+  "nc-2026-ranktrailPriceBottom": {
+    "id": "ev_90fe9dbf39cae5a59f16abb6f5866bfa33183e02fbbe5a5d6bc1c2a28d4905f4",
+    "changed": 27030,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "d87f50e4eb20621209e1f3fe1d8362d3645a5f9ad43fa784b81850db8565e90a"
+  },
+  "nc-2026-rankyearPriceTop": {
+    "id": "ev_6344ff031d81345a91f4988be43a55c317a912c07e0dfc175c8d55eb5b4d73aa",
+    "changed": 26043,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "422b48006fa18b18007fcb84ab025280d8409e75d4944e1cd43899413f849bfc"
+  },
+  "nc-2026-rankyearPriceBottom": {
+    "id": "ev_90fe9dbf39cae5a59f16abb6f5866bfa33183e02fbbe5a5d6bc1c2a28d4905f4",
+    "changed": 27030,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "d87f50e4eb20621209e1f3fe1d8362d3645a5f9ad43fa784b81850db8565e90a"
+  }
+}

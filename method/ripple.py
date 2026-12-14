@@ -74,7 +74,7 @@ def compose(year,rank,x,ids=None):
     return paths,(year-top-2).tolist(),rank[top].tolist()
 
 
-def masks(root,ref,path,tag):
+def masks(root,ref,path,tag,prefix="ripl"):
     year=ref["year"]
     x,_,mask=columns(root,year,100)
     _,_,_,_,top,bottom,radius,_=SOURCES[year]
@@ -82,8 +82,8 @@ def masks(root,ref,path,tag):
     nodes=np.linspace(ref["start"],ref["end"],len(v))
     scaled=v.min()+np.ptp(v)*(path-path.min())/np.ptp(path)
     other=raster(x,nodes,ref["zero"]-ref["pitch"]*scaled,top,bottom,radius)
-    artifact(root,f"{year}-ripl{tag}",other)
-    artifact(root,f"{year}-riplref",mask)
+    artifact(root,f"{year}-{prefix}{tag}",other)
+    artifact(root,f"{year}-{prefix}ref",mask)
     return dict(changed=int((mask^other).sum()))
 
 
