@@ -1,4 +1,4 @@
-function mountPricePath(engine,history,tests){
+function mountPricePath(engine,history,tests,site){
   'use strict';
   const panel=document.getElementById('generate');
   panel.innerHTML=`
@@ -27,6 +27,10 @@ function mountPricePath(engine,history,tests){
     #pg-graph svg text{fill:#526379;font-size:12px;stroke:none;font-weight:500}
     #pg-graph svg :is(rect,polygon){stroke:none}
     #pg-values{font-size:14px;display:block;padding:11px 12px;border-radius:9px;background:#f2f6fd;font-variant-numeric:tabular-nums;line-height:1.7}
+    #autoc{display:block;scroll-margin-top:135px}
+    #pg-ranked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+    #pg-ranked div{background:#edf4ff;padding:9px 4px;text-align:center;border-radius:8px;color:#214475;font-size:13px;font-variant-numeric:tabular-nums}
+    #pg-ranked strong{display:block;color:#164db5;font-size:18px}
     #generate #pg-error{color:#a52626}
     #generate details{margin:14px 0;font-size:14px;border-top:1px solid #dae3f0;padding-top:12px}
     #generate summary{cursor:pointer;font-weight:650}
@@ -42,22 +46,39 @@ function mountPricePath(engine,history,tests){
       #pg-sources{font-size:12px}
     }
   </style>
-  <h2 id="pg-title">종가로 그리는 예상선</h2>
+  <span id="autoc"></span><h2 id="pg-title">종가로 그리는 예상선</h2>
   <p>기준일을 100으로 두고 그날까지의 종가로 계산한 칩노트 실험선입니다. 윌리엄스의 원래 공식은 확인되지 않았습니다.</p>
   <div class="pg-fields">
     <label>시장·종목<select id="pg-code"></select></label>
     <label>계산 기준일<input type="date" id="pg-date"></label>
-    <label>생성 방식<select id="pg-method"><option value="standard">전체 · 유사도 가중</option><option value="speed">5개 해 · 흐름 맞춤</option><option value="turn">5개 해 · 고저점 맞춤</option><option value="peaks">진폭 상위 3개</option><option value="bands">장·중·단기 각 1개</option><option value="balanced">장·중·단기 같은 진폭</option></select></label>
+    <label>생성 방식<select id="pg-method"><option value="standard">전체 · 유사도 가중</option><option value="auto">유사 연도 · 전체</option><option value="shifted">유사 연도 · 1년 이동</option><option value="decade">유사 연도 · 10년</option><option value="speed">5개 해 · 흐름 맞춤</option><option value="turn">5개 해 · 고저점 맞춤</option><option value="peaks">진폭 상위 3개</option><option value="bands">장·중·단기 각 1개</option><option value="balanced">장·중·단기 같은 진폭</option></select></label>
     <label>표시 기간<select id="pg-span"><option value="183">앞으로 6개월</option><option value="365">앞으로 1년</option><option value="full" selected>다다음 해 말까지</option></select></label>
   </div>
   <div class="pg-row">
     <button id="pg-last" type="button">마지막 종가</button>
     <button id="pg-winter" type="button">코스피 · 인터뷰 시점</button>
+    <button id="pg-demo" type="button">S&amp;P 500 · Auto-C 시연</button>
     <button id="pg-import" type="button">내 종가 CSV</button>
     <input type="file" id="pg-file" accept=".csv,text/csv" hidden>
   </div>
   <p id="pg-error" role="alert" hidden></p>
   <div id="pg-body">
+    <section id="pg-autos" hidden>
+      <p id="pg-match"></p>
+      <div id="pg-ranked" aria-label="선택한 과거 기준 연도와 RPO 상관"></div>
+      <p id="pg-evidence"></p>
+      <div class="pg-row">
+        <a href="https://timingsolution.com/Temp1/oct_8.mp4#t=332" target="_blank" rel="noopener">제작사 시연 5분 32초 ↗</a>
+        <a href="#yearpool" id="pg-compare">다우 원본과 비교</a>
+      </div>
+      <details id="pg-proof" hidden>
+        <summary>별도 검증 · 60년 이동선 겹쳐 보기</summary>
+        <p>제작사가 2025년 1월 1일과 1965년 1월 1일을 지정한 수동 시연입니다. 기준선 왼쪽에서 높이를 맞춘 후 오른쪽 234개 열을 비교했습니다.</p>
+        <img style="width:100%;max-width:540px;display:block" alt="S&amp;P 500 수동 이동선의 화면 측정값과 21,915일 전 종가를 겹친 그래프">
+        <p>높이 상관 0.980 · 5픽셀 변화 상관 0.847 · 평균 오차 2.64픽셀. 왼쪽 첫 세 열은 화면 표시가 겹쳐 오차가 큽니다. 단일 경로의 모양을 비교한 결과입니다.</p>
+        <a href="https://timingsolution.com/Temp1/oct_8.mp4#t=157" target="_blank" rel="noopener">수동 입력 장면 2분 37초 ↗</a>
+      </details>
+    </section>
     <div class="pg-keys pg-row"><span id="pg-main">유사도 가중</span><span id="pg-base">동일 비중</span><span>실제 종가</span>
       <label><input type="checkbox" id="pg-band"> 과거 중간 50%</label>
       <label><input type="checkbox" id="pg-show"> 이후 실제값</label>
@@ -71,6 +92,7 @@ function mountPricePath(engine,history,tests){
     <p id="pg-fit"></p>
     <details><summary>참조 자료와 계산 기준</summary>
       <p id="pg-info"></p>
+      <p id="pg-pool" hidden>252거래일의 종가를 50일 지수이동평균으로 나눈 뒤 1을 뺍니다. 이 값의 상관이 가장 높은 과거 세 해를 고르고 각 시작 종가를 100으로 맞춰 평균합니다. 주황선은 후보 전부의 평균입니다. 아래는 참조 시작일과 종료일, 상관입니다.</p>
       <p id="pg-waves" hidden>직전 5,478일의 로그 종가에서 직선 추세를 뺀 뒤, 세 주기의 위상을 기준일에서 그대로 연장합니다. 아래는 파란 선을 구성한 주기 길이, 로그 진폭 × 100, 기준일 위상입니다. 주황 선과 주기가 모두 같으면 두 선이 겹칩니다.</p>
       <p id="pg-clock" hidden>직전 52주 종가 흐름이 닮은 과거 5개 해를 골라 각각 20%씩 반영합니다. 파란 선은 시작일을 최대 14일 옮기고 속도를 95~105%로 바꿔 주간 로그 종가의 상관이 가장 높거나 고점·저점 시기가 가장 가까운 조합을 씁니다. 주황 선은 같은 해의 원래 경로입니다. 두 선 모두 후행 7일 평균 로그 종가를 씁니다.</p>
       <p id="pg-standard">과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
@@ -167,8 +189,25 @@ function mountPricePath(engine,history,tests){
     body+='<path d="'+observed+'" stroke="#344255" stroke-width="2" fill="none"/><g id="pg-guide"><path d="M0 18V'+B+'" stroke="#215bd6" stroke-dasharray="2 3"/></g>';
     graph.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+body+'</svg>';
     guide=el('guide');
-    el('window').textContent='마지막 입력 '+result.through+' · '+(result.compare?result.inputs.map(a=>a.period.toFixed(1)+'일').join(' + '):result.inputs.length+'개 과거 경로')+' · 표시 종료 '+p[n].date;
+    el('window').textContent='마지막 입력 '+result.through+' · '+(result.compare==='pool'?result.eligible+'개 후보 중 3개':result.compare?result.inputs.map(a=>a.period.toFixed(1)+'일').join(' + '):result.inputs.length+'개 과거 경로')+' · 표시 종료 '+p[n].date;
     move();
+  }
+  function showYears(mode){
+    const pattern={auto:'모든 해',decade:'10·20·30…년 전',shifted:'1·11·21…년 전'}[mode];
+    el('match').textContent=pattern+'에서 고른 세 해 · '+result.from+' ~ '+result.through+'의 RPO와 비교한 상관';
+    el('ranked').replaceChildren(...result.inputs.map(a=>{
+      const card=document.createElement('div'),r=document.createElement('strong');
+      card.textContent=a.start.slice(0,4)+'년';
+      r.textContent=(100*a.r).toFixed(1)+'%';
+      card.append(r,document.createTextNode(a.years+'년 전'));
+      return card;
+    }));
+    const demo=mode==='auto'&&code.value==='SPX'&&result.date==='2024-10-07';
+    el('evidence').textContent=demo?'제작사가 시연한 세 연도와 상관이 표시 자릿수까지 일치합니다. 영상은 1950년, 내장 종가는 1985년부터입니다. 아래 합성선의 계산법은 칩노트의 추정입니다.':'위 수치는 과거 흐름의 유사도입니다. 이후 가격의 상승 확률을 나타내지 않습니다.';
+    el('compare').hidden=!site;
+    el('proof').hidden=!demo||el('compare').hidden;
+    const plot=el('proof').querySelector('img');
+    if(!el('proof').hidden&&!plot.hasAttribute('src'))plot.src='method/autoc-line.svg';
   }
   function calculate(){
     result=null;guide=null;el('error').hidden=true;
@@ -176,14 +215,20 @@ function mountPricePath(engine,history,tests){
       const mode=el('method').value,clock=['turn','speed'].includes(mode);
       const names={peaks:'진폭 상위',bands:'장·중·단기',balanced:'같은 진폭'};
       const wave=Object.hasOwn(names,mode);
-      result=wave?engine.spectrum(rows,date.value,mode):clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      const pool=['auto','decade','shifted'].includes(mode);
+      const full=span.querySelector('[value="full"]');
+      if(pool&&span.value==='full')span.value='365';
+      full.disabled=pool;
+      result=pool?engine.autoc(rows,date.value,mode):wave?engine.spectrum(rows,date.value,mode):clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      el('autos').hidden=el('pool').hidden=!pool;
+      if(pool)showYears(mode);
       el('waves').hidden=!wave;
-      el('weights').hidden=el('band').parentElement.hidden=wave;
-      if(wave)el('band').checked=false;
+      el('weights').hidden=el('band').parentElement.hidden=wave||pool;
+      if(wave||pool)el('band').checked=false;
       el('clock').hidden=!clock;
-      el('standard').hidden=clock||wave;
-      el('main').textContent=wave?names[mode]:clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
-      el('base').textContent=wave?names[result.compare]:clock?'같은 5개 해 미조정':'동일 비중';
+      el('standard').hidden=clock||wave||pool;
+      el('main').textContent=pool?'유사 연도 3개':wave?names[mode]:clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
+      el('base').textContent=pool?'후보 전체':wave?names[result.compare]:clock?'같은 5개 해 미조정':'동일 비중';
       el('title').textContent=name+' 예상선';
       el('body').hidden=false;
       el('show').checked=false;
@@ -193,12 +238,12 @@ function mountPricePath(engine,history,tests){
       const back=tests[code.value];
       const finished=back?.origins.filter(a=>day(a[0]+'-12-11')+364<=day(result.date))||[];
       const hit=[1,2,3].map(i=>finished.reduce((n,a)=>n+a[i],0));
-      el('fit').textContent=wave?'세 주기를 합친 실험선입니다. 두 공개 그림의 굴곡을 일관되게 재현하지 못했습니다. 실제 가격 예측력은 검증하지 않았습니다.':clock?'시간축 실험선입니다. 공개된 두 그림에서 모두 개선되지는 않았습니다. 실제 가격 방향에 대한 예측력은 검증하지 않았습니다.':finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
+      el('fit').textContent=pool?'이후 종가를 사용하지 않도록 표시 기간은 최대 365일입니다. 윌리엄스의 연간 합성 공식은 확인되지 않았습니다.':wave?'세 주기를 합친 실험선입니다. 두 공개 그림의 굴곡을 일관되게 재현하지 못했습니다. 실제 가격 예측력은 검증하지 않았습니다.':clock?'시간축 실험선입니다. 공개된 두 그림에서 모두 개선되지는 않았습니다. 실제 가격 방향에 대한 예측력은 검증하지 않았습니다.':finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
       el('info').textContent=result.date+' 기준으로 '+result.points.at(-1).date+'까지 계산했습니다. CSV에는 전체 기간이 들어갑니다.';
       el('sources').replaceChildren(...result.inputs.map(a=>{
         const row=document.createElement('div'),w=document.createElement('span');
-        row.textContent=wave?a.period.toFixed(1)+'일':a.start+' ~ '+a.end;
-        w.textContent=wave?'진폭 '+fmt(a.amplitude*100)+' · '+fmt(a.phase*180/Math.PI)+'°':clock?(a.offset>0?'+':'')+a.offset+'일 · '+a.speed+'%':(100*a.weight).toFixed(2)+'%';row.append(w);return row;
+        row.textContent=pool?(100*a.r).toFixed(1)+'%':wave?a.period.toFixed(1)+'일':a.start+' ~ '+a.end;
+        w.textContent=pool?(100*a.r).toFixed(1)+'%':wave?'진폭 '+fmt(a.amplitude*100)+' · '+fmt(a.phase*180/Math.PI)+'°':clock?(a.offset>0?'+':'')+a.offset+'일 · '+a.speed+'%':(100*a.weight).toFixed(2)+'%';row.append(w);return row;
       }));
       draw();
     }catch(e){
@@ -233,6 +278,11 @@ function mountPricePath(engine,history,tests){
   };
   el('import').onclick=()=>el('file').click();
   el('last').onclick=()=>select(true);
+  function demo(){
+    code.value='SPX';date.value='2024-10-07';span.value='365';el('method').value='auto';select();
+  }
+  el('demo').onclick=demo;
+  window.addEventListener('hashchange',()=>{if(location.hash==='#autoc')demo()});
   panel.addEventListener('replayTiming',e=>{
     el('method').value=e.detail.mode;
     code.value='DJI';span.value='full';date.value=e.detail.cut;select();
@@ -259,7 +309,7 @@ function mountPricePath(engine,history,tests){
   code.onchange=()=>select();date.onchange=el('method').onchange=calculate;
   span.onchange=el('band').onchange=el('show').onchange=draw;
   slider.oninput=move;
-  select(true);
+  if(location.hash==='#autoc')demo();else select(true);
   new ResizeObserver(draw).observe(graph);
 }
-mountPricePath(PricePath,pathHistory,pathTest);
+mountPricePath(PricePath,pathHistory,pathTest,true);

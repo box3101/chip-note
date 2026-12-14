@@ -1,0 +1,36 @@
+{
+  "screen": 14.7,
+  "calculated": 14.7702,
+  "lag": 21915,
+  "result": {
+    "columns": 234,
+    "corr": 0.980312,
+    "five": 0.847325,
+    "mae": 2.6445
+  },
+  "afterBoundary": {
+    "columns": 231,
+    "corr": 0.995535,
+    "five": 0.94147,
+    "mae": 2.2709
+  },
+  "earlier": {
+    "columns": 234,
+    "corr": 0.737115,
+    "five": 0.021803,
+    "mae": 176.7683
+  },
+  "later": {
+    "columns": 234,
+    "corr": -0.52944,
+    "five": 0.060225,
+    "mae": 156.811
+  },
+  "changed": 1006,
+  "rea": {
+    "id": "ev_0c88ff750a2fe36e91e112b2b25555a277ad82cff3264e410b00dd4e0ef07b05",
+    "changed": 1006,
+    "before": "d55fb57c7bb6cfbb12b2f7d39ed68f65bf8f907cc3a8b8e5f714551fcb7eaccf",
+    "after": "049e606d3e49fd775567da194ab53e4ce1e79490b53442585a00ea072e1840fe"
+  }
+}

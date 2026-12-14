@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [Timing Solution의 S&P 500 시연 재현](https://box3101.github.io/chip-note/#autoc)에서 제작사가 선택한 세 해와 상관을 종가로 다시 계산합니다. [다우 연간선 비교](https://box3101.github.io/chip-note/#yearpool)에서 1·11·21년 전 방식과 일반 10년 간격을 바꿔 볼 수 있습니다. [조작 순서와 재현 범위](method/autoc.md)를 함께 확인하세요.
+
 - [강한 주기 3개 연장](https://box3101.github.io/chip-note/#spectrum)에서 종가로 만든 세 가지 선과 원본을 보고 맞춘 선을 비교할 수 있습니다. [종가 생성기](https://box3101.github.io/chip-note/#generate)에서 주기 길이·진폭·위상을 확인하고 오프라인으로 저장할 수 있습니다. [연간 주기 검증](method/spectrum.md)에 다른 연도 적용과 무작위 대조를 정리했습니다.
 
 - [자연주기선 시간축 비교](https://box3101.github.io/chip-note/#timing)에서 과거 5개 해의 시작일과 속도를 바꾼 결과를 확인할 수 있습니다. [종가 생성기](https://box3101.github.io/chip-note/#generate)의 흐름 맞춤과 고저점 맞춤은 원본 없이 동작합니다. [두 방식 모두 두 그림에서 일관되게 개선되지 않았습니다.](method/clockfit.md)

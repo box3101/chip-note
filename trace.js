@@ -105,6 +105,19 @@
       return tr;
     }));
   }
+  const pools=[...el('pool').querySelectorAll('[data-pool]')];
+  let pool='shifted';
+  function showPool(row,m,axis){
+    comparisonRows('pool',pools,pool,row);
+    const label={auto:'모든 해',decade:'10·20·30…년 전',shifted:'1·11·21…년 전'}[pool];
+    el('pool-note').textContent=axis.cut+' 기준으로 '+label+'에 해당하는 '+m.eligible+'개 후보에서 RPO 상관 상위 세 해를 골랐습니다. 아래는 그림 연도에서 거슬러 간 기간과 상관입니다.';
+    el('selected').textContent=m.years.map((n,i)=>n+'년 전 '+(100*m.scores[i]).toFixed(1)+'%').join('  /  ');
+    el('legend').textContent='유사 연도 3개 평균';
+    el('error').textContent='세 방식 모두 '+m.last+'까지 비교했습니다. 원본 변곡점 '+m.turnCount+'개 중 '+m.turnHits+'개가 앞뒤 5칸 안에서 일치했습니다.';
+    el('pool-test').textContent='같은 후보에서 세 해를 무작위로 고른 1,000회 중 '+m.random+'회가 이 선 이상의 변화 상관을 보였습니다. 1년 전 경로를 제외하고 그림 끝까지 다시 계산하면 상관은 '+m.complete.corr.toFixed(3)+'입니다.';
+  }
+  for(const button of pools)button.onclick=()=>{pool=button.dataset.pool;draw()};
+  el('pool-run').onclick=()=>replayMode(pool);
   const waves=[...el('waves').querySelectorAll('[data-wave]')];
   let wave='bands';
   function showWaves(row,m,axis){
@@ -183,6 +196,8 @@
   }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const poolRow=fit.value==='autoc'?autocData.find(r=>r.year===d.year):null;
+    const pooled=poolRow?.cases[pool];
     const waveRow=fit.value==='spectrum'?spectrumData.find(r=>r.year===d.year):null;
     const spectral=waveRow?.cases[wave];
     const clockRow=fit.value==='timing'?clockfitData.find(r=>r.year===d.year):null;
@@ -204,7 +219,7 @@
     const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
-    const generated=(spectral&&wave!=='oracle')||(timed&&clock!=='oracle')||vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
+    const generated=pooled||(spectral&&wave!=='oracle')||(timed&&clock!=='oracle')||vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -213,12 +228,14 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=spectral?.path??timed?.path??staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
-    const pos=j=>j*n/(line.length-1);
-    const valueAt=j=>interpolate(line,j*(line.length-1)/n);
-    const pts=[[lo,valueAt(lo)]];
+    const line=pooled?.path??spectral?.path??timed?.path??staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    // A one-year lag runs out before the final ticks. Preserve the original axis.
+    const end=pooled?line.length-1:n;
+    const pos=j=>j*end/(line.length-1);
+    const valueAt=j=>interpolate(line,j*(line.length-1)/end);
+    const pts=lo<=end?[[lo,valueAt(lo)]]:[];
     line.forEach((v,j)=>{if(pos(j)>lo&&pos(j)<hi)pts.push([pos(j),v])});
-    pts.push([hi,valueAt(hi)]);
+    if(hi<=end)pts.push([hi,valueAt(hi)]);
     const samples=[];
     d.centers.forEach((v,j)=>{
       const a=(j+d.left-d.start)/dx;
@@ -258,16 +275,17 @@
     svg+='<path d="'+ref+'" stroke="#2355c9" stroke-width="3.4" fill="none" stroke-linejoin="round"/>'+
       '<polyline points="'+points+'" stroke="#e26113" stroke-width="2.2" stroke-dasharray="6 3" stroke-linejoin="round" fill="none"/>'+
       '<path d="M'+x(i)+' 6V'+B+'" stroke="#58657b" stroke-dasharray="3 3"/>'+
-      '<circle cx="'+x(i)+'" cy="'+y(valueAt(i))+'" r="4" fill="#d75408" stroke="white"/>';
+      (i<=end?'<circle cx="'+x(i)+'" cy="'+y(valueAt(i))+'" r="4" fill="#d75408" stroke="white"/>':'');
     chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'</svg>';
     const col=Math.max(0,Math.min(d.centers.length-1,Math.round(d.start+i*dx)-d.left));
     const raw=d.centers[col];
     const alt=axis.uncertain!=null&&i>=axis.uncertain?' 또는 '+axis.alternative[i-axis.uncertain]:'';
     const time='추정 '+axis.dates[i]+alt;
-    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
+    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(i>end?'계산 범위 밖':(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금');
     at.setAttribute('aria-valuetext',el('value').textContent);
     el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').hidden=!!(inverse||vote||lag||staged||timed||spectral);
+    el('toggle').hidden=!!(inverse||vote||lag||staged||timed||spectral||pooled);
+    el('pool').hidden=el('pool-results').hidden=!pooled;
     el('waves').hidden=el('wave-results').hidden=!spectral;
     el('timing').hidden=el('clock-results').hidden=!timed;
     el('stages').hidden=el('stage-results').hidden=!staged;
@@ -279,7 +297,9 @@
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(spectral){
+    if(pooled){
+      showPool(poolRow,pooled,axis);
+    }else if(spectral){
       showWaves(waveRow,spectral,axis);
     }else if(timed){
       showTiming(clockRow,timed,axis);
@@ -356,7 +376,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#spectrum')fit.value='spectrum';
+    if(location.hash==='#yearpool')fit.value='autoc';
+    else if(location.hash==='#spectrum')fit.value='spectrum';
     else if(location.hash==='#timing')fit.value='timing';
     else if(location.hash==='#stages')fit.value='stages';
     else if(location.hash==='#amplitude'||location.hash==='#lags'){
@@ -373,7 +394,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#spectrum','#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#yearpool','#spectrum','#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

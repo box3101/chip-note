@@ -222,7 +222,7 @@ def run(root,check):
         screens.append(dict(year=y,stop=len(targets[y])//2+1,cases=cases,controls=controls))
     return dict(planned=records,extended=extended),screens
 
-def proof_masks(root,screens,prefix="lag"):
+def proof_masks(root,screens,prefix="lag",reference="ref"):
     result = {}
     for screen in screens:
         year = screen["year"]
@@ -232,7 +232,7 @@ def proof_masks(root,screens,prefix="lag"):
             name = f"nc-{year}-{prefix}{key}"
             record = json.loads((root/f"{name}-rea.json").read_text(encoding="utf-8-sig"))
             hashes = {}
-            for slot,tag in [("before","ref"),("after",prefix+key)]:
+            for slot,tag in [("before",reference),("after",prefix+key)]:
                 data = json.loads((root/f"nc-{year}-{tag}.json").read_text())
                 assert record["parameters"][slot+"_artifact_sha256"]==data["sha256"]
                 hashes[slot] = data["sha256"]

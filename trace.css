@@ -1,16 +1,16 @@
 #trace{scroll-margin-top:115px;min-width:0;overflow-wrap:anywhere}
-#analog,#mixture,#axis,#rounding,#lags,#amplitude,#stages,#timing,#spectrum{display:block;scroll-margin-top:138px}
-#trace :is(#tr-kind,#tr-stages,#tr-timing,#tr-waves) button[aria-pressed=true]{color:white;background:#2355c9}
-#tr-periods{display:block;background:#eef4ff;color:#164dab;border-radius:8px;padding:9px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+#analog,#mixture,#axis,#rounding,#lags,#amplitude,#stages,#timing,#spectrum,#yearpool{display:block;scroll-margin-top:138px}
+#trace :is(#tr-kind,#tr-stages,#tr-timing,#tr-waves,#tr-pool) button[aria-pressed=true]{color:white;background:#2355c9}
+#tr-periods,#tr-selected{display:block;background:#eef4ff;color:#164dab;border-radius:8px;padding:9px 12px;font-size:14px;font-variant-numeric:tabular-nums}
 #tr-stages label{display:block;color:#455772;font-size:13px;margin:0 0 10px}
 #trace #tr-stage-note{font-size:13px}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) caption{text-align:left;font-weight:700;padding:6px 0}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) :is(th,td){text-align:right;padding:8px 4px;border-bottom:1px solid #d9e4f3}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) tr>:first-child{text-align:left}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) tr.is-active>*{background:#eaf1ff;color:#164dab;font-weight:700}
-:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) .tr-jump{margin-bottom:12px}
-@media(max-width:520px){:is(#tr-stages,#tr-timing,#tr-waves) .tr-jump{display:grid;grid-template-columns:1fr 1fr}:is(#tr-stage-results,#tr-clock-results,#tr-wave-results) table{font-size:13px}}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) caption{text-align:left;font-weight:700;padding:6px 0}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) :is(th,td){text-align:right;padding:8px 4px;border-bottom:1px solid #d9e4f3}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) tr>:first-child{text-align:left}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) tr.is-active>*{background:#eaf1ff;color:#164dab;font-weight:700}
+:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) .tr-jump{margin-bottom:12px}
+@media(max-width:520px){:is(#tr-stages,#tr-timing,#tr-waves) .tr-jump{display:grid;grid-template-columns:1fr 1fr}:is(#tr-stage-results,#tr-clock-results,#tr-wave-results,#tr-pool-results) table{font-size:13px}}
 #trace #tr-kind-note{font-size:13px}
 #tr-analog,#tr-limits,#tr-axis,#tr-round,#tr-lags{padding:12px 14px 14px;background:#f2f6fe;border-left:3px solid #2355c9;margin-bottom:14px}
 .tr-link,#trace a{font-size:14px;font-weight:650;color:#2158bf}

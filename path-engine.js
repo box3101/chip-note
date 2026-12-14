@@ -205,13 +205,57 @@ function makePricePath(){
     }));
     return {date,through:iso(last),mode,compare,inputs,points};
   }
+  function autoc(rows,date,mode='auto',horizon=365,audit=false){
+    if(!['auto','decade','shifted'].includes(mode)||![365,400].includes(horizon))throw Error('연도 선택 방식과 기간을 확인하세요.');
+    const cut=day(date),{first,last}=history(rows,cut);
+    const series=[],prices=new Map(),rpo=new Map();
+    let ema,previous;
+    for(const [d,v] of rows){
+      if(d>cut)break;
+      const p=Math.exp(v);
+      ema=ema==null?p:ema+(p-ema)*2/51;
+      const r=p/ema-1;
+      if(previous&&d-previous.d<=15){
+        for(let t=previous.d+1;t<d;t++){
+          const f=(t-previous.d)/(d-previous.d);
+          prices.set(t,previous.p+(p-previous.p)*f);
+          rpo.set(t,previous.r+(r-previous.r)*f);
+        }
+      }
+      prices.set(d,p);rpo.set(d,r);
+      previous={d,p,r};series.push(previous);
+    }
+    // A non-session cutoff may follow the last close. Never interpolate beyond it.
+    for(let d=last+1;d<=cut;d++)prices.set(d,previous.p);
+    const recent=series.slice(-252),current=recent.map(a=>a.r);
+    if(recent.length<252||recent.some((a,i)=>i&&a.d-recent[i-1].d>15))throw Error('최근 252거래일 종가가 필요합니다.');
+    const pool=[];
+    for(let years=1;years*365<=cut-first;years++){
+      if(mode==='decade'&&years%10!==0||mode==='shifted'&&years%10!==1)continue;
+      const lag=Math.round(years*365.25),start=cut-lag;
+      if(lag<horizon||recent[0].d-lag<first)continue;
+      const old=recent.map(a=>rpo.get(a.d-lag));
+      if(!old.every(Number.isFinite))continue;
+      const path=Array.from({length:horizon+1},(_,i)=>prices.get(start+i)/prices.get(start));
+      if(!path.every(Number.isFinite))continue;
+      pool.push({years,lag,start:iso(start),end:iso(start+horizon),r:similarity(current,old),path});
+    }
+    if(pool.length<3)throw Error('이 패턴의 완결된 후보가 3개 미만입니다. 전체 연도 방식이나 더 긴 시세를 선택하세요.');
+    pool.sort((a,b)=>b.r-a.r||a.years-b.years);
+    const top=pool.slice(0,3),inputs=top.map(({path,...a})=>a);
+    const points=Array.from({length:horizon+1},(_,i)=>({
+      date:iso(cut+i),value:100*mean(top.map(a=>a.path[i])),equal:100*mean(pool.map(a=>a.path[i]))
+    }));
+    return {date,through:iso(last),from:iso(recent[0].d),mode,compare:'pool',inputs,points,
+      eligible:pool.length,...(audit?{pool}:{})};
+  }
   function exportCSV(output){
     if(output.compare)return 'date,'+output.mode+','+output.compare+'\n'+output.points.map(p=>
       [p.date,p.value.toFixed(6),p.equal.toFixed(6)].join(',')).join('\n')+'\n';
     const header=output.mode?'date,aligned,unadjusted,p25,p75':'date,weighted,equal,p25,p75';
     return header+'\n'+output.points.map(p=>[p.date,...[p.value,p.equal,p.low,p.high].map(v=>v.toFixed(6))].join(',')).join('\n')+'\n';
   }
-  return {day,iso,shift,asof,unpack,csv,generate,timing,spectrum,exportCSV};
+  return {day,iso,shift,asof,unpack,csv,generate,timing,spectrum,autoc,exportCSV};
 }
 const PricePath=makePricePath();
 if(typeof module!=='undefined')module.exports=PricePath;
