@@ -93,17 +93,39 @@
     turn:'과거 52주간 고점과 저점의 시기가 가장 가까운 시작일과 속도를 해마다 골랐습니다.',
     oracle:'원본 앞 절반에 맞춰 759,375개 조합 중 하나를 골랐습니다. 이 방식은 원본이 있어야 합니다.'
   };
-  function comparisonRows(type,buttons,selected,row){
-    el(type+'-rows').replaceChildren(...buttons.map(button=>{
+  function comparisonRows(type,buttons,selected,row,table=type){
+    el(table+'-rows').replaceChildren(...buttons.map(button=>{
       const key=button.dataset[type],m=row.cases[key],active=key===selected;
       button.setAttribute('aria-pressed',String(active));
       const tr=document.createElement('tr'),title=document.createElement('th');
       tr.classList.toggle('is-active',active);
       title.scope='row';title.textContent=button.textContent;tr.append(title);
+      if(!m){
+        const unavailable=tr.insertCell();
+        unavailable.colSpan=2;
+        unavailable.textContent='계산 불가';
+        return tr;
+      }
       tr.insertCell().textContent=m.corr.toFixed(3);
       tr.insertCell().textContent=m.hits+'/'+m.count;
       return tr;
     }));
+  }
+  const transfers=[...el('pool').querySelectorAll('[data-transfer]')];
+  let rule='shift';
+  for(const button of transfers)button.onclick=()=>{rule=button.dataset.transfer;draw()};
+  function showTransfer(row,m){
+    for(const button of transfers)button.disabled=!row.cases[button.dataset.transfer];
+    comparisonRows('transfer',transfers,rule,row,'pool');
+    const note=rule==='best'?row.year+'년 그림을 보고 '+row.count.toLocaleString('ko-KR')+'개 조합 중 변화 상관이 가장 높은 세 해를 골랐습니다.':
+      rule.startsWith('both')?'두 그림을 모두 보고 두 상관 중 낮은 값이 가장 커지는 '+(rule==='bothrank'?'순위':'시차')+'를 골랐습니다.':
+      row.source+'년 그림에 가장 잘 맞는 '+(rule==='rank'?'RPO 상관 순위':'시차')+'를 '+row.year+'년에 적용했습니다.'+(row.source>row.year?' 시간 순서를 거슬러 본 대조입니다.':'');
+    el('pool-note').textContent=note+' 두 그림 모두 이미 본 자료입니다.';
+    el('selected').textContent=m.years.map((k,i)=>k+'년 전 ('+m.ranks[i]+'위)').join(' · ');
+    el('legend').textContent='세 해 평균 · 사후 비교';
+    el('error').textContent=row.last+'까지 5칸 변화 상관 '+m.corr.toFixed(3)+' · 방향 일치 '+m.hits+'/'+m.count+'회. 원본 산식은 확인되지 않았습니다.';
+    el('pool-test').textContent=(row.cases.shift?'':'108년 전 경로가 없어 시차 유지는 계산할 수 없습니다. ')+
+      '원본 변화를 다른 날짜로 옮겨 매번 다시 고르면 '+row.controls+'회 중 '+row.above+'회가 실제 위치의 한 해 최적값 이상이었습니다.';
   }
   const pools=[...el('pool').querySelectorAll('[data-pool]')];
   let pool='shifted';
@@ -197,7 +219,9 @@
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
     const poolRow=fit.value==='autoc'?autocData.find(r=>r.year===d.year):null;
-    const pooled=poolRow?.cases[pool];
+    const study=fit.value==='transfer'?transferData.find(r=>r.year===d.year):null;
+    if(study&&!study.cases[rule])rule='rank';
+    const pooled=study?.cases[rule]??poolRow?.cases[pool];
     const waveRow=fit.value==='spectrum'?spectrumData.find(r=>r.year===d.year):null;
     const spectral=waveRow?.cases[wave];
     const clockRow=fit.value==='timing'?clockfitData.find(r=>r.year===d.year):null;
@@ -281,11 +305,13 @@
     const raw=d.centers[col];
     const alt=axis.uncertain!=null&&i>=axis.uncertain?' 또는 '+axis.alternative[i-axis.uncertain]:'';
     const time='추정 '+axis.dates[i]+alt;
-    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(i>end?'계산 범위 밖':(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금');
+    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(i>end?'계산 범위 밖':(study?'비교값 ':generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금');
     at.setAttribute('aria-valuetext',el('value').textContent);
     el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
     el('toggle').hidden=!!(inverse||vote||lag||staged||timed||spectral||pooled);
     el('pool').hidden=el('pool-results').hidden=!pooled;
+    el('pool-options').hidden=el('pool-links').hidden=!!study;
+    el('transfer-options').hidden=el('transfer-report').hidden=!study;
     el('waves').hidden=el('wave-results').hidden=!spectral;
     el('timing').hidden=el('clock-results').hidden=!timed;
     el('stages').hidden=el('stage-results').hidden=!staged;
@@ -298,7 +324,8 @@
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
     if(pooled){
-      showPool(poolRow,pooled,axis);
+      if(study)showTransfer(study,pooled);
+      else showPool(poolRow,pooled,axis);
     }else if(spectral){
       showWaves(waveRow,spectral,axis);
     }else if(timed){
@@ -376,7 +403,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#yearpool')fit.value='autoc';
+    if(location.hash==='#transfer'){fit.value='transfer';year.value='0';rule='shift'}
+    else if(location.hash==='#yearpool')fit.value='autoc';
     else if(location.hash==='#spectrum')fit.value='spectrum';
     else if(location.hash==='#timing')fit.value='timing';
     else if(location.hash==='#stages')fit.value='stages';
@@ -394,7 +422,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#yearpool','#spectrum','#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#transfer','#yearpool','#spectrum','#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

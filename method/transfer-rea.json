@@ -1,0 +1,56 @@
+{
+  "nc-2023-autotransferbest": {
+    "id": "ev_fd2dffa4e253849c07252c0859aa4a734f148a41cb27396be43065ff08abe2b3",
+    "changed": 6977,
+    "before": "68bc7a1814fbba4d09e80eb7bf80aa85133e8a07a6774a9c1eb28d33dbce1cdf",
+    "after": "8d18746c62302a3cacbecc87231d1ec8ba7cb4d080c6ac59e229b70ba12894e0"
+  },
+  "nc-2023-autotransferbothshift": {
+    "id": "ev_1d4d66cd192223e7e98fa4f5c3f4fb662074ed490f8debba8a07257b08bc6277",
+    "changed": 6985,
+    "before": "68bc7a1814fbba4d09e80eb7bf80aa85133e8a07a6774a9c1eb28d33dbce1cdf",
+    "after": "f89d3529863c171322bb616aa08916fcda22a9148d1b328ac93317f3d0950713"
+  },
+  "nc-2023-autotransferrank": {
+    "id": "ev_866ab73aba8f6a381933280d27801bad6055d8622fd75e81f902ee0532da21ca",
+    "changed": 6546,
+    "before": "68bc7a1814fbba4d09e80eb7bf80aa85133e8a07a6774a9c1eb28d33dbce1cdf",
+    "after": "9624435f1fe9663fc54bc738d5d5db3e055790d324c64868adf6bd8637cbc281"
+  },
+  "nc-2023-autotransferbothrank": {
+    "id": "ev_874bc0f70093de91b7dfe0c7ec76ba85446f395ed593ec1bc0fedf41b5ec9f33",
+    "changed": 6716,
+    "before": "68bc7a1814fbba4d09e80eb7bf80aa85133e8a07a6774a9c1eb28d33dbce1cdf",
+    "after": "a2486f7de782393662abed453cfb77ddacf106dd40a04178aa89e8cb96e3fe87"
+  },
+  "nc-2026-autotransferbest": {
+    "id": "ev_d5fae4a242d5729e5db07926416fd9025a800750a4d86479095f3e7bb6c8e8b0",
+    "changed": 21177,
+    "before": "de449ad81500097b1f748b9cf857823b0e27c7cfb25f2b534be685e42294e752",
+    "after": "e74c7a462ca1ac2a7e3a6e726f69eb5159f93cc48ad5fb3410c502365d282321"
+  },
+  "nc-2026-autotransfershift": {
+    "id": "ev_a2beb0ad4cb30c5ed6fb6bc5beb33bedbb4d6b47e4edfde3cd2024bfbbe2629a",
+    "changed": 24478,
+    "before": "de449ad81500097b1f748b9cf857823b0e27c7cfb25f2b534be685e42294e752",
+    "after": "213c2cb4147105debbd0348607a53ea88a35d82d367948b12f21171e2962c295"
+  },
+  "nc-2026-autotransferbothshift": {
+    "id": "ev_87a1b3052b2fd8ed88cba163cb47d98ccc033780578f8cf03a43af6321516817",
+    "changed": 22228,
+    "before": "de449ad81500097b1f748b9cf857823b0e27c7cfb25f2b534be685e42294e752",
+    "after": "d6274bb042994609aec0f2da3e131b3839baf5a007b3abd9009e39e8bcb28b88"
+  },
+  "nc-2026-autotransferrank": {
+    "id": "ev_e38d18795bc111ee056f8e3a1a59c8755bd96c2f85300b0c5025e668a3beaa2f",
+    "changed": 21749,
+    "before": "de449ad81500097b1f748b9cf857823b0e27c7cfb25f2b534be685e42294e752",
+    "after": "3bd2957e5577f6f481796bb7744dd67cd3e59667993def57a05287371827b8ce"
+  },
+  "nc-2026-autotransferbothrank": {
+    "id": "ev_db9c2f37ec2fb68903abacce3252781edc07fbe1d8254146cef4da25fb8a279d",
+    "changed": 22394,
+    "before": "de449ad81500097b1f748b9cf857823b0e27c7cfb25f2b534be685e42294e752",
+    "after": "7396fa90c5f5eb886b6c63a1aface10eddfdc27f46623b93479f715ac3254bbc"
+  }
+}

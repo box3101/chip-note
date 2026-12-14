@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [세 연도 선택 규칙 비교](https://box3101.github.io/chip-note/#transfer)에서 2023년 그림에 맞춘 시차나 순위를 2026년에 적용한 결과와 각 그림에 가장 잘 맞는 조합을 비교합니다. [전수 검사와 날짜 이동 대조](method/transfer.md)를 함께 확인하세요.
 - [세 연도 합성선 비교](https://box3101.github.io/chip-note/#blend)에서 제작사 영상에서 읽은 선과 다섯 가지 합성선을 겹쳐 보고 기준일 이후 오차를 비교합니다. [검증 보고서](method/blend.md)에 다우 연간선에 적용한 결과와 한계를 정리했습니다.
 - [Timing Solution의 S&P 500 시연 재현](https://box3101.github.io/chip-note/#autoc)에서 제작사가 선택한 세 해와 상관을 종가로 다시 계산합니다. [다우 연간선 비교](https://box3101.github.io/chip-note/#yearpool)에서 1·11·21년 전 방식과 일반 10년 간격을 바꿔 볼 수 있습니다. [조작 순서와 재현 범위](method/autoc.md)를 함께 확인하세요.
 

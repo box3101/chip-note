@@ -47,6 +47,7 @@
 <script defer src="lags-data.js"></script>
 <script defer src="amplitude-data.js"></script>
 <script defer src="autoc-data.js"></script>
+<script defer src="transfer-data.js"></script>
 <script defer src="spectrum-data.js"></script>
 <script defer src="clockfit-data.js"></script>
 <script defer src="stages-data.js"></script>
@@ -141,13 +142,14 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="yearpool"></span><span id="spectrum"></span><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
+    <h2 id="tr-title"><span id="transfer"></span><span id="yearpool"></span><span id="spectrum"></span><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
+      <option value="transfer">세 연도 선택 규칙 재검사</option>
       <option value="autoc">Auto-C 유사 연도 비교</option>
       <option value="spectrum">강한 주기 3개 연장</option>
       <option value="timing">과거 5개 해의 시간축 비교</option>
@@ -162,10 +164,21 @@
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
   </div>
   <div id="tr-pool" hidden>
-    <div class="tr-jump" role="group" aria-label="선택할 과거 연도 후보">
-      <button type="button" data-pool="auto">전체 연도</button>
-      <button type="button" data-pool="decade">10년 간격</button>
-      <button type="button" data-pool="shifted">1년 이동</button>
+    <div id="tr-pool-options">
+      <div class="tr-jump" role="group" aria-label="선택할 과거 연도 후보">
+        <button type="button" data-pool="auto">전체 연도</button>
+        <button type="button" data-pool="decade">10년 간격</button>
+        <button type="button" data-pool="shifted">1년 이동</button>
+      </div>
+    </div>
+    <div id="tr-transfer-options" hidden>
+      <div class="tr-jump" role="group" aria-label="세 연도 선택 방법">
+        <button type="button" data-transfer="shift">시차 유지</button>
+        <button type="button" data-transfer="rank">순위 유지</button>
+        <button type="button" data-transfer="best">한 해 최적</button>
+        <button type="button" data-transfer="bothshift">공통 시차</button>
+        <button type="button" data-transfer="bothrank">공통 순위</button>
+      </div>
     </div>
     <p id="tr-pool-note"></p>
     <strong id="tr-selected"></strong>
@@ -229,12 +242,15 @@
   <div id="tr-pool-results" hidden>
     <table>
       <caption>공통 기간의 원본과 5칸 변화 비교</caption>
-      <thead><tr><th scope="col">후보군</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <thead><tr><th scope="col">선택 방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
       <tbody id="tr-pool-rows"></tbody>
     </table>
     <p id="tr-pool-test"></p>
-    <div class="tr-jump"><button id="tr-pool-run" type="button">종가만으로 다시 계산</button><a href="#autoc">S&amp;P 500 시연 재현</a></div>
-    <a href="https://github.com/box3101/chip-note/blob/main/method/autoc.md">제작사 영상과 검증 결과 ↗</a>
+    <div id="tr-pool-links">
+      <div class="tr-jump"><button id="tr-pool-run" type="button">종가만으로 다시 계산</button><a href="#autoc">S&amp;P 500 시연 재현</a></div>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/autoc.md">제작사 영상과 검증 결과 ↗</a>
+    </div>
+    <a id="tr-transfer-report" hidden href="https://github.com/box3101/chip-note/blob/main/method/transfer.md">연도 선택 검증과 한계 ↗</a>
   </div>
   <div id="tr-wave-results" hidden>
     <table>

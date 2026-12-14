@@ -1,5 +1,5 @@
 #trace{scroll-margin-top:115px;min-width:0;overflow-wrap:anywhere}
-#analog,#mixture,#axis,#rounding,#lags,#amplitude,#stages,#timing,#spectrum,#yearpool{display:block;scroll-margin-top:138px}
+#analog,#mixture,#axis,#rounding,#lags,#amplitude,#stages,#timing,#spectrum,#transfer,#yearpool{display:block;scroll-margin-top:138px}
 #trace :is(#tr-kind,#tr-stages,#tr-timing,#tr-waves,#tr-pool) button[aria-pressed=true]{color:white;background:#2355c9}
 #tr-periods,#tr-selected{display:block;background:#eef4ff;color:#164dab;border-radius:8px;padding:9px 12px;font-size:14px;font-variant-numeric:tabular-nums}
 #tr-stages label{display:block;color:#455772;font-size:13px;margin:0 0 10px}
@@ -29,6 +29,12 @@
 #trace button{font-size:24px;line-height:1;width:42px;height:42px;border-radius:10px;background:#ecf2fe;color:#2355c9;cursor:pointer}
 #trace button:disabled{opacity:.45}
 .tr-jump{display:flex;flex-wrap:wrap;gap:6px}
+#tr-transfer-options button:disabled{opacity:.5;cursor:default}
+@media(max-width:520px){
+  #tr-transfer-options .tr-jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  #tr-transfer-options button{grid-column:span 2}
+  #tr-transfer-options button:nth-child(n+4){grid-column:span 3}
+}
 #trace .tr-jump button{width:auto;min-height:38px;padding:6px 10px;font-size:13px;line-height:1.35}
 #tr-value{display:block;padding:11px;margin:10px 0;background:#f3f7fd;border-radius:9px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.6}
 #trace summary{font-weight:650;cursor:pointer}
