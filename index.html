@@ -25,6 +25,7 @@
 <script defer src="desks.js"></script>
 <script defer src="paunch-data.js"></script><script defer src="paunch.js"></script>
 <script defer src="money-data.js"></script><script defer src="money.js"></script>
+<script defer src="four.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -94,6 +95,40 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="four" class="paper research-panel">
+  <summary>급락 4주 뒤 기관 순매수 · 하이닉스와 191종목</summary>
+  <div class="fc-top"><h2>하이닉스에서 보인 차이가 다른 종목에도 있을까?</h2>
+    <div class="fc-tools">
+      <select id="fw-stock" aria-label="4주 검증 종목">
+        <option value="000660">SK하이닉스</option><option value="extra">추가 191종목</option>
+        <option value="005930">삼성전자</option><option value="other">하이닉스 외 기존 7종목</option>
+      </select>
+      <select id="fw-era" aria-label="4주 검증 기간">
+        <option value="all">전체 기간</option><option value="shared">공통 기간 · 2017~2026.08</option>
+        <option value="early">2022년 전 청산</option><option value="late">2022년 이후 판단</option>
+      </select>
+    </div>
+  </div>
+  <p>13주 동안 처음 10% 이상 하락한 주에서 4주 뒤에 판단했어요. 전일까지 기관 순매매를 집계하고 다음 거래일 시가부터 63거래일간 보유한 결과예요.</p>
+  <div class="fc-top"><label for="fw-filter">비교 조건</label>
+    <select id="fw-filter">
+      <option value="buy">기관 20일 순매수</option><option value="post">급락 다음 날부터 기관 순매수</option>
+      <option value="persist">앞뒤 10일 모두 기관 순매수</option><option value="both">연기금 등과 투신 동반 순매수</option>
+      <option value="pinch">기관 + Pinch/Paunch 전환</option><option value="good">기관 + 계절성</option>
+      <option value="turn">기관 + 2주 종가 돌파</option><option value="all">기관 + 전환 + 계절성 + 돌파</option>
+    </select>
+  </div>
+  <p id="fw-info" aria-live="polite"></p>
+  <div id="fw-table"></div>
+  <div id="fw-bars"></div>
+  <p id="fw-risk"></p>
+  <div class="fc-top"><label for="fw-event">조건 충족 사례 · 수익률 낮은 순</label>
+    <select id="fw-event"></select>
+  </div>
+  <div id="fw-path" aria-live="polite"></div>
+  <p>하이닉스에서 처음 찾은 규칙이에요. 공통 기간은 2017년 이후 급락하고 2026년 8월 21일까지 청산한 사례로 한정합니다. 종목 선정과 작은 표본의 영향이 있어 매수 신호로 쓰지 않습니다.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/four.md">비교 방법과 실패 사례 ↗</a><a href="#peers">8종목 비교 ↓</a></div>
+</details>
 <details id="money" class="paper research-panel">
   <summary>윌리엄스 자금 흐름·매집 지표와 실제 기관 수급</summary>
   <div class="fc-top">

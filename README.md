@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [급락 4주 뒤 기관 수급](https://box3101.github.io/chip-note/#four)에서 SK하이닉스와 추가 191종목을 비교합니다. [검증 결과](method/four.md)에 같은 기간의 연기금 등·투신 동반 매수, 과거 비교 주와 추세 이탈 청산을 정리했습니다.
+
 - [자금 흐름·매집 지표](https://box3101.github.io/chip-note/#money)에서 공개 차트 5건의 판독값과 추정선을 겹쳐 보고, 코스피와 국내 8종목으로 바꿔 볼 수 있습니다. [지표 역설계와 실제 수급 검증](method/money.md)에서 가격으로 기관 순매수를 식별할 수 있는지 확인했습니다.
 
 - [Williams Pinch/Paunch 비교](https://box3101.github.io/chip-note/#paunch)에서 SPY 공개선과 추정한 8봉 ADX의 오차를 확인하고 국내 일봉·주봉을 볼 수 있습니다. [원본 대조와 국내 검증](method/paunch.md)은 공개 차트 재현과 반등 예측력을 따로 평가합니다.
