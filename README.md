@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [실적·반도체 업황과 기관 순매수](https://box3101.github.io/chip-note/#fundamentals)에서 하이닉스와 삼성전자 급락 46건의 실적 발표와 SOX 흐름을 비교합니다. [조건을 맞춘 결과와 한계](method/context.md)에 연도별 검증과 다음 분기 D램 가격을 정리했습니다.
+
 - [급락 직후 10일 수급](https://box3101.github.io/chip-note/#pressure)에서 기관·외국인의 순매수 전환과 매도세 둔화를 비교합니다. [검증 기록](method/pressure.md)에 거래량 대비 순매매, ProGo·Williams A/D, 추세 확인과 청산 실험을 정리했습니다.
 - [급락 후 첫 20거래일](https://box3101.github.io/chip-note/#early)에서 세 조건의 첫 충족일과 4주 차를 비교합니다. [진입 시점과 반등 전 수급 검증](method/early.md)에서 기존 비교에서 빠진 사건과 실패 사례도 다룹니다.
 - [급락 후 저점과 주기 확인](https://box3101.github.io/chip-note/#confirmation)에서 기관 순매수·VIX·코스피 상승 종목 수가 겹친 사례와 주기별 예상선을 비교합니다. [시작일과 자료 시차에 따른 결과](method/confirmation.md)를 함께 확인하세요.

@@ -1,0 +1,52 @@
+{
+  "2007Q2": {
+    "release": "2007-10-18",
+    "dram": 3,
+    "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-third-quarter-of-fy2007/"
+  },
+  "2008Q1": {
+    "release": "2008-07-31",
+    "dram": 9,
+    "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-second-quarter-of-fy2008/"
+  },
+  "2011Q1": {
+    "release": "2011-07-21",
+    "dram": -1,
+    "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-second-quarter-2011-results/"
+  },
+  "2012Q1": {
+    "release": "2012-07-26",
+    "dram": 7,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2012-results/"
+  },
+  "2014Q2": {
+    "release": "2014-10-23",
+    "dram": 0,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-third-quarter-2014-results/"
+  },
+  "2015Q1": {
+    "release": "2015-07-23",
+    "dram": -8,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2015-results/"
+  },
+  "2015Q2": {
+    "release": "2015-10-22",
+    "dram": -11,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-third-quarter-2015-results/"
+  },
+  "2016Q1": {
+    "release": "2016-07-26",
+    "dram": -11,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2016-results/"
+  },
+  "2019Q1": {
+    "release": "2019-07-25",
+    "dram": -24,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2019-results/"
+  },
+  "2019Q4": {
+    "release": "2020-04-23",
+    "dram": 3,
+    "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2020-results/"
+  }
+}

@@ -21,6 +21,7 @@
 <script defer src="confirmation-data.js"></script><script defer src="confirmation.js"></script>
 <script defer src="early-data.js"></script><script defer src="early.js"></script>
 <script defer src="pressure-data.js"></script><script defer src="pressure.js"></script>
+<script defer src="context-data.js"></script><script defer src="context.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -90,6 +91,31 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="fundamentals" class="paper research-panel">
+  <summary>하이닉스와 삼성전자 · 급락 당시 실적과 기관 순매수</summary>
+  <div class="fc-top">
+    <h2>업황이 비슷해도 기관이 산 뒤 더 자주 올랐을까?</h2>
+    <select id="cx-stock" aria-label="실적 분석 종목"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option></select>
+  </div>
+  <p id="cx-result"></p>
+  <p>13주간 10% 이상 처음 급락한 뒤 10거래일간 기관 수급을 합산했어요. 11일째 판단하고 다음 날 시가부터 63거래일 수익률을 비교했어요.</p>
+  <div class="fc-top">
+    <strong>당시 조건별로 보기</strong>
+    <div class="fc-tools">
+      <select id="cx-earn" aria-label="직전 분기 대비 변화"><option value="all">실적 전체</option><option value="up">영업이익 개선</option><option value="down">영업이익 악화</option><option value="dram">D램 판매가 하락</option></select>
+      <select id="cx-sox" aria-label="미국 반도체지수 방향"><option value="all">SOX 전체</option><option value="up63">63일 상승</option><option value="down63">63일 하락</option><option value="up21">21일 상승</option><option value="down21">21일 하락</option></select>
+    </div>
+  </div>
+  <div id="cx-table" aria-live="polite"></div>
+  <p id="cx-note"></p>
+  <div id="cx-plot" class="plot" role="img" aria-label="급락일 순으로 본 63거래일 수익률"></div>
+  <div class="fc-top"><label for="cx-case">급락일별 사례</label><select id="cx-case"></select></div>
+  <p id="cx-report"></p>
+  <p id="cx-detail" aria-live="polite"></p>
+  <p id="cx-later"></p>
+  <p id="cx-walk"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/context.md">실패 사례와 연도별 검증 ↗</a><a href="#pressure">8종목 수급 비교 ↓</a></div>
+</details>
 <details id="pressure" class="paper research-panel">
   <summary>급락 후 10일 · 순매수 전환과 매도세 둔화</summary>
   <div class="fc-top">

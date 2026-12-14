@@ -1,0 +1,420 @@
+{
+  "000660": [
+    {
+      "release": "2004-10-25",
+      "quarter": "2004Q3",
+      "opBillion": 504,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-third-quarter-of-fy2004/"
+    },
+    {
+      "release": "2005-10-13",
+      "quarter": "2005Q3",
+      "opBillion": 495,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-third-quarter-of-fy-2005/"
+    },
+    {
+      "release": "2006-01-25",
+      "quarter": "2005Q4",
+      "opBillion": 522,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-fourth-quarter-of-fy2005/"
+    },
+    {
+      "release": "2007-01-31",
+      "quarter": "2006Q4",
+      "opBillion": 858,
+      "improved": true,
+      "consolidated": true,
+      "dram": 9,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-fourth-quarter-of-fy2006/"
+    },
+    {
+      "release": "2007-07-27",
+      "quarter": "2007Q2",
+      "opBillion": 109,
+      "improved": false,
+      "consolidated": true,
+      "dram": -43,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-second-quarter-of-fy2007/"
+    },
+    {
+      "release": "2008-04-25",
+      "quarter": "2008Q1",
+      "opBillion": -482,
+      "improved": false,
+      "consolidated": true,
+      "dram": -16,
+      "source": "https://news.skhynix.co.kr/first-quarter-business-performance-2008/"
+    },
+    {
+      "release": "2009-10-23",
+      "quarter": "2009Q3",
+      "opBillion": 209,
+      "improved": true,
+      "consolidated": true,
+      "dram": 26,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-third-quarter-of-fy2009/"
+    },
+    {
+      "release": "2010-04-22",
+      "quarter": "2010Q1",
+      "opBillion": 799,
+      "improved": true,
+      "consolidated": true,
+      "dram": 3,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-the-results-for-the-first-quarter-of-fy2010/"
+    },
+    {
+      "release": "2011-04-28",
+      "quarter": "2011Q1",
+      "opBillion": 323,
+      "improved": true,
+      "consolidated": true,
+      "dram": -13,
+      "source": "https://news.skhynix.com/en/hynix-semiconductor-inc-reports-first-quarter-2011-results/"
+    },
+    {
+      "release": "2012-04-26",
+      "quarter": "2012Q1",
+      "opBillion": -260,
+      "improved": false,
+      "consolidated": true,
+      "dram": -10,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2012-results/"
+    },
+    {
+      "release": "2013-07-25",
+      "quarter": "2013Q2",
+      "opBillion": 1114,
+      "improved": true,
+      "consolidated": true,
+      "dram": 16,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2013-results/"
+    },
+    {
+      "release": "2014-07-24",
+      "quarter": "2014Q2",
+      "opBillion": 1084,
+      "improved": true,
+      "consolidated": true,
+      "dram": -5,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2014-results/"
+    },
+    {
+      "release": "2015-04-23",
+      "quarter": "2015Q1",
+      "opBillion": 1589,
+      "improved": false,
+      "consolidated": true,
+      "dram": -4,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2015-results/"
+    },
+    {
+      "release": "2015-07-23",
+      "quarter": "2015Q2",
+      "opBillion": 1375,
+      "improved": false,
+      "consolidated": true,
+      "dram": -8,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2015-results/"
+    },
+    {
+      "release": "2016-04-26",
+      "quarter": "2016Q1",
+      "opBillion": 562,
+      "improved": false,
+      "consolidated": true,
+      "dram": -14,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2016-results/"
+    },
+    {
+      "release": "2018-01-25",
+      "quarter": "2017Q4",
+      "opBillion": 4470,
+      "improved": true,
+      "consolidated": true,
+      "dram": 9,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-fiscal-year-2017-and-fourth-quarter-results/"
+    },
+    {
+      "release": "2018-07-26",
+      "quarter": "2018Q2",
+      "opBillion": 5570,
+      "improved": true,
+      "consolidated": true,
+      "dram": 4,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2018-results/"
+    },
+    {
+      "release": "2019-04-25",
+      "quarter": "2019Q1",
+      "opBillion": 1370,
+      "improved": false,
+      "consolidated": true,
+      "dram": -27,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2019-results-2/"
+    },
+    {
+      "release": "2020-01-31",
+      "quarter": "2019Q4",
+      "opBillion": 236,
+      "improved": false,
+      "consolidated": true,
+      "dram": -7,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-fiscal-year-2019-and-fourth-quarter-results/"
+    },
+    {
+      "release": "2020-07-23",
+      "quarter": "2020Q2",
+      "opBillion": 1947,
+      "improved": true,
+      "consolidated": true,
+      "dram": 15,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-second-quarter-2020-results/"
+    },
+    {
+      "release": "2021-04-28",
+      "quarter": "2021Q1",
+      "opBillion": 1324,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-first-quarter-2021-results/"
+    },
+    {
+      "release": "2022-01-28",
+      "quarter": "2021Q4",
+      "opBillion": 4220,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/sk-hynix-inc-reports-fiscal-year-2021-and-fourth-quarter-results/"
+    },
+    {
+      "release": "2024-07-25",
+      "quarter": "2024Q2",
+      "opBillion": 5468.5,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/sk-hynix-announces-2q24-financial-results/"
+    },
+    {
+      "release": "2025-04-24",
+      "quarter": "2025Q1",
+      "opBillion": 7440.5,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.com/en/sk-hynix-announces-1q25-financial-results/"
+    },
+    {
+      "release": "2026-07-29",
+      "quarter": "2026Q2",
+      "opBillion": 60542.6,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.skhynix.co.kr/q2-2026-business-results-yb/"
+    }
+  ],
+  "005930": [
+    {
+      "release": "2006-04-14",
+      "quarter": "2006Q1",
+      "opBillion": 1610,
+      "improved": false,
+      "consolidated": false,
+      "dram": null,
+      "source": "https://www.inews24.com/view/wrlted/200068"
+    },
+    {
+      "release": "2007-01-12",
+      "quarter": "2006Q4",
+      "opBillion": 2050,
+      "improved": true,
+      "consolidated": false,
+      "dram": null,
+      "source": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-4%EB%B6%84%EA%B8%B0-%EB%A7%A4%EC%B6%9C-15-69%EC%A1%B0-%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5-2-05%EC%A1%B0-%EC%88%9C%EC%9D%B4%EC%9D%B5-2-35%EC%A1%B0"
+    },
+    {
+      "release": "2007-10-12",
+      "quarter": "2007Q3",
+      "opBillion": 2740,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%97%B0%EA%B2%B0-%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5-2-74%EC%A1%B0-%EB%B3%B8%EC%82%AC-%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5-2-07%EC%A1%B0-%EA%B9%9C"
+    },
+    {
+      "release": "2008-07-25",
+      "quarter": "2008Q2",
+      "opBillion": 2400,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://news.samsung.com/kr/2008%EB%85%84-2%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81%EB%B0%9C%ED%91%9C-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%B6%84%EA%B8%B0-%EC%82%AC%EC%83%81-%EC%B5%9C%EB%8C%80-%EB%A7%A4%EC%B6%9C-%EB%8B%AC"
+    },
+    {
+      "release": "2010-04-30",
+      "quarter": "2010Q1",
+      "opBillion": 4410,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://www.yna.co.kr/view/AKR20100430068000003"
+    },
+    {
+      "release": "2011-04-29",
+      "quarter": "2011Q1",
+      "opBillion": 2950,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20110429_conference_eng.pdf"
+    },
+    {
+      "release": "2011-07-29",
+      "quarter": "2011Q2",
+      "opBillion": 3750,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20110729_conference_eng.pdf"
+    },
+    {
+      "release": "2012-04-27",
+      "quarter": "2012Q1",
+      "opBillion": 5850,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20120429_conference_eng.pdf"
+    },
+    {
+      "release": "2013-04-26",
+      "quarter": "2013Q1",
+      "opBillion": 8780,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20130426_conference_eng.pdf"
+    },
+    {
+      "release": "2014-01-24",
+      "quarter": "2013Q4",
+      "opBillion": 8310,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20140124_conference_eng.pdf"
+    },
+    {
+      "release": "2014-07-31",
+      "quarter": "2014Q2",
+      "opBillion": 7190,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20140731_conference_eng.pdf"
+    },
+    {
+      "release": "2015-04-29",
+      "quarter": "2015Q1",
+      "opBillion": 5980,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20150429_conference_eng.pdf"
+    },
+    {
+      "release": "2016-01-28",
+      "quarter": "2015Q4",
+      "opBillion": 6140,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/20160128_conference_eng.pdf"
+    },
+    {
+      "release": "2017-10-31",
+      "quarter": "2017Q3",
+      "opBillion": 14530,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/2017_3Q_Earnings_Release_Samsung_Electronics.pdf"
+    },
+    {
+      "release": "2018-07-31",
+      "quarter": "2018Q2",
+      "opBillion": 14870,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/2018_2Q_conference_eng.pdf"
+    },
+    {
+      "release": "2019-04-30",
+      "quarter": "2019Q1",
+      "opBillion": 6230,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/2019_1Q_conference_eng.pdf"
+    },
+    {
+      "release": "2020-01-30",
+      "quarter": "2019Q4",
+      "opBillion": 7160,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/2019_4Q_conference_eng.pdf"
+    },
+    {
+      "release": "2021-10-28",
+      "quarter": "2021Q3",
+      "opBillion": 15820,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_3Q_conference_eng.pdf"
+    },
+    {
+      "release": "2022-01-27",
+      "quarter": "2021Q4",
+      "opBillion": 13870,
+      "improved": false,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_4Q_conference_eng.pdf"
+    },
+    {
+      "release": "2024-07-31",
+      "quarter": "2024Q2",
+      "opBillion": 10440,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_2Q_conference_eng.pdf"
+    },
+    {
+      "release": "2026-07-30",
+      "quarter": "2026Q2",
+      "opBillion": 89500,
+      "improved": true,
+      "consolidated": true,
+      "dram": null,
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_2Q_conference_eng.pdf"
+    }
+  ]
+}

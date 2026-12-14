@@ -1,0 +1,12 @@
+{
+  "cutoff": "2026-12-11",
+  "companies": ["000660","005930"],
+  "sector": "^SOX",
+  "lookbacks": [63,21],
+  "reportBuffer": 7,
+  "split": "2017-01-01",
+  "walk": 2011,
+  "minHistory": 3,
+  "holding": 63,
+  "near": 5
+}
