@@ -41,6 +41,7 @@
 <script defer src="entry.js"></script>
 <script defer src="capital.js"></script>
 <link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="natural.css">
 <script defer src="trace-data.js"></script>
 <script defer src="axis-data.js"></script>
 <script defer src="rounding-data.js"></script>
@@ -83,6 +84,7 @@
 
 <div class="fc-top">
   <h1>시장 예상 차트</h1>
+  <a class="tr-link" href="#natural">자연주기선 만들기 ↓</a>
   <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
 </div>
 <article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
@@ -92,6 +94,39 @@
 <script src="blend-data.js"></script>
 <script src="blend.js"></script>
 <script src="price-path.js"></script>
+<article class="paper" id="natural" aria-labelledby="nc-title">
+  <div class="fc-top">
+    <h2 id="nc-title">자연주기선 실험</h2>
+    <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/natural.md">계산과 검증 ↗</a>
+  </div>
+  <div id="nc-tabs" role="group" aria-label="자연주기선 작업">
+    <button type="button" data-nc="demo">제작사 예시</button>
+    <button type="button" data-nc="dow">윌리엄스 연간선</button>
+    <button type="button" data-nc="make">종가로 만들기</button>
+  </div>
+  <div class="nc-pair" id="nc-compare">
+    <label>공개 그림<select id="nc-panel"></select></label>
+    <label>재현 방식<select id="nc-rule"></select></label>
+  </div>
+  <div class="nc-pair" id="nc-input" hidden>
+    <label>시장<select id="nc-market"></select></label>
+    <label>그릴 연도<select id="nc-year"></select></label>
+    <label>과거 연도<select id="nc-period"></select></label>
+    <label>이동평균과 휴장일<select id="nc-span"><option value="182">182일 · 보간</option><option value="126">126일 · 제외</option></select></label>
+    <label>배음 개수<select id="nc-terms"><option>1</option><option>4</option><option selected>12</option><option>24</option></select></label>
+    <button type="button" id="nc-save">연간선 CSV 저장</button>
+  </div>
+  <p id="nc-summary" aria-live="polite"></p>
+  <div id="nc-key"><span id="nc-origin">그림 측정값</span><span id="nc-model">종가 계산선</span></div>
+  <div id="nc-chart" role="img" aria-label="월별 자연주기선"></div>
+  <label id="nc-track">날짜 확인 <input type="range" id="nc-pos" min="0" value="0"><output for="nc-pos" id="nc-val"></output></label>
+  <p id="nc-note"></p>
+  <p>각 선의 최저·최고를 0과 100으로 표시합니다. 높이는 연중 상대 위치이며 수익률이나 목표 가격을 뜻하지 않습니다.</p>
+  <a id="nc-source" target="_blank" rel="noopener">원본 그림 확인 ↗</a>
+</article>
+<script src="natural-engine.js"></script>
+<script src="natural-data.js"></script>
+<script src="natural.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>
   <div class="fc-modes" role="group" aria-label="분석 기준일">
