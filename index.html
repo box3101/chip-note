@@ -37,6 +37,7 @@
 <script defer src="oil-lead.js"></script>
 <script defer src="oil-flow.js"></script>
 <script defer src="conviction.js"></script>
+<script defer src="watch.js"></script>
 <link rel="stylesheet" href="conviction.css">
 <link rel="stylesheet" href="oil-lead.css">
 <script defer src="annual.js?v=4"></script>
@@ -691,7 +692,41 @@
       <details><summary>추가 하락과 회복 기간</summary><div id="of-risk"></div></details>
       <details><summary>매년 다시 예측한 방향 적중 수</summary><p id="of-walk"></p></details>
       <p>기관과 WTI 저점이 겹친 하이닉스 6건은 모두 올랐습니다. 하지만 유가 조건으로 걸러진 4건에도 상승이 3건 있었습니다. 표본이 작고 같은 급락이 여러 종목에 겹칩니다.</p>
-      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#conviction">기관 매수 강도와 실적 ↓</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#watch">월별 관심종목 ↓</a><a href="#conviction">기관 매수 강도와 실적 ↓</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+    </div>
+  </section>
+  <section id="watch" class="box macro" aria-labelledby="wl-heading">
+    <h2 id="wl-heading">실적이 좋은 주식을 미리 골랐다면?</h2>
+    <p>매월 191종목 중 최대 20개를 골랐습니다. 13주 동안 처음 10% 이상 하락한 종목이 직전 달 명단에 있었는지 확인하고 4주 뒤 수급을 봤습니다.</p>
+    <p id="wl-load" role="status">월별 명단과 급락 사례를 불러오고 있습니다.</p>
+    <div id="wl-body" hidden>
+      <div class="cv-controls">
+        <label>비교 기준<select id="wl-field">
+          <option value="pick">직전 달 명단 편입</option>
+          <option value="deep">편입 후 고점 대비 20% 하락</option>
+          <option value="trend">편입 후 200일선 상승</option>
+          <option value="cool">편입 당시 주가와 매출 성장</option>
+          <option value="turn">편입 후 2주 종가 돌파</option>
+        </select></label>
+        <label>판단 4주 차<select id="wl-flow"><option value="buy">기관 순매수</option><option value="all">전체 급락</option><option value="other">순매수 아님</option></select></label>
+        <label>판단 시기<select id="wl-period"><option value="all">전체 기간</option><option value="early">2017~2021</option><option value="late">2022년 이후</option></select></label>
+      </div>
+      <p id="wl-rule"></p>
+      <div id="wl-results" aria-live="polite"></div>
+      <p id="wl-base"></p>
+      <details><summary>10% 하락 후 다음 시가에 팔았다면?</summary><div id="wl-stop"></div></details>
+      <details><summary>추가 하락과 회복 기간</summary><div id="wl-risk"></div></details>
+      <p>별도로 대조한 기존 8종목에서 기관 순매수 후 20% 이상 상승한 비율은 편입 기준 충족 4/10, 미충족 7/18로 차이가 작았습니다.</p>
+      <h3>조건 충족 사례 · 손실이 큰 순서</h3>
+      <select id="wl-case" aria-label="조건을 충족한 급락 사례"></select>
+      <div id="wl-detail" aria-live="polite"></div>
+      <h3>과거 월말 관심종목</h3>
+      <p>두 분기 연속 전년 동기보다 매출과 영업이익이 늘고 흑자였으며 최신 영업이익률이 개선된 회사입니다. 두 매출 성장률 중 낮은 값이 높은 순으로 최대 20곳을 남겼습니다.</p>
+      <label>명단 기준일 · 위 사례 선택과 별도로 조회<select id="wl-month"></select></label>
+      <p id="wl-count"></p>
+      <div id="wl-list"></div>
+      <p>회사명을 누르면 선별에 쓴 최신 공시를 볼 수 있습니다. 4분기는 연간에서 3분기 누적을 뺀 추정값입니다. 관측 자료는 2026년 8월 21일까지이며 현재 추천 목록으로 사용할 수 없습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/watch.md">월말 선별과 실패 사례 ↗</a><a href="#conviction">기관 매수 강도와 실적 ↓</a></div>
     </div>
   </section>
   <section id="conviction" class="box macro" aria-labelledby="cv-heading">

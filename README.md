@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [급락 전 월별 관심종목](https://box3101.github.io/chip-note/#watch)에서 116개월의 실적 선별 명단을 확인합니다. [191종목의 급락과 기존 8종목 대조](method/watch.md)에 기관 수급, 200일선, 가격 반전과 10% 하락 후 청산 결과를 정리했습니다.
 - [기관 순매수 후 큰 상승](https://box3101.github.io/chip-note/#conviction)에서 666건의 기관 매수 강도·주체·거래량·업종 ETF·영업이익을 비교합니다. [11개 조건별 검증](method/conviction.md)에 63거래일 성과와 연도별 예측 오차를 정리했습니다.
 - [급락 뒤 기관 순매수와 WTI 저점](https://box3101.github.io/chip-note/#oil-flow)에서 SK하이닉스 10건의 당시 조건을 확인하고, [추가 191종목에서 시장 반등과 종목 차이를 나눈 결과](method/oil-flow.md)를 비교합니다.
 - [유가와 변곡점](https://box3101.github.io/chip-note/#oil-lead)에서 WTI 고점·저점 이후 6~10주, 13~26주, 달력상 3~6개월을 비교합니다. [국내 3개 시장 검증](method/oil-lead.md)에 금리·금을 더한 방향 예측과 하락·회복 사례를 정리했습니다.
