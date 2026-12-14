@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [윌리엄스 VIX 발표선 비교](https://box3101.github.io/chip-note/#harmonics)에서 2019년 차트 세 장과 실제 VIX를 겹쳐 봅니다. [주기 선택·배음 검증](method/harmonics.md)에 국내 3개 대상의 63거래일 평가와 삼성전자 시작일 민감도를 정리했습니다.
 - [인터뷰 당시 차트 재현](https://box3101.github.io/chip-note/#replay)에서 2026년 10월 30일까지의 가격으로 구성한 8개 방식을 비교합니다. [사용 도구와 공식 공개선 대조](method/projection.md)에 재현 과정과 확인되지 않은 설정을 구분했습니다.
 - [연구 결과와 미해결 과제](method/status.md)에서 기존 가설의 판정과 데이터 차이를 확인합니다.
 - [국내 8종목 수급 비교](index.html#peers)와 [검증 기록](method/flow.md)에서 급락 2주·4주 뒤 기관 수급과 다음 거래일 진입 성과를 비교합니다.

@@ -1,5 +1,6 @@
 """Chip Note reconstruction of published cycle workflows. No vendor code or settings."""
 import json
+from functools import lru_cache
 from pathlib import Path
 import sys
 
@@ -68,30 +69,41 @@ def natural(p, grid):
     return models
 
 
-def spectrum(prices, horizon):
-    # Independent walk-forward scoring of fixed-frequency sine/cosine pairs.
+@lru_cache(maxsize=4)
+def spectrum_basis(horizon):
     periods = np.arange(21, 253, 3)
     t = np.arange(-503, horizon+1)
     phase = 2*np.pi*t[None, :]/periods[:, None]
     basis = np.stack((np.cos(phase), np.sin(phase)), axis=-1)
     fit = np.linalg.pinv(basis[:, :504])
+    return periods, t, basis, fit
+
+
+def spectrum(prices, horizon, *, by_power=False):
+    # Cache only price-independent trigonometry, never coefficients or forecasts.
+    periods, t, basis, fit = spectrum_basis(horizon)
     x = np.log(prices[-1008:])
     assert len(x) == 1008
 
-    def project(stop):
+    def coefficients(stop):
         y = x[stop-504:stop]
         residual = y-np.polyval(np.polyfit(t[:504], y, 1), t[:504])
-        beta = fit @ residual
-        return np.einsum("kti,ki->kt", basis[:, 503:], beta)
+        return fit @ residual
 
-    scores = []
-    for stop in range(504, 1008, 63):
+    def project(stop):
+        return np.einsum("kti,ki->kt", basis[:, 503:], coefficients(stop))
+
+    def score(stop):
         wave = project(stop)[:, 1:64]
         truth = x[stop:stop+63]
         wave = wave-wave.mean(axis=1, keepdims=True)
         truth = truth-truth.mean()
-        scores.append((wave @ truth)/np.maximum(1e-12, np.linalg.norm(wave, axis=1)*np.linalg.norm(truth)))
-    rank = np.argsort(-np.mean(scores, axis=0), kind="stable")
+        return (wave @ truth)/np.maximum(1e-12, np.linalg.norm(wave, axis=1)*np.linalg.norm(truth))
+    if by_power:
+        strength = np.linalg.norm(coefficients(1008), axis=1)
+    else:
+        strength = np.mean([score(stop) for stop in range(504, 1008, 63)], axis=0)
+    rank = np.argsort(-strength, kind="stable")
     selected = []
     for i in rank:
         if all(abs(1/periods[i]-1/periods[j]) >= 1/504 for j in selected):

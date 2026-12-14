@@ -17,6 +17,7 @@
 <script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
 <script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
 <script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
+<script defer src="harmonics-data.js"></script><script defer src="harmonics.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -86,6 +87,34 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="harmonics" class="paper">
+  <summary>윌리엄스의 VIX 예상선과 실제 변동성 비교</summary>
+  <div class="fc-top">
+    <h2>2019년 CMT 발표 차트</h2>
+    <select id="hm-date" aria-label="원본 차트의 마지막 종가 날짜"></select>
+  </div>
+  <p id="hm-note"></p>
+  <div class="hm-key" role="group" aria-label="표시할 선">
+    <label><input type="checkbox" checked> 발표 예상선</label>
+    <label><input type="checkbox" checked> 칩노트 추정선</label>
+    <label><input type="checkbox" checked> 실제 VIX</label>
+  </div>
+  <div id="hm-plot" class="plot" role="img"></div>
+  <p>각 선을 평균 0, 표준편차 1로 맞췄어요. 세로축은 선의 상대적 높이예요.</p>
+  <div id="hm-scores" aria-live="polite"></div>
+  <p id="hm-result"></p>
+  <div class="fc-top">
+    <h2>국내 주기 선택과 배음 검증</h2>
+    <select id="hm-asset" aria-label="주기 검증 종목">
+      <option value="KOSPI">코스피</option><option value="005930">삼성전자</option><option value="000660">SK하이닉스</option>
+    </select>
+  </div>
+  <p>2011~2026년을 63거래일씩 나눠 매번 과거 자료로 주기 3개를 골랐어요. 변곡점은 실제 고점·저점을 같은 종류로 ±5거래일 안에 맞힌 수예요.</p>
+  <div id="hm-table"></div>
+  <p id="hm-feb" aria-live="polite"></p>
+  <p id="hm-robust"></p>
+  <div class="fc-links"><a href="https://cmtassociation.org/wp-content/uploads/2024/01/2019_0821-williams-1.pdf#page=16">발표 자료 ↗</a><a href="https://github.com/box3101/chip-note/blob/main/method/harmonics.md">계산식과 실패 사례 ↗</a></div>
+</details>
 <section id="panic" class="study" aria-labelledby="panic-title">
   <div class="row section-title"><h2 id="panic-title">패닉과 매집</h2><a href="#how">계산 기준</a></div>
   <div role="group" id="panic-assets" aria-label="시장과 종목"></div>
