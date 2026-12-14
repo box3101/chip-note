@@ -126,7 +126,7 @@
  window.addEventListener('resize',()=>{live();past()});
  const before=[...$('refs').children];
  ref('예측선 · 독립 모형','미국은 SOX 지수, 한국은 매주 삼성전자와 SK하이닉스에 절반씩 배분한 계산값이에요. 2006년 12월부터 2026년 12월 11일까지 살폈어요. SOX 자료가 비어 있는 2008년 23주는 비워 뒀어요. 일봉도 공백을 가로지르는 수익률 표본은 제외했어요. 미국 일봉의 미래 날짜는 예정 휴장일을 반영했어요.',[
- ['SOX','https://fred.stlouisfed.org/series/NASDAQSOX'],['삼성전자','https://finance.naver.com/item/main.naver?code=005930'],['SK하이닉스','https://finance.naver.com/item/main.naver?code=000660'],['WTI','https://fred.stlouisfed.org/series/DCOILWTICO'],['VIX','https://fred.stlouisfed.org/series/VIXCLS'],['계산 코드','https://github.com/box3101/box3101.github.io/tree/master/chip-note/method']]);
+ ['SOX','https://fred.stlouisfed.org/series/NASDAQSOX'],['삼성전자','https://finance.naver.com/item/main.naver?code=005930'],['SK하이닉스','https://finance.naver.com/item/main.naver?code=000660'],['WTI','https://fred.stlouisfed.org/series/DCOILWTICO'],['VIX','https://fred.stlouisfed.org/series/VIXCLS'],['계산 코드','https://github.com/box3101/chip-note/tree/main/method']]);
  ref('원본 대조 · 검증','윌리엄스 유료판의 공개 설명과 예시를 참고했어요. 가격 주기를 찾는 방법과 종합선은 칩노트가 독립적으로 구현했어요. 유료판의 실제 출력이나 윌리엄스 본인의 전망은 아니에요.',[
  ['StockCharts 예시','https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/'],['유료판 소개','https://www.ireallytrade.com/nj-indicators/'],['주기 검증 코드','https://github.com/cycles-org/cycle-forecast-tests'],['MSFT 가격','https://github.com/FarhanAli97/Microsoft-MSFT-Stock-Data-1986-to-December-2024']]);
  ref('실제 자금과 매출','12월 10일 종료 주간 미국 ETF 순유입액, 12월 11일 국내 외국인 순매매 수량과 12월 9일 브로드컴 실적 자료예요. 시장별 통화와 기준일이 달라 금액을 직접 비교하지 않았어요.',[

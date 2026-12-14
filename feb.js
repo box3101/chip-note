@@ -80,7 +80,7 @@ $('febCompare').innerHTML=table(['방법','방향','적중','늘 상승'],models
  return [names[i],show(i?v.rise:v.wave[15]>v.wave[6]),b[1]+'/'+b[0],b[2]+'/'+b[0]];
 }));
 ref('코스피 2월 전망 재검토','11월 2일 촬영 직전 종가는 10월 30일이에요. 휴장일은 예정 기준이며, 기본 기간을 넘긴 표시는 칩노트의 사후 계산이에요.',[
- ['촬영일·인터뷰','https://www.youtube.com/watch?v=K0hJd_zg-mc&t=310s'],['연도별 코스피 종가','https://github.com/FinanceData/fdr_krx_data_cache/tree/feadd8a549fe59014d3d5bd317201392d10f198c/data/index/year_ks11'],['휴장일','https://jangjeon.kr/events/holidays/'],['검증 방법','https://github.com/box3101/box3101.github.io/tree/master/chip-note/method']]);
+ ['촬영일·인터뷰','https://www.youtube.com/watch?v=K0hJd_zg-mc&t=310s'],['연도별 코스피 종가','https://github.com/FinanceData/fdr_krx_data_cache/tree/feadd8a549fe59014d3d5bd317201392d10f198c/data/index/year_ks11'],['휴장일','https://jangjeon.kr/events/holidays/'],['검증 방법','https://github.com/box3101/chip-note/tree/main/method']]);
 window.addEventListener('resize',graph);render();
 })();
 
