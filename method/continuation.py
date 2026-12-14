@@ -19,9 +19,10 @@ from projection import ROOT, archive
 SYMBOLS = dict(rate="^TNX",gold="GC=F",oil="CL=F")
 
 
-def prices(root, fetch):
-    us = dict(sox=pd.Series(dict(sox_prices(root,fetch))))
-    for name,symbol in SYMBOLS.items():
+def macro_prices(root, fetch, names):
+    us = {}
+    for name in names:
+        symbol = SYMBOLS[name]
         file = root/(name+".json")
         if fetch and not file.exists():
             url = "https://query1.finance.yahoo.com/v8/finance/chart/"+quote(symbol,safe="")
@@ -37,6 +38,10 @@ def prices(root, fetch):
     for x in us.values():
         assert x.index.is_unique and x.index.is_monotonic_increasing
     return us
+
+
+def prices(root, fetch):
+    return dict(sox=pd.Series(dict(sox_prices(root,fetch))), **macro_prices(root,fetch,SYMBOLS))
 
 
 def observe(history, us, h, flow=None):

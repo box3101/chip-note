@@ -24,9 +24,11 @@ FACTORS = ("rate", "oil", "ip", "term")
 MODES = ("price", "full", *FACTORS, "revised")
 
 
-def fetch(root):
+def fetch(root, names=None):
     root.mkdir(parents=True, exist_ok=True)
     for name, url in SOURCES.items():
+        if names is not None and name not in names:
+            continue
         dest = root / name
         if dest.exists():
             continue
@@ -39,14 +41,18 @@ def fetch(root):
         dest.write_bytes(r.content)
 
 
+def wti_spot(root):
+    oil = pd.read_excel(root/"WTI.xls", sheet_name=1, header=2, index_col=0)
+    assert "WTI" in oil.columns[0]
+    return oil.iloc[:, 0].dropna()
+
+
 def inputs(root):
     q = json.loads((root/"TNX.json").read_bytes())["chart"]["result"][0]
     assert q["meta"]["symbol"] == "^TNX"
     rate = pd.Series(q["indicators"]["quote"][0]["close"],
                      index=pd.to_datetime(q["timestamp"], unit="s").normalize()).dropna()
-    oil = pd.read_excel(root/"WTI.xls", sheet_name=1, header=2, index_col=0)
-    assert "WTI" in oil.columns[0]
-    oil = oil.iloc[:, 0].dropna()
+    oil = wti_spot(root)
     for p in (oil, rate):
         assert p.index.is_unique and p.index.is_monotonic_increasing
     ip = pd.read_excel(root/"iptMvMd.xlsx", sheet_name="ipt", index_col=0,

@@ -34,6 +34,8 @@
 <script defer src="annual-vote.js"></script>
 <script defer src="steps.js"></script>
 <script defer src="match.js"></script>
+<script defer src="oil-lead.js"></script>
+<link rel="stylesheet" href="oil-lead.css">
 <script defer src="annual.js?v=4"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1024,7 +1026,54 @@
 <div class="presets" id="presets"><button data-i="50">50억 예상</button><button data-i="70">70억 예상</button><button data-i="90">90억 예상</button></div>
 <div id="barset"></div></div>
 <div class="result" aria-live="polite"><div class="tag">가상 실험</div><h3 id="gaptitle"></h3><p id="reaction"></p><div class="fine">다른 조건이 같다고 본 예시예요. 실제 주가는 다음 분기 전망이나 금리 변화에도 움직여요.</div></div></article></section>
-<section id="oil"><div class="subtitle"><div class="stamp sea"><svg><use href="#drop"/></svg></div><div><h2>유가가 먼저 움직였을까?</h2><p>미국 원유 가격과 반도체 주가가 같은 방향으로 움직인 달을 세어 봤어요.</p></div></div>
+<section id="oil"><div class="subtitle"><div class="stamp sea"><svg><use href="#drop"/></svg></div><div><h2>유가가 먼저 움직였을까?</h2><p>WTI가 꺾인 뒤 국내 시장에도 고점과 저점이 나타났는지 확인합니다.</p></div></div>
+<article id="oil-lead" class="paper research-panel">
+  <p id="ol-loading" role="status">주간 유가와 국내 종가를 불러오고 있습니다.</p>
+  <div id="ol-body" hidden>
+    <div class="ol-head">
+      <h3>유가와 변곡점 · 2003~2026년</h3>
+      <div class="ol-controls">
+        <select id="ol-market" aria-label="유가와 비교할 국내 시장"></select>
+        <select id="ol-side" aria-label="전환 방향"><option value="high">고점</option><option value="low">저점</option></select>
+        <select id="ol-period" aria-label="WTI 변곡점부터 측정한 시차">
+          <option value="0">6~10주</option><option value="1" selected>13~26주</option><option value="cal">달력 3~6개월</option>
+        </select>
+      </div>
+    </div>
+    <div id="ol-count" aria-live="polite"></div>
+    <p id="ol-comparison"></p>
+    <div class="ol-head">
+      <select id="ol-event" aria-label="WTI 변곡점 사례"></select>
+      <label><input id="ol-delay" type="checkbox"> 자료 시차 7일 → 14일</label>
+    </div>
+    <p id="ol-dates"></p>
+    <div id="ol-chart" role="img" aria-label="WTI와 국내 주간 종가에 표시한 관측일과 검증 구간"></div>
+    <p id="ol-status" aria-live="polite"></p>
+    <p>파란 구간은 가설을 검증할 기간입니다. 구간 안의 특정 날짜나 그날까지의 상승을 예측하지 않습니다.</p>
+    <p id="ol-risk"></p>
+    <p id="ol-risk-base"></p>
+    <details>
+      <summary>판단일 이후 하락 폭과 회복 기간</summary>
+      <p id="ol-drawdown"></p>
+      <p id="ol-before"></p>
+      <p>채점이 끝난 사례에서 판단 주 종가부터 비교 구간 끝까지 측정했습니다. 주간 종가만 사용하며 매매 비용과 배당은 제외합니다. 사례끼리 기간이 겹칠 수 있습니다.</p>
+    </details>
+    <div class="ol-separate">
+      <h3>금리와 금을 더하면 방향을 더 잘 맞힐까?</h3>
+      <p id="ol-model-intro"></p>
+      <div id="ol-model"></div>
+      <p id="ol-model-check"></p>
+    </div>
+    <details>
+      <summary>유가 후보와 국내 변곡점 판정법</summary>
+      <p>WTI가 앞 8주를 넘어서는 고점이나 저점을 만든 뒤 2주 동안 갱신하지 않으면 후보로 둡니다. 자료 시차를 더해 판단합니다. 비교 구간은 유가 후보가 생긴 주부터 셉니다.</p>
+      <p>국내 고점과 저점은 앞뒤 8주를 포함한 17주의 최고·최저 주간 종가입니다. 같은 값이면 첫 주를 택합니다. 비교 구간 마지막 주에서 8주가 더 지나야 채점합니다. 연속된 유가 후보가 같은 국내 변곡점을 가리킬 수 있습니다.</p>
+      <p>주간 표시는 금요일 기준이며 휴장 시 직전 종가를 사용합니다. 국내 종가는 2026년 12월 11일 주, 미국 자료는 12월 4일 주까지입니다. 세부 기간과 조건은 칩노트의 검증 가설입니다. 여러 시장과 기간을 함께 비교해 우연히 좋은 결과가 나올 수 있습니다.</p>
+    </details>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-lead.md">검증 보고서와 실패 사례 ↗</a><a href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm">미국 EIA 원자료 ↗</a></div>
+  </div>
+</article>
+<h3 class="ol-monthly">월평균 WTI와 반도체 주가 비교</h3>
 <article class="paper oil">
 <div class="settings"><div class="ui-tab size-md variant-toggle" id="assets" role="group" aria-label="유가와 비교할 종목"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">미국 반도체</span></button><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">SK하이닉스</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">마이크론</span></button></div></div>
 <div class="ui-tab size-md variant-switch" id="years" role="group" aria-label="유가 비교 기간"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="12"><span class="ui-tab-item-label">1년</span></button><button class="ui-tab-item" data-i="36"><span class="ui-tab-item-label">3년</span></button><button class="ui-tab-item" data-i="120"><span class="ui-tab-item-label">10년</span></button></div></div></div>
