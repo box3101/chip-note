@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [2024년 공개선과 비교](https://box3101.github.io/chip-note/#oak)에서 Oak Harvest가 소개한 윌리엄스의 자연주기선과 과거 종가로 만든 다우·S&P 500 후보를 겹쳐 봅니다. [사전 기준과 24개 조합의 결과](method/oak.md)를 확인하세요.
+
 - [단기파와 등락 누적](https://box3101.github.io/chip-note/#ripple)에서 원본 고점·저점을 눌러 어떤 굴곡을 놓쳤는지 비교합니다. [여섯 계산법과 무작위 연도 대조](method/ripple.md)를 함께 확인하세요.
 - [추세와 굴곡 비교](https://box3101.github.io/chip-note/#drift)에서 55년 종가로 만든 연간선에 추세를 더하기 전후를 봅니다. [검증 보고서](method/drift.md)에 원본의 작은 방향 전환까지 재현할 수 있는지 정리했습니다.
 - [자연주기선 실험](https://box3101.github.io/chip-note/#natural)에서 제작사 예시와 윌리엄스 연간선을 구분해 비교하고, 종가만으로 아홉 시장의 연간선을 만들어 CSV로 저장합니다. [계산과 검증](method/natural.md)을 함께 확인하세요.

@@ -11,6 +11,7 @@ from analog import ROOT
 
 IMAGE="https://oakharvestfunds.com/wp-content/uploads/2024/05/Screenshot-2024-05-03-154815.png"
 SPX="33d2b0919b696b8de2fe9a6dee2b4db8a9ee6f963122c14af615d459b83141d7"
+SPX_INPUT="f7a6fb1159983fc0c93701ef24ebedc8618d39d651ef7a1cccca46472bb7f7c1"
 CLOSED="0101 0115 0219 0329 0527 0619 0704 0902 1128 1225".split()
 
 
@@ -18,12 +19,19 @@ def series(root,code):
     if code=="DJI":
         return history()
     path=root/"auto-spx.json"
-    assert sha256(path.read_bytes()).hexdigest()==SPX
     q=json.loads(path.read_text())["chart"]["result"][0]
+    assert q["meta"]["symbol"]=="^GSPC"
     d=np.array(q["timestamp"])//86400
     p=np.array(q["indicators"]["quote"][0]["close"],float)
     ok=np.isfinite(p)
-    return d[ok],np.rint(np.log(p[ok])*1e6).astype(int)
+    days,values=d[ok],np.rint(np.log(p[ok])*1e6).astype(int)
+    # Yahoo metadata can change. The pre-cutoff numerical input must not.
+    end=int(np.datetime64("2023-12-11").astype(int))
+    body="|".join(f"{i},{v}" for i,v in zip(days,values) if i<=end)
+    assert sha256(body.encode()).hexdigest()==SPX_INPUT
+    if sha256(path.read_bytes()).hexdigest()!=SPX:
+        print("SPX response differs, frozen dates and input prices verified")
+    return days,values
 
 
 def dates_for(mode):

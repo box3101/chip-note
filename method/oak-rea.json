@@ -1,0 +1,146 @@
+{
+  "nc-oak-DJI-sessions-holdsign12": {
+    "id": "ev_429872fceff2a219f785cb7a6b6dac15841ab78831aebe2af94e3788f7cdf692",
+    "changed": 19440,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "dbbc0dc80bf4d78bbd58ac2f85568890172bc0226dbbf54b8a7f8ac3ad989afe"
+  },
+  "nc-oak-DJI-sessions-holdsign36": {
+    "id": "ev_0586d20759ada855c81a5692fb5374c36f807d7775672a11706d7cb34b81d0b7",
+    "changed": 23025,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "9620ad93c119a719574a3be3967b824be1373882175e0520155bb83c1fa2fb53"
+  },
+  "nc-oak-DJI-sessions-holdsignBox": {
+    "id": "ev_abf9c5543b3303be6969f30933976ffce5ff9ae3d9e4e29bfb182454d49b6273",
+    "changed": 21365,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "46c472b513974be318fa458d30132a1fe624ecf6419680b1c1388eb22a2cc6ca"
+  },
+  "nc-oak-DJI-sessions-holdlog12": {
+    "id": "ev_742c34c73de9d37898dfd6787c4369f20ee855fd3b05f2af0df54c68014e47e5",
+    "changed": 21422,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "b7f1e376dab7821494650d8487c535469da1a670adc78892e264cf8d168d6d7c"
+  },
+  "nc-oak-DJI-sessions-holdlog36": {
+    "id": "ev_62efad4adc49a584d806633c6f2c940f2e90701a1405cf02e1ed2274ae68535d",
+    "changed": 24445,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "2a350494ee32266bb1022f2fa29099e1570fbd134cde06ae2138df112cc8bf40"
+  },
+  "nc-oak-DJI-sessions-holdlogBox": {
+    "id": "ev_537884ac85b14681419b033cf7264f5f940476929b3319ffa8b6ed8a0280ed61",
+    "changed": 23204,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "1b1342c012c062bf0f2694b721ef2f2527a40475bbaa4030f234732e26df59ea"
+  },
+  "nc-oak-DJI-weekdays-holdsign12": {
+    "id": "ev_2451b5eb0806c1c0295347cde7a18d5c4196d06c95a974ea6f9e171a4ce9d4ce",
+    "changed": 19553,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "ed650816cb40f785d0ddff854a93eced4235cfa4bd4daacdbac710a523bca2c5"
+  },
+  "nc-oak-DJI-weekdays-holdsign36": {
+    "id": "ev_046aa3bf2ddd474d7e46478b62d4e21acbe96dcf40795ded5ad076531f362ced",
+    "changed": 23642,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "d4953688a24a4a4adabe0daddd7d83bc4e5eba6228ca8cc5faea48172f28a93a"
+  },
+  "nc-oak-DJI-weekdays-holdsignBox": {
+    "id": "ev_daa8ffe5cfa7c31a0b3d2efdb13596557bcc1111a7954c41b1431d81ad7c8e99",
+    "changed": 21927,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "10bf7e9722e35b389fa4ba65ac3ae2fe1a393666bfc0183120314b3aaf9871a7"
+  },
+  "nc-oak-DJI-weekdays-holdlog12": {
+    "id": "ev_10b8fba7e142aa15bb4da2322b0c6fcc8a2bee43ee969b54a7d6aed05fc5153d",
+    "changed": 21356,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "5599fe44c5f7574f97ca1e394d7a43780bea76dc31f150e6c96d4d612d05e198"
+  },
+  "nc-oak-DJI-weekdays-holdlog36": {
+    "id": "ev_e1b68f9eda18bc5677ee969f3968e3bf86da8ee5b1ff42ce3e8a0e0f72dcd732",
+    "changed": 24588,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "2115a3d10eb5ac59b550a1c375ebc47441a17afd20ae01c50c9a79ab2a794584"
+  },
+  "nc-oak-DJI-weekdays-holdlogBox": {
+    "id": "ev_14e317669d43a5d00c70c562ef55f77455c0d0a8f77b22e7cf23aca33580d2f5",
+    "changed": 23302,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "ff5f86d34ae145dacdb472bf955298a6742819cfdf8e0012fde821b66be242ab"
+  },
+  "nc-oak-SPX-sessions-holdsign12": {
+    "id": "ev_7caf356b38b04dcc0d04dcd89d43eef5fcd8d3cf4d51a84a0f8abf1f8f95673e",
+    "changed": 17386,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "64927e4a3808976d73902fb2de819ebe51fe32092289908e23644090edd5bbd9"
+  },
+  "nc-oak-SPX-sessions-holdsign36": {
+    "id": "ev_9bed9c2c94730cfcde8125e8f7f9bc5d6b77756648187221cd64545a84f2bf93",
+    "changed": 21058,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "5ae477ad8379962ec54baa425f40742d46cf9c9d9047dcb6f58a7a623389ee2f"
+  },
+  "nc-oak-SPX-sessions-holdsignBox": {
+    "id": "ev_c64691494181bf7e140b4f568ffead34f5d610a9e60381563dc51da8e0b05c77",
+    "changed": 19797,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "73e0a4bfa31e72d7eae04f51c81f221a09d00f006d01ba9519df2737ac2384ca"
+  },
+  "nc-oak-SPX-sessions-holdlog12": {
+    "id": "ev_097aebd93dcbf40442ed95538e4ca29b34e15bb7b5ecfe41e2eb1b8d948534af",
+    "changed": 21701,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "161960f9254a900574e63a597c6a96cb0325f92a122d1752d9e7cadd04c52081"
+  },
+  "nc-oak-SPX-sessions-holdlog36": {
+    "id": "ev_b46fe29be74a1c339f4d2f11d526538dee7d7439a98770afeb9a7d4ea9c800a6",
+    "changed": 27271,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "f7ac8458300d64cc424b7ccd590564696e0262ecb4a01cefc58e54fea74d15d5"
+  },
+  "nc-oak-SPX-sessions-holdlogBox": {
+    "id": "ev_056e72ecf79e1a419fa13879cae25edfe01e8f915227b3b8fd63a46f90441289",
+    "changed": 25049,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "5d002f41299895f610ec2d5d37dec3af81b13f47bc1824bc549f4503989c41dc"
+  },
+  "nc-oak-SPX-weekdays-holdsign12": {
+    "id": "ev_8493210d0b211daec9a5573c2bf6d7224690b579d976ed3ad7f069771d9f1951",
+    "changed": 17770,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "c66d0d6197dbaef468aba495e0965f2d0c82ffe3a309e1517a4ef814235263ea"
+  },
+  "nc-oak-SPX-weekdays-holdsign36": {
+    "id": "ev_3eb25c7ac0a66a7cef181108b8eab2ac8e51db180d83c6ba77eeb516d3c685ef",
+    "changed": 21153,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "b6d52ce4117dd774485423a0414b358b89fcccbf5d6af4db5fa449c828737321"
+  },
+  "nc-oak-SPX-weekdays-holdsignBox": {
+    "id": "ev_ead107f64debc0aa27d6df09015a770d3d92e74cff355f6530e174ff41198c0d",
+    "changed": 19839,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "ea31f98c6ced9883d47cb5176833c8e0748b3b93dfe222d22c716baad4253355"
+  },
+  "nc-oak-SPX-weekdays-holdlog12": {
+    "id": "ev_6630f8127e26df2e760f61331d4f216a8ec0dd25f2c31f86e86b421fd1ae7572",
+    "changed": 21714,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "9f13b6d3676c9e666187c8902dc71930205ad0ba63ddc2459b9c9fb2c2be009c"
+  },
+  "nc-oak-SPX-weekdays-holdlog36": {
+    "id": "ev_7aeae87a8a4f8289e487b16d34efbe55528381e12ff4e96f2939fa7ccdff014e",
+    "changed": 27021,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "d6a64f67b11df32a6fd04215d5e929d7b7a9046c49cbc8b6e7d6a1c9d0aaf95e"
+  },
+  "nc-oak-SPX-weekdays-holdlogBox": {
+    "id": "ev_a5dfdb802e0180bed19d62395b6840b4f654ab6e0b2bc53d044f09af677b9f8e",
+    "changed": 25076,
+    "before": "789ac128e94d4c52db8fab895be7caaf2e2c842f0835157b36160825b6c4d2d6",
+    "after": "7b063bd2dcf735d05b05534b3299361999187666a743386490f2aae56f979f43"
+  }
+}

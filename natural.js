@@ -6,6 +6,8 @@
   const demo={main:'182일 EMA · 고정',second:'126일 EMA · 대조',bridge:'로그 추세 제거',
     price:'연초 대비 종가',past:'182일 EMA · 2009년 제외'};
   const periods={all:'전체 기간',ten:'최근 10년',digit:'끝자리 일치'};
+  const axes={'DJI-sessions':'다우 · 거래일 (주검사)','DJI-weekdays':'다우 · 평일',
+    'SPX-sessions':'S&P 500 · 거래일','SPX-weekdays':'S&P 500 · 평일'};
   const rippleRules={sign36:'등락 부호 · 36차',sign12:'등락 부호 · 12차',signBox:'등락 부호 · 5칸 평균',
     log36:'로그 변화 · 36차',log12:'로그 변화 · 12차',logBox:'로그 변화 · 5칸 평균'};
   const driftRules={trend:'최근 55년 연간선 + 추세',base:'최근 55년 연간선',line:'추세 직선만',
@@ -58,9 +60,10 @@
     return overlay(row,c);
   }
   function showRipple(row,key){
-    const data=rippleData.find(a=>a.year===row.year),c=data.cases[key];
-    el('summary').textContent='5칸 변화 상관 '+c.five.toFixed(3)+' · 변곡점 '+c.hits+'/'+c.total+'개 일치';
-    el('note').textContent='과거 5개 해를 무작위로 고른 1,000회 중 '+c.random+'회가 이 선 이상의 변화 상관을 보였고, '+c.randomHits+'회가 변곡점을 '+c.hits+'개 이상 맞혔습니다. 두 그림 모두 이전 연구에서 본 자료입니다.';
+    const fresh=view==='oak',data=fresh?row:rippleData.find(a=>a.year===row.year),c=data.cases[key];
+    el('summary').textContent=(fresh?'높이 상관 '+c.level.toFixed(3)+' · ':'')+'5칸 변화 상관 '+c.five.toFixed(3)+' · 변곡점 '+c.hits+'/'+c.total+'개 일치';
+    el('note').textContent='과거 5개 해를 무작위로 고른 1,000회 중 '+c.random+'회가 이 선 이상의 변화 상관을 보였고, '+c.randomHits+'회가 변곡점을 '+c.hits+'개 이상 맞혔습니다. '+
+      (fresh?'두 횟수가 모두 50회 이하여야 한다는 사전 기준을 통과한 조합은 24개 중 없습니다.':'두 그림 모두 이전 연구에서 본 자료입니다.');
     el('years').textContent='계산선의 변곡점 '+c.generated+'개 중 '+(c.generated-c.hits)+'개는 원본과 짝이 없었습니다. 여섯 방식 모두 '+data.years.join('·')+'년의 종가를 사용했습니다.';
     const offset=difference?5:0;
     const points=data.turns.map(([j,type])=>{
@@ -75,6 +78,7 @@
       return {btn,at:j-offset,hit:hit?hit[0]-offset:null,label,detail};
     });
     el('points').replaceChildren(...points.map(p=>p.btn));
+    if(fresh)return {...overlay(row,c),points};
     const x=i=>32+27*i,y=v=>12+78*(1-v);
     const poly=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
     const grid=[1,.5,0,-.5,-1].map(v=>'<path d="M28 '+y(v)+'H338" stroke="'+(v?'#dce4ed':'#91a2b7')+'"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('');
@@ -95,6 +99,10 @@
     return {labels:row.dates.slice(5),line:u,ref:v,limit};
   }
   function compare(){
+    if(view==='oak'){
+      el('source').href=oakData.url;
+      return showRipple(oakData.rows.find(r=>r.key===el('panel').value),el('rule').value);
+    }
     const key=el('panel').value,row=naturalData.find(r=>String(r.year)===key);
     const c=row.cases[el('rule').value],maker=view==='demo';
     el('source').href=maker?'https://www.timingsolution.com/TS/Articles/patterned_cycles/'+key+'.gif':
@@ -170,15 +178,22 @@
     view=next;
     difference=false;
     el('bound').hidden=next!=='drift';
-    el('ripple').hidden=next!=='ripple';
-    el('switch').hidden=!['drift','ripple'].includes(next);
+    const fresh=next==='oak';
+    el('grid').hidden=!fresh;
+    el('panel-title').textContent=fresh?'비교할 지수와 날짜 축':'공개 그림';
+    el('spacing').hidden=fresh;
+    el('paper').href='https://github.com/box3101/chip-note/blob/main/method/'+(fresh?'oak':'ripple')+'.md';
+    el('paper').textContent=fresh?'2024년 검증 결과와 월 눈금 분석 ↗':'짧은 파동과 등락 누적 검증 ↗';
+    el('ripple').hidden=!fresh&&next!=='ripple';
+    el('switch').hidden=!fresh&&!['drift','ripple'].includes(next);
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.nc===next));
     el('input').hidden=next!=='make';
     el('compare').hidden=el('source').hidden=next==='make';
     if(next!=='make'){
       const choices=next==='demo'?['p5','p1','p3']:['2026','2023'];
-      el('panel').replaceChildren(...choices.map(k=>new Option(names[k],k)));
-      options('rule',{demo,drift:driftRules,ripple:rippleRules,dow:periods}[next]);
+      if(fresh)options('panel',axes);
+      else el('panel').replaceChildren(...choices.map(k=>new Option(names[k],k)));
+      options('rule',{demo,drift:driftRules,ripple:rippleRules,oak:rippleRules,dow:periods}[next]);
     }
     el('pos').value=0;
     update();
@@ -200,7 +215,7 @@
   for(const s of document.querySelectorAll('#natural select'))s.onchange=update;
   el('pos').oninput=draw;
   new ResizeObserver(draw).observe(el('chart'));
-  const linkedView=()=>({'#drift':'drift','#ripple':'ripple'})[location.hash];
+  const linkedView=()=>({'#drift':'drift','#ripple':'ripple','#oak':'oak'})[location.hash];
   window.addEventListener('hashchange',()=>{if(linkedView())setView(linkedView())});
   setView(linkedView()||'demo');
 })();
