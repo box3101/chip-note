@@ -33,6 +33,13 @@ done
 
 ## 배포
 
-GitHub Pages에서 main 브랜치의 최상위 디렉터리를 게시하도록 구성합니다. 상대 경로를 유지해 기존 주소와 책갈피를 계속 사용할 수 있습니다.
+코드는 `main`에서 관리합니다. GitHub Pages는 `gh-pages` 브랜치의 최상위 디렉터리를 게시합니다. `main`을 수정하면 검산한 뒤 아래 명령으로 두 브랜치에 같은 커밋을 반영합니다.
 
-[원본의 칩노트 폴더](https://github.com/box3101/box3101.github.io/tree/5dc12b5898434d05d39b1959a0dbf1aad0feec1b/chip-note)에서 12개 변경 이력을 분리했습니다. 폴더가 저장소 루트로 바뀌면서 커밋 식별자가 변경되었습니다. 공개된 연구 기록은 투자 결과를 보장하지 않습니다.
+```sh
+git push origin main
+git push origin main:gh-pages
+```
+
+[배포 기록](https://github.com/box3101/chip-note/actions)에서 작업의 성공 여부를 확인할 수 있습니다. 기존 칩노트 주소와 책갈피는 그대로 사용할 수 있습니다.
+
+[원본의 칩노트 폴더](https://github.com/box3101/box3101.github.io/tree/5dc12b5898434d05d39b1959a0dbf1aad0feec1b/chip-note)에서 12개 변경 이력을 분리했습니다. 폴더를 저장소 루트로 옮기면서 커밋 식별자와 작성 시각이 바뀌었습니다. 각 커밋 메시지에 원본 링크와 원래 작성 시각을 기록했습니다. 공개된 연구 기록은 투자 결과를 보장하지 않습니다.
