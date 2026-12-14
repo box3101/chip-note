@@ -205,7 +205,8 @@ function makePricePath(){
     }));
     return {date,through:iso(last),mode,compare,inputs,points};
   }
-  function autoc(rows,date,mode='auto',horizon=365,audit=false){
+  function autoc(rows,date,mode='auto',horizon=365,audit=false,blend='equal'){
+    if(!['equal','mean','geometric','correlation','raw'].includes(blend))throw Error('합성 방식을 확인하세요.');
     if(!['auto','decade','shifted'].includes(mode)||![365,400].includes(horizon))throw Error('연도 선택 방식과 기간을 확인하세요.');
     const cut=day(date),{first,last}=history(rows,cut);
     const series=[],prices=new Map(),rpo=new Map();
@@ -242,15 +243,33 @@ function makePricePath(){
     }
     if(pool.length<3)throw Error('이 패턴의 완결된 후보가 3개 미만입니다. 전체 연도 방식이나 더 긴 시세를 선택하세요.');
     pool.sort((a,b)=>b.r-a.r||a.years-b.years);
-    const top=pool.slice(0,3),inputs=top.map(({path,...a})=>a);
+    const top=pool.slice(0,3);
+    // Express each linear blend as weights on paths rebased at their own origin.
+    const weights=top.map(a=>{
+      if(blend==='correlation')return Math.max(0,a.r);
+      const anchor=prices.get(cut-a.lag);
+      if(blend==='raw')return anchor;
+      if(blend==='mean')return anchor/mean(recent.map(p=>prices.get(p.d-a.lag)));
+      return 1;
+    });
+    const total=weights.reduce((s,w)=>s+w,0);
+    if(!(total>0))throw Error('양의 상관이 있는 해가 없어 합성할 수 없습니다.');
+    const inputs=top.map(({path,...a},j)=>({...a,weight:weights[j]/total}));
+    function combine(i){
+      if(!i)return 100;
+      if(blend==='equal')return 100*mean(top.map(a=>a.path[i]));
+      if(blend==='geometric')return 100*Math.exp(mean(top.map(a=>Math.log(a.path[i]))));
+      return 100*top.reduce((s,a,j)=>s+inputs[j].weight*a.path[i],0);
+    }
     const points=Array.from({length:horizon+1},(_,i)=>({
-      date:iso(cut+i),value:100*mean(top.map(a=>a.path[i])),equal:100*mean(pool.map(a=>a.path[i]))
+      date:iso(cut+i),value:combine(i),equal:100*mean(pool.map(a=>a.path[i]))
     }));
-    return {date,through:iso(last),from:iso(recent[0].d),mode,compare:'pool',inputs,points,
+    return {date,through:iso(last),from:iso(recent[0].d),mode,blend,compare:'pool',inputs,points,
       eligible:pool.length,...(audit?{pool}:{})};
   }
   function exportCSV(output){
-    if(output.compare)return 'date,'+output.mode+','+output.compare+'\n'+output.points.map(p=>
+    const suffix=output.blend&&output.blend!=='equal'?'_'+output.blend:'';
+    if(output.compare)return 'date,'+output.mode+suffix+','+output.compare+'\n'+output.points.map(p=>
       [p.date,p.value.toFixed(6),p.equal.toFixed(6)].join(',')).join('\n')+'\n';
     const header=output.mode?'date,aligned,unadjusted,p25,p75':'date,weighted,equal,p25,p75';
     return header+'\n'+output.points.map(p=>[p.date,...[p.value,p.equal,p.low,p.high].map(v=>v.toFixed(6))].join(',')).join('\n')+'\n';

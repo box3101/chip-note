@@ -19,6 +19,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const generate=['auto','decade','shifted'].includes(mode)?engine.autoc:
     ['peaks','bands','balanced'].includes(mode)?engine.spectrum:
     ['speed','turn','plain'].includes(mode)?engine.timing:engine.generate;
-  const path=generate(rows,asof||engine.iso(rows.at(-1)[0]),mode);
+  const extra=generate===engine.autoc?[365,false,process.argv[5]]:[];
+  const path=generate(rows,asof||engine.iso(rows.at(-1)[0]),mode,...extra);
   process.stdout.write(mode==='--json'?JSON.stringify(path)+'\n':engine.exportCSV(path));
 }

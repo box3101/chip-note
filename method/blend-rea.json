@@ -1,0 +1,92 @@
+{
+  "nc-356-mixequal": {
+    "id": "ev_ca2e81c2caa861c940392c85fbce6fe9e83d14d3a0031df0785798f9331712b6",
+    "changed": 1570,
+    "before": "342e5b4dc49629036509a08ecba97faad2edc3190392646ad8ffb58782a412bb",
+    "after": "775f04c00a476471d6934a63008c9ef726cd8189b056dde5e8855967b0c86dff"
+  },
+  "nc-356-mixmean": {
+    "id": "ev_29f2f08bf87a604c529229fd8e216687f31d665e4b007925a2695f8f74e66fea",
+    "changed": 1453,
+    "before": "342e5b4dc49629036509a08ecba97faad2edc3190392646ad8ffb58782a412bb",
+    "after": "daa3eac4ce3fbd63bc0b50240465ff72e381b5d95ded90b115da848015124608"
+  },
+  "nc-356-mixgeometric": {
+    "id": "ev_4f9e6d6caa2a61c8a6ab3cb49ba4d285f6e3b57eb3c2a4c42251e8769e747f84",
+    "changed": 1583,
+    "before": "342e5b4dc49629036509a08ecba97faad2edc3190392646ad8ffb58782a412bb",
+    "after": "542c9edc1eacc5f155c9d974e92f7a8be1c6d249c48071fac9837748e6781659"
+  },
+  "nc-356-mixcorrelation": {
+    "id": "ev_08e353143f7899f1b57a66a0c78562ca3d23a0469bbfae5d20ab2c0d85bffd70",
+    "changed": 2019,
+    "before": "342e5b4dc49629036509a08ecba97faad2edc3190392646ad8ffb58782a412bb",
+    "after": "2b83058c05abe89653b9650e51bcf1cabb87cea0bea151396facb98ffecd8a63"
+  },
+  "nc-356-mixraw": {
+    "id": "ev_a5f5dfae77749a2ce022319b1861c802eea101c10c9c46107f01fb696fd51b1a",
+    "changed": 2113,
+    "before": "342e5b4dc49629036509a08ecba97faad2edc3190392646ad8ffb58782a412bb",
+    "after": "a0913cc66ff3772e52df5e2074bce8e1b542a32c68d408797aa3b89fbedbd47e"
+  },
+  "nc-357-mixequal": {
+    "id": "ev_bc69d0b4911d7353cf7e19b513aa79d568b450d98900bd7e314f197fc610cbf6",
+    "changed": 1063,
+    "before": "0c396008d5b97049685d67f6374ae1b8d176824089394a8c2698c62564de2f06",
+    "after": "da415451024068b72dc62e0c82b54eb04c58d0652c79caf3151d340a6758fda3"
+  },
+  "nc-357-mixmean": {
+    "id": "ev_ffda0337c1fa29a89254ef97ad306e464652a96f36fa036f3b634987df1deb5f",
+    "changed": 1026,
+    "before": "0c396008d5b97049685d67f6374ae1b8d176824089394a8c2698c62564de2f06",
+    "after": "2010c54d8d653c612749e94219e5b376d3aa68536e2c310003d200bb0169874e"
+  },
+  "nc-357-mixgeometric": {
+    "id": "ev_c415e635120ab81a04c4e04a4c93f6dbcd240c4e58e9bbdb6716a9513e7920c2",
+    "changed": 1144,
+    "before": "0c396008d5b97049685d67f6374ae1b8d176824089394a8c2698c62564de2f06",
+    "after": "acdfed395252413eafa01f98345faf0a46c8e0f3b3a1b2c426d17add8b3af570"
+  },
+  "nc-357-mixcorrelation": {
+    "id": "ev_5429d064f46db8cbbec3993ed2f6a602c239ca69c858b3f89d157e39407247a3",
+    "changed": 1593,
+    "before": "0c396008d5b97049685d67f6374ae1b8d176824089394a8c2698c62564de2f06",
+    "after": "d5403de33ae3c9053af5c07546b23991faf65be9c4ef54670d5b54a00336035d"
+  },
+  "nc-357-mixraw": {
+    "id": "ev_1d1bf04f933149e96397921d2abb6de135ca3bc5f435204dcdaa947a4f5f0140",
+    "changed": 1638,
+    "before": "0c396008d5b97049685d67f6374ae1b8d176824089394a8c2698c62564de2f06",
+    "after": "fa4a02711de43d49aa0e50f7d954b79518fbb7dfd798b2a5869cf7fe8c49a4e5"
+  },
+  "nc-359-mixequal": {
+    "id": "ev_74978982f0e4489c89d8a47e22eb2ec5032b7c83601d0979875672a5e5339112",
+    "changed": 774,
+    "before": "c8d3d0dc4f22b2afdfdaaa26de3c3e3c1417da207f60277da71a55e8755ac0b1",
+    "after": "8c4ddb349fee676e426a49761f1820cae7d61f0b1b6bda2260906693245b9ad3"
+  },
+  "nc-359-mixmean": {
+    "id": "ev_de27b32d69895539073832af9a97052a4b1bf96703d4c745ca2aef3db736b584",
+    "changed": 763,
+    "before": "c8d3d0dc4f22b2afdfdaaa26de3c3e3c1417da207f60277da71a55e8755ac0b1",
+    "after": "fdb33ee812befe85e099b37d653c52b4c821f02da438ea7a01d1a8c9cfdfbe1d"
+  },
+  "nc-359-mixgeometric": {
+    "id": "ev_7738e457a95c8808653241b003aa762a130db59160d45cf1aacfd132a5d7fb18",
+    "changed": 859,
+    "before": "c8d3d0dc4f22b2afdfdaaa26de3c3e3c1417da207f60277da71a55e8755ac0b1",
+    "after": "14012cd7828c79e668f0b73253dd6f53e769681fc0d76bfa3f2fe230a278289a"
+  },
+  "nc-359-mixcorrelation": {
+    "id": "ev_fe4cd5131fda0c471d97bfe1e52f71bc206e301bce996483b28c0d3d616e4119",
+    "changed": 1232,
+    "before": "c8d3d0dc4f22b2afdfdaaa26de3c3e3c1417da207f60277da71a55e8755ac0b1",
+    "after": "85a0d326c0ad89bb5d25aee3af6afbfe2cbe9046efda3706cc3e024e5bf2595b"
+  },
+  "nc-359-mixraw": {
+    "id": "ev_8a0519f5ce6bdcd8490f8acb707e89261558944d904e043c87e40c3de8438805",
+    "changed": 1217,
+    "before": "c8d3d0dc4f22b2afdfdaaa26de3c3e3c1417da207f60277da71a55e8755ac0b1",
+    "after": "d37f23d8652f77c4005d7e8cefd0d63d8634d7559548117baec22d0ac6ac6f7d"
+  }
+}

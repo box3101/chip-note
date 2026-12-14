@@ -31,6 +31,9 @@ function mountPricePath(engine,history,tests,site){
     #pg-ranked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
     #pg-ranked div{background:#edf4ff;padding:9px 4px;text-align:center;border-radius:8px;color:#214475;font-size:13px;font-variant-numeric:tabular-nums}
     #pg-ranked strong{display:block;color:#164db5;font-size:18px}
+    #pg-blend-box{margin:16px 0 10px;display:grid;grid-template-columns:minmax(165px,30%) 1fr;gap:6px 16px;align-items:center}
+    #pg-blend-box p{margin:0;font-size:13px}
+    @media(max-width:640px){#pg-blend-box{grid-template-columns:1fr}}
     #generate #pg-error{color:#a52626}
     #generate details{margin:14px 0;font-size:14px;border-top:1px solid #dae3f0;padding-top:12px}
     #generate summary{cursor:pointer;font-weight:650}
@@ -62,11 +65,23 @@ function mountPricePath(engine,history,tests,site){
     <input type="file" id="pg-file" accept=".csv,text/csv" hidden>
   </div>
   <p id="pg-error" role="alert" hidden></p>
+  <button id="pg-retry" type="button" hidden>동일 비중으로 다시 계산</button>
   <div id="pg-body">
     <section id="pg-autos" hidden>
       <p id="pg-match"></p>
       <div id="pg-ranked" aria-label="선택한 과거 기준 연도와 RPO 상관"></div>
       <p id="pg-evidence"></p>
+      <div id="pg-blend-box">
+        <label>세 경로 합성 방식<select id="pg-blend">
+          <option value="equal">시작값 100 · 동일 비중</option>
+          <option value="mean">252일 평균 기준</option>
+          <option value="geometric">기하평균</option>
+          <option value="correlation">상관 비례</option>
+          <option value="raw">원시 종가 합산</option>
+        </select></label>
+        <p id="pg-rule"></p>
+      </div>
+      <section id="blend" hidden aria-label="세 연도를 합친 제작사 시연과 비교"></section>
       <div class="pg-row">
         <a href="https://timingsolution.com/Temp1/oct_8.mp4#t=332" target="_blank" rel="noopener">제작사 시연 5분 32초 ↗</a>
         <a href="#yearpool" id="pg-compare">다우 원본과 비교</a>
@@ -92,7 +107,7 @@ function mountPricePath(engine,history,tests,site){
     <p id="pg-fit"></p>
     <details><summary>참조 자료와 계산 기준</summary>
       <p id="pg-info"></p>
-      <p id="pg-pool" hidden>252거래일의 종가를 50일 지수이동평균으로 나눈 뒤 1을 뺍니다. 이 값의 상관이 가장 높은 과거 세 해를 고르고 각 시작 종가를 100으로 맞춰 평균합니다. 주황선은 후보 전부의 평균입니다. 아래는 참조 시작일과 종료일, 상관입니다.</p>
+      <p id="pg-pool" hidden>252거래일의 종가를 50일 지수이동평균으로 나눈 뒤 1을 뺍니다. 이 값의 상관이 가장 높은 과거 세 해를 골라 선택한 방식으로 합치고 시작값을 100으로 맞춥니다. 주황선은 각 시작값을 100으로 맞춘 전체 후보의 산술평균입니다. 아래는 참조 시작일과 종료일, 상관입니다.</p>
       <p id="pg-waves" hidden>직전 5,478일의 로그 종가에서 직선 추세를 뺀 뒤, 세 주기의 위상을 기준일에서 그대로 연장합니다. 아래는 파란 선을 구성한 주기 길이, 로그 진폭 × 100, 기준일 위상입니다. 주황 선과 주기가 모두 같으면 두 선이 겹칩니다.</p>
       <p id="pg-clock" hidden>직전 52주 종가 흐름이 닮은 과거 5개 해를 골라 각각 20%씩 반영합니다. 파란 선은 시작일을 최대 14일 옮기고 속도를 95~105%로 바꿔 주간 로그 종가의 상관이 가장 높거나 고점·저점 시기가 가장 가까운 조합을 씁니다. 주황 선은 같은 해의 원래 경로입니다. 두 선 모두 후행 7일 평균 로그 종가를 씁니다.</p>
       <p id="pg-standard">과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
@@ -192,6 +207,15 @@ function mountPricePath(engine,history,tests,site){
     el('window').textContent='마지막 입력 '+result.through+' · '+(result.compare==='pool'?result.eligible+'개 후보 중 3개':result.compare?result.inputs.map(a=>a.period.toFixed(1)+'일').join(' + '):result.inputs.length+'개 과거 경로')+' · 표시 종료 '+p[n].date;
     move();
   }
+  const blendPanel=panel.querySelector('#blend');
+  const renderBlend=site?mountBlend(blendPanel,blendData,el('blend')):null;
+  const rules={
+    equal:'각 경로를 100에서 시작해 같은 비중으로 평균합니다.',
+    mean:'과거 각 경로를 비교 기간 252거래일의 평균 종가로 나눈 뒤 합칩니다.',
+    geometric:'100에서 시작하는 세 경로의 곱에 세제곱근을 취합니다.',
+    correlation:'양수인 상관에 비례해 비중을 배분합니다. 0 이하는 제외합니다.',
+    raw:'세 종가를 그대로 합산하므로 가격 수준이 높은 해의 영향이 커집니다.'
+  };
   function showYears(mode){
     const pattern={auto:'모든 해',decade:'10·20·30…년 전',shifted:'1·11·21…년 전'}[mode];
     el('match').textContent=pattern+'에서 고른 세 해 · '+result.from+' ~ '+result.through+'의 RPO와 비교한 상관';
@@ -203,6 +227,9 @@ function mountPricePath(engine,history,tests,site){
       return card;
     }));
     const demo=mode==='auto'&&code.value==='SPX'&&result.date==='2024-10-07';
+    el('rule').textContent=rules[result.blend]+' '+(result.blend==='geometric'?'로그 비중 ':'시작 비중 ')+result.inputs.map(a=>(100*a.weight).toFixed(1)+'%').join(' · ');
+    blendPanel.hidden=!site||!demo;
+    if(!blendPanel.hidden)renderBlend(result.blend);
     el('evidence').textContent=demo?'제작사가 시연한 세 연도와 상관이 표시 자릿수까지 일치합니다. 영상은 1950년, 내장 종가는 1985년부터입니다. 아래 합성선의 계산법은 칩노트의 추정입니다.':'위 수치는 과거 흐름의 유사도입니다. 이후 가격의 상승 확률을 나타내지 않습니다.';
     el('compare').hidden=!site;
     el('proof').hidden=!demo||el('compare').hidden;
@@ -210,7 +237,7 @@ function mountPricePath(engine,history,tests,site){
     if(!el('proof').hidden&&!plot.hasAttribute('src'))plot.src='method/autoc-line.svg';
   }
   function calculate(){
-    result=null;guide=null;el('error').hidden=true;
+    result=null;guide=null;el('error').hidden=el('retry').hidden=true;
     try{
       const mode=el('method').value,clock=['turn','speed'].includes(mode);
       const names={peaks:'진폭 상위',bands:'장·중·단기',balanced:'같은 진폭'};
@@ -219,7 +246,7 @@ function mountPricePath(engine,history,tests,site){
       const full=span.querySelector('[value="full"]');
       if(pool&&span.value==='full')span.value='365';
       full.disabled=pool;
-      result=pool?engine.autoc(rows,date.value,mode):wave?engine.spectrum(rows,date.value,mode):clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      result=pool?engine.autoc(rows,date.value,mode,365,false,el('blend').value):wave?engine.spectrum(rows,date.value,mode):clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
       el('autos').hidden=el('pool').hidden=!pool;
       if(pool)showYears(mode);
       el('waves').hidden=!wave;
@@ -227,7 +254,7 @@ function mountPricePath(engine,history,tests,site){
       if(wave||pool)el('band').checked=false;
       el('clock').hidden=!clock;
       el('standard').hidden=clock||wave||pool;
-      el('main').textContent=pool?'유사 연도 3개':wave?names[mode]:clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
+      el('main').textContent=pool?el('blend').selectedOptions[0].textContent:wave?names[mode]:clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
       el('base').textContent=pool?'후보 전체':wave?names[result.compare]:clock?'같은 5개 해 미조정':'동일 비중';
       el('title').textContent=name+' 예상선';
       el('body').hidden=false;
@@ -249,6 +276,7 @@ function mountPricePath(engine,history,tests,site){
     }catch(e){
       el('title').textContent=name+' 예상선';el('body').hidden=true;
       el('error').hidden=false;el('error').textContent=e.message;
+      el('retry').hidden=!e.message.includes('양의 상관');
     }
   }
   function select(forceLast=false){
@@ -279,11 +307,18 @@ function mountPricePath(engine,history,tests,site){
   el('import').onclick=()=>el('file').click();
   el('last').onclick=()=>select(true);
   function demo(){
+    el('blend').value='equal';
     code.value='SPX';date.value='2024-10-07';span.value='365';el('method').value='auto';select();
   }
   el('demo').onclick=demo;
-  window.addEventListener('hashchange',()=>{if(location.hash==='#autoc')demo()});
+  el('retry').onclick=()=>{el('blend').value='equal';calculate()};
+  const linked=()=>['#autoc','#blend'].includes(location.hash);
+  window.addEventListener('hashchange',()=>{
+    if(linked())demo();
+    if(location.hash==='#blend'&&site)blendPanel.scrollIntoView({block:'start'});
+  });
   panel.addEventListener('replayTiming',e=>{
+    el('blend').value='equal';
     el('method').value=e.detail.mode;
     code.value='DJI';span.value='full';date.value=e.detail.cut;select();
   });
@@ -296,7 +331,7 @@ function mountPricePath(engine,history,tests,site){
     code.value='KOSPI';span.value='183';date.value='2026-10-30';select();
     slider.value=day('2027-02-15')-day(result.date);move();
   };
-  el('export').onclick=()=>save(engine.exportCSV(result),'text/csv;charset=utf-8',code.value+'-'+result.date+(result.mode?'-'+result.mode:'')+'.csv');
+  el('export').onclick=()=>save(engine.exportCSV(result),'text/csv;charset=utf-8',code.value+'-'+result.date+(result.mode?'-'+result.mode:'')+(result.blend&&result.blend!=='equal'?'-'+result.blend:'')+'.csv');
   el('offline').onclick=()=>{
     const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칩노트 예상선</title><body style="font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 12px"><main id="generate"></main><script>'+
       makePricePath.toString()+'\n'+mountPricePath.toString()+'\nmountPricePath(makePricePath(),'+JSON.stringify(history)+','+JSON.stringify(tests)+');<\/script></body></html>';
@@ -306,10 +341,10 @@ function mountPricePath(engine,history,tests,site){
     const x=e.clientX-graph.getBoundingClientRect().left;
     slider.value=Math.round((x-px(0))/(px(1)-px(0)));move();
   };
-  code.onchange=()=>select();date.onchange=el('method').onchange=calculate;
+  code.onchange=()=>select();date.onchange=el('method').onchange=el('blend').onchange=calculate;
   span.onchange=el('band').onchange=el('show').onchange=draw;
   slider.oninput=move;
-  if(location.hash==='#autoc')demo();else select(true);
+  if(linked())demo();else select(true);
   new ResizeObserver(draw).observe(graph);
 }
 mountPricePath(PricePath,pathHistory,pathTest,true);
