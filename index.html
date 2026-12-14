@@ -24,6 +24,7 @@
 <script defer src="context-data.js"></script><script defer src="context.js"></script>
 <script defer src="desks.js"></script>
 <script defer src="paunch-data.js"></script><script defer src="paunch.js"></script>
+<script defer src="money-data.js"></script><script defer src="money.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -93,6 +94,38 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="money" class="paper research-panel">
+  <summary>윌리엄스 자금 흐름·매집 지표와 실제 기관 수급</summary>
+  <div class="fc-top">
+    <h2>가격으로 매집을 읽을 수 있을까?</h2>
+    <div class="fc-tools">
+      <select id="mf-stock" aria-label="자금 흐름 차트 선택">
+        <optgroup label="공개 차트 대조">
+          <option value="EXPE">Expedia · 주봉</option><option value="WMT">Walmart · 주봉</option>
+          <option value="IBM">IBM · 주봉</option><option value="SOY">대두 선물 · 일봉</option><option value="AAPL">Apple · 일봉</option>
+        </optgroup>
+        <optgroup label="국내 추정선" id="mf-local"></optgroup>
+      </select>
+      <select id="mf-kind" aria-label="국내 추정선 선택"></select>
+    </div>
+  </div>
+  <p id="mf-desc"></p>
+  <div id="mf-legend"></div>
+  <div class="plot" id="mf-chart" role="img"></div>
+  <input id="mf-range" type="range" aria-label="자금 흐름 차트 날짜" min="0" max="119" value="119">
+  <output id="mf-label" for="mf-range"></output>
+  <p id="mf-note"></p>
+  <div class="fc-top"><h2>실제 기관 순매수와 비교</h2>
+    <select id="mf-test" aria-label="급락 후 가격 지표 조건">
+      <option value="money">일봉 자금 흐름 74 초과</option><option value="cross">일봉 74 상향 돌파</option>
+      <option value="week">완료 주봉 74 초과</option><option value="insider">일봉 매집 지표 상승</option>
+    </select>
+  </div>
+  <p>국내 191종목에서 급락 후 6거래일 내내 급락일 종가를 넘지 못한 422건을 골랐어요. 첫 5일 기준 지표와 같은 기간의 실제 수급, 7일째 시가부터 63거래일 수익을 비교합니다.</p>
+  <div id="mf-table"></div>
+  <p id="mf-result" aria-live="polite"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/money.md">원본 5건과 검증 기록 ↗</a><a href="#desks">실제 기관별 수급 ↓</a></div>
+</details>
 <details id="paunch" class="paper research-panel">
   <summary>Williams Pinch/Paunch · 공개 주봉과 8봉 ADX 비교</summary>
   <div class="fc-top">

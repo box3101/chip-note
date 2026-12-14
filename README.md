@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [자금 흐름·매집 지표](https://box3101.github.io/chip-note/#money)에서 공개 차트 5건의 판독값과 추정선을 겹쳐 보고, 코스피와 국내 8종목으로 바꿔 볼 수 있습니다. [지표 역설계와 실제 수급 검증](method/money.md)에서 가격으로 기관 순매수를 식별할 수 있는지 확인했습니다.
+
 - [Williams Pinch/Paunch 비교](https://box3101.github.io/chip-note/#paunch)에서 SPY 공개선과 추정한 8봉 ADX의 오차를 확인하고 국내 일봉·주봉을 볼 수 있습니다. [원본 대조와 국내 검증](method/paunch.md)은 공개 차트 재현과 반등 예측력을 따로 평가합니다.
 
 - [연기금·투신·사모 비교](https://box3101.github.io/chip-note/#desks)에서 기존 8종목과 추가 191종목의 급락 후 첫 5일·10일 수급을 비교합니다. [회복 전 수급 검증](method/desks.md)에 하이닉스 세부 주체, 같은 날 발생한 급락 비교와 실패 사례가 있습니다.

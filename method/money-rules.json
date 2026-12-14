@@ -1,0 +1,13 @@
+{
+  "direction": 13, "range": 100, "upper": 74, "lower": 26, "insider": 14,
+  "flowDays": 5, "split": "2022-01-01", "hold": 63,
+  "domesticEnd": "2026-08-21", "chartEnd": "2026-12-11",
+  "dates": {"IBM":"2018-12-31","EXPE":"2025-12-31","WMT":"2025-12-31","AAPL":"2012-07-31","SOY":"2020-04-30"},
+  "images": {
+    "IBM":"738c38039e32d9b0fd051d892d89e8ea540ebfe2c75322e3734631d4a2e29a88",
+    "SOY":"37dd32cbc1a19ed36c5ac400065db7dd699b1bb262dac27933bafa6ed57740eb",
+    "EXPE":"b3f360e15e3af7edad6f37ce4f5189c970055211e088fe1dddf7bf075ae39275",
+    "WMT":"0fd3231882376fe76d7fff87c497714eb58c7b273de06fe82d54ccf3d5342930",
+    "AAPL":"39c68e4b08e3bd3c6c0dd72814884e63862939ecd514e5e5a25603e5143141f6"
+  }
+}
