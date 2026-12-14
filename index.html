@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
 <link rel="stylesheet" href="audit.css"><script defer src="audit-data.js"></script><script defer src="audit.js"></script>
 <link rel="stylesheet" href="panic.css">
-<link rel="stylesheet" href="forecast.css">
+<link rel="stylesheet" href="forecast.css?v=3">
 <script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
 <script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
 <script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
@@ -32,7 +32,8 @@
 <script defer src="continuation.js"></script>
 <script defer src="phase.js"></script>
 <script defer src="annual-vote.js"></script>
-<script defer src="annual.js?v=2"></script>
+<script defer src="steps.js"></script>
+<script defer src="annual.js?v=3"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -103,7 +104,7 @@
 </article>
 <div id="fc-state"></div>
 <details id="annual" class="paper research-panel">
-  <summary>연간 예상 차트 · 윌리엄스 공개선 대조와 2027년 실험</summary>
+  <summary>연간 예상 차트 · 2023년과 2026년 공개선 비교 및 2027년 실험</summary>
   <div id="yr-loading" role="status">연간 경로를 불러오고 있습니다.</div>
   <div id="yr-body" hidden>
     <div class="fc-top">
@@ -114,6 +115,36 @@
         <select id="yr-model" aria-label="연간 예상선 계산 방식"></select>
       </div>
     </div>
+    <section id="yr-steps" hidden>
+      <p id="st-loading" role="status">두 해의 계산 결과를 불러오고 있습니다.</p>
+      <div id="st-body" hidden>
+        <p>2023년 공개선과 주간 변화가 가장 비슷했던 조합을 2026년에 그대로 적용했습니다. 원본 공식은 미확인입니다.</p>
+        <div id="st-controls">
+          <label>참조 연도<select id="st-group">
+            <option value="all">전체</option><option value="fast">최근 3년</option><option value="mid">최근 12년</option>
+            <option value="4">4년 간격</option><option value="5">5년 간격</option><option value="10">10년 간격</option>
+            <option value="near3">유사한 3년</option><option value="near5">유사한 5년</option><option value="rank">유사한 5년 가중</option>
+          </select></label>
+          <label>계산 방식<select id="st-type">
+            <option value="price">등락률 평균</option><option value="day">일별 등락 누계</option><option value="week">주별 등락 누계</option>
+          </select></label>
+          <label>남긴 파동<select id="st-h">
+            <option value="0">원래 경로</option><option value="1">1차</option><option value="4">4차까지</option><option value="24">24차까지</option>
+          </select></label>
+          <label>비교 기준<select id="st-view">
+            <option value="0">선 높이</option><option value="1">직선 추세 제거</option><option value="2">주간 변화량</option>
+          </select></label>
+        </div>
+        <div id="st-key"><span>공개선 측정값</span><span>칩노트 계산</span><button type="button" id="st-default">2023년 1위로 복원</button></div>
+        <div id="st-charts" aria-live="polite"></div>
+        <p id="st-info"></p>
+        <p>전년 12월 11일까지의 자료로 계산했습니다. 각 선의 평균을 0, 표준편차를 1로 맞췄습니다. 상관은 그림을 얼마나 닮았는지 나타냅니다.</p>
+        <p id="st-check"></p>
+        <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/steps.md">계단 측정과 108개 조합 검증 ↗</a>
+          <a href="#natural23">2023년 실제 종가와 비교</a><a href="#annual">2026년 공개선 보기</a></div>
+      </div>
+    </section>
+    <div id="yr-standard">
     <p id="yr-intro"></p>
     <div id="yr-feb" hidden></div>
     <p id="yr-archive" hidden></p>
@@ -131,7 +162,9 @@
     <p id="yr-result"></p>
     <p id="yr-method"></p>
     <button type="button" id="yr-winner" hidden></button>
-    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+    </div>
+    <div class="fc-links" id="yr-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+      <a href="#steps">다우 2023년·2026년 비교</a>
       <a href="#annual-vote">연초~2월 중순 비교</a>
       <a href="#natural23">2023년 자연주기선</a>
       <a href="https://github.com/box3101/chip-note/blob/main/method/committee.md">두 선과 4주 검증 ↗</a>
