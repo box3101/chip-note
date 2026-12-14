@@ -28,6 +28,7 @@
 <script defer src="four.js"></script>
 <script defer src="memory-data.js"></script><script defer src="memory.js"></script>
 <script defer src="absorb-study.js"></script><script defer src="absorb.js"></script>
+<script defer src="exit.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -97,6 +98,39 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="exits" class="paper research-panel">
+  <summary>언제 팔았어야 할까? · 63일, 70일, 조건별 매도 비교</summary>
+  <div class="fc-top"><h2>기관 매수 뒤 보유 기간별 성과</h2>
+    <div class="fc-tools">
+      <select id="ex-stock" aria-label="매도 검증 대상">
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="others">기존 6종목</option><option value="extra">추가 191종목</option>
+      </select>
+      <select id="ex-rule" aria-label="차트의 매도 조건">
+        <option value="both">수급과 가격 동반 약세</option><option value="flow">기관 순매수 중단</option>
+        <option value="price">20일 최저 종가 이탈</option><option value="either">둘 중 하나 약세</option>
+        <option value="extend">63일 이후 조건부 연장</option>
+      </select>
+    </div>
+  </div>
+  <p id="ex-note" role="status"></p>
+  <div id="ex-table"></div>
+  <p id="ex-result"></p>
+  <p id="ex-after"></p>
+  <div class="fc-top"><h2>매도 뒤 주가 흐름</h2>
+    <div class="fc-tools">
+      <select id="ex-company" aria-label="매도 사례 종목" hidden></select>
+      <select id="ex-event" aria-label="매도 사례의 급락일"></select>
+    </div>
+  </div>
+  <div id="ex-legend"><span>보유 중</span><span>매도 이후</span><span id="ex-line">직전 20일 최저</span></div>
+  <div id="ex-chart" role="img" aria-label="진입가 대비 종가 등락률과 매도 지점, 전일까지 기관 10일 순매매 방향"></div>
+  <input type="range" id="ex-day" aria-label="진입일부터 주가 확인" min="1" max="126" value="63">
+  <output id="ex-label" for="ex-day"></output>
+  <p id="ex-detail"></p>
+  <p>첫 10일 동안 기관이 순매수한 급락 사례에서 12일째 시가에 진입했어요. 보유 일수는 진입일을 1일로 셉니다. 모든 비교는 거래비용과 배당을 제외한 과거 모의 결과입니다.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/exit.md">청산 조건과 실패 사례 ↗</a><a href="#absorb">진입 시점 비교 ↓</a></div>
+</details>
 <details id="absorb" class="paper research-panel">
   <summary>급락 직후 매집 신호 · 10일을 기다릴까?</summary>
   <div class="fc-top"><h2>첫 8거래일의 기관 매수</h2>
