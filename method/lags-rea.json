@@ -1,0 +1,32 @@
+{
+  "nc-2023-lagselected": {
+    "id": "ev_7972f1e21f98eaac8a604619a152bc4db92ddfac1df8c1f4e1743f4728bd97c1",
+    "changed": 8306,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "024897da15006e6ba1a1839b2966b684ae99b2aa32f4f4418f3cde480f7d23fc"
+  },
+  "nc-2023-lagequal": {
+    "id": "ev_4d3fc7aa1d85e2e404500cbbfb6472c3cd638b167e0de89b88372570714b4e9a",
+    "changed": 5819,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "339004fed5664ee5cccbd91ab8403bb8117b3a0893367acc3c5107425e4f9d01"
+  },
+  "nc-2026-lagselected": {
+    "id": "ev_113fd7d06e2f5bcf59e520b93b0fcf266dfd6d12413cd6abf2823cccde224ddf",
+    "changed": 18225,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "5ea3d02c4e736f4e63820e1f83b5cbdba03ace5f28b39abd051fc005f346465d"
+  },
+  "nc-2026-lagequal": {
+    "id": "ev_e29564ba0856289286995e85fe338a4bdf4172aae3e75b02a99be71afe37e202",
+    "changed": 23494,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "ea91ea044eb2bf82029c9b50b8d3c052708a3daf99c8e56df83b6386f447cf5c"
+  },
+  "nc-2026-lagtransfer": {
+    "id": "ev_36177cda5beb3fe7d972e926e9bb02a9a83f8dd02361656419028783b50b3bd1",
+    "changed": 25619,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "6ba725aaea56bf331d872af933598b0abe263f1617df8f3d805b2dc85ab26182"
+  }
+}

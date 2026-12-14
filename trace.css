@@ -1,6 +1,6 @@
 #trace{scroll-margin-top:115px;min-width:0;overflow-wrap:anywhere}
-#analog,#mixture,#axis,#rounding{display:block;scroll-margin-top:138px}
-#tr-analog,#tr-limits,#tr-axis,#tr-round{padding:12px 14px 14px;background:#f2f6fe;border-left:3px solid #2355c9;margin-bottom:14px}
+#analog,#mixture,#axis,#rounding,#lags{display:block;scroll-margin-top:138px}
+#tr-analog,#tr-limits,#tr-axis,#tr-round,#tr-lags{padding:12px 14px 14px;background:#f2f6fe;border-left:3px solid #2355c9;margin-bottom:14px}
 .tr-link,#trace a{font-size:14px;font-weight:650;color:#2158bf}
 #trace p{font-size:15px;line-height:1.6;color:#4c607c;margin:10px 0}
 .tr-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}

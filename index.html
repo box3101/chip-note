@@ -44,6 +44,7 @@
 <script defer src="trace-data.js"></script>
 <script defer src="axis-data.js"></script>
 <script defer src="rounding-data.js"></script>
+<script defer src="lags-data.js"></script>
 <script defer src="analog-data.js"></script>
 <script defer src="triples-data.js"></script>
 <script defer src="mixture-data.js"></script>
@@ -133,14 +134,15 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="rounding"><span id="axis"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></span></span></h2>
+    <h2 id="tr-title"><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
-      <optgroup label="공개 그림에서 복원"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
+      <optgroup label="연도 비중 검증 · 뒤 절반 가림"><option value="lagselected">앞 절반에서 연도와 비중 선택</option><option value="lagequal">모든 해에 동일 비중</option><option value="lagtransfer">2023년 비중을 2026년에 적용</option></optgroup>
+      <optgroup label="공개 그림에서 복원"><option value="step" selected>한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
       <optgroup label="정수 눈금과 반올림"><option value="round5">그림에서 역산 · 5칸 평균</option><option value="round10">그림에서 역산 · 10칸 평균</option><option value="round20">그림에서 역산 · 20칸 평균</option><option value="five">종가로 생성 · 5개 연도</option><option value="ten">종가로 생성 · 10개 연도</option></optgroup>
       <optgroup label="종가 생성기를 공개 그림의 날짜에 대조"><option value="axisE">날짜 맞춤 · 동일 비중</option><option value="axisW">날짜 맞춤 · 유사도 가중</option></optgroup>
       <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
@@ -163,6 +165,17 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-lags" hidden>
+    <strong id="tr-lag-score"></strong>
+    <p id="tr-lag-compare"></p>
+    <div class="tr-jump">
+      <button id="tr-lag-jump" type="button">가린 구간 시작으로 이동</button>
+      <button id="tr-lag-swap" type="button">동일 비중과 비교</button>
+    </div>
+    <details><summary>참조 연도별 비중</summary><p id="tr-lag-years"></p></details>
+    <p>각 칸의 월일에 맞춰 과거 다우 등락을 합산하고 5칸 평균을 누적했습니다. 주황색 선은 반올림한 결과입니다. 오차와 변화량은 반올림 전 값으로 계산했습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/lags.md">가중치와 반올림 오차 검증 ↗</a>
+  </div>
   <div id="tr-round" hidden>
     <strong id="tr-result"></strong>
     <p id="tr-input"></p>

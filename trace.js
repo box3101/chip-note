@@ -52,8 +52,25 @@
     const change=i?'최근 '+k+'칸의 입력 ['+recent.join(', ')+']의 평균 '+fixed(recent.reduce((a,b)=>a+b)/k)+'을 직전 값에 더했습니다. ':'초기 높이를 조정했습니다. ';
     el('input').textContent=change+'반올림 전 '+fixed(latent[i])+' → 표시 '+path[i]+'눈금. 한 표가 한 눈금이고 매 칸마다 정수 입력을 자유롭게 고른다는 가정입니다.';
   }
+  function showLags(row,model,axis){
+    const {cases,stop}=row;
+    const name=fit.value==='lagtransfer'?'2023년 전체에서 고른 시차별 비중을 옮겨 앞 절반에서 높이만 맞췄습니다.':
+      fit.value==='lagequal'?'모든 해를 똑같이 반영하고 앞 절반에서 배율과 높이를 맞췄습니다.':'앞 절반에서 연도와 비중을 골랐습니다.';
+    el('error').textContent=name+' '+axis.dates[stop]+'부터의 음영 구간은 가렸습니다.';
+    el('lag-score').textContent='가린 구간의 평균 절대 오차 '+fixed(model.mae)+'눈금 · 최대 '+fixed(model.peak)+'눈금';
+    el('lag-compare').textContent='평균 절대 오차는 연도 선택 '+fixed(cases.selected.mae)+', 동일 비중 '+fixed(cases.equal.mae)+
+      ', 중앙점 높이 유지 '+fixed(cases.flat.mae)+'눈금입니다. 선택한 선의 5칸 변화 상관은 '+(model.corr===null?'계산할 수 없습니다.':fixed(model.corr)+'입니다.')+
+      ' 겹치지 않는 5칸 방향은 '+model.hits+'/'+model.count+' 일치합니다.';
+    const total=model.weights.reduce((s,x)=>s+x,0);
+    const used=model.weights.map((w,i)=>({w,y:row.year-2-i})).filter(a=>a.w>1e-8).sort((a,b)=>b.w-a.w);
+    el('lag-years').textContent=total<1e-8?'앞 절반에서 구한 배율이 0이어서 수평선이 됐습니다.':
+      used.length+'개 연도 · 계수 합 '+fixed(total)+' · '+used.map(a=>a.y+'년 '+fixed(100*a.w/total)+'%').join(' / ');
+    el('lag-swap').textContent=fit.value==='lagequal'?'연도 선택 결과 보기':'동일 비중과 비교';
+  }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const lags=lagsData.find(r=>r.year===d.year);
+    const lag=fit.value.startsWith('lag')?lags.cases[fit.value.slice(3)]:null;
     const axis=axisData.find(r=>r.year===d.year);
     const aligned=({axisW:axis.cases.value,axisE:axis.cases.equal})[fit.value];
     const record=roundingData.find(r=>r.year===d.year);
@@ -70,7 +87,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -88,8 +105,9 @@
     const x=a=>L+(R-L)*(a-lo)/size,y=a=>B-(B-12)*(a-min)/(max-min);
     const point=(a,b)=>x(a).toFixed(2)+','+y(b).toFixed(2);
     let svg='';
-    if(['prefix','partial'].includes(fit.value)&&hi>=t.limit){
-      const start=x(Math.max(lo,t.limit-.5));
+    const boundary=lag?lags.stop:t.limit;
+    if((lag||['prefix','partial'].includes(fit.value))&&hi>=boundary){
+      const start=x(Math.max(lo,boundary-.5));
       svg+='<rect x="'+start+'" y="5" width="'+(R-start)+'" height="'+(B-5)+'" fill="#fff3df"/>';
     }
     const step=Math.max(1,Math.ceil((max-min)/5));
@@ -122,15 +140,18 @@
     const time='추정 '+axis.dates[i]+alt;
     el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
-    el('legend').textContent=inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').hidden=!!(inverse||vote);
+    el('legend').textContent=lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
+    el('toggle').hidden=!!(inverse||vote||lag);
+    el('lags').hidden=!lag;
     el('toggle').textContent=generated?'그림에서 복원':'과거 가격에서 생성';
     el('round').hidden=!(inverse||vote);
     el('axis').hidden=!aligned;
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(inverse||vote){
+    if(lag){
+      showLags(lags,lag,axis);
+    }else if(inverse||vote){
       showVotes(vote,inverse,i,axis,d);
     }else if(aligned){
       const {before,after,tail}=aligned;
@@ -156,6 +177,8 @@
   }
   function select(){
     const d=traceData[year.value];
+    fit.querySelector('[value="lagtransfer"]').disabled=d.year!==2026;
+    if(d.year!==2026&&fit.value==='lagtransfer')fit.value='lagselected';
     el('original').href=d.url;
     at.max=d.values.length-1;
     for(const [id,name,value] of [['low','최저',Math.min(...d.values)],['high','최고',Math.max(...d.values)]]){
@@ -177,6 +200,11 @@
   el('next').onclick=()=>{at.stepUp();draw()};
   el('toggle').onclick=()=>{fit.value=el('analog').hidden&&el('axis').hidden?'axisE':'step';draw()};
   el('switch').onclick=()=>{fit.value=fit.value.startsWith('round')?'five':'round5';draw()};
+  el('lag-swap').onclick=()=>{fit.value=fit.value==='lagequal'?'lagselected':'lagequal';draw()};
+  el('lag-jump').onclick=()=>{
+    at.value=lagsData.find(r=>r.year===traceData[year.value].year).stop;
+    zoom.value='1';draw();
+  };
   el('replay').onclick=()=>{
     const cut=(traceData[year.value].year-1)+'-12-11';
     document.getElementById('generate').dispatchEvent(new CustomEvent('replayDow',{detail:cut}));
@@ -188,7 +216,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#rounding')fit.value='round5';
+    if(location.hash==='#lags')fit.value='lagselected';
+    else if(location.hash==='#rounding')fit.value='round5';
     else if(location.hash==='#axis')fit.value='axisE';
     else if(location.hash==='#mixture')fit.value='mix';
     else if(location.hash==='#analog')fit.value='main';
@@ -198,7 +227,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();
