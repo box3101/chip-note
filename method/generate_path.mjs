@@ -16,6 +16,8 @@ export function load(code){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [, ,code='KOSPI',asof,mode]=process.argv;
   const rows=load(code);
-  const path=['speed','turn','plain'].includes(mode)?engine.timing(rows,asof,mode):engine.generate(rows,asof||engine.iso(rows.at(-1)[0]));
+  const generate=['peaks','bands','balanced'].includes(mode)?engine.spectrum:
+    ['speed','turn','plain'].includes(mode)?engine.timing:engine.generate;
+  const path=generate(rows,asof||engine.iso(rows.at(-1)[0]),mode);
   process.stdout.write(mode==='--json'?JSON.stringify(path)+'\n':engine.exportCSV(path));
 }

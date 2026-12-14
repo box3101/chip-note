@@ -47,7 +47,7 @@ function mountPricePath(engine,history,tests){
   <div class="pg-fields">
     <label>시장·종목<select id="pg-code"></select></label>
     <label>계산 기준일<input type="date" id="pg-date"></label>
-    <label>생성 방식<select id="pg-method"><option value="standard">전체 · 유사도 가중</option><option value="speed">5개 해 · 흐름 맞춤</option><option value="turn">5개 해 · 고저점 맞춤</option></select></label>
+    <label>생성 방식<select id="pg-method"><option value="standard">전체 · 유사도 가중</option><option value="speed">5개 해 · 흐름 맞춤</option><option value="turn">5개 해 · 고저점 맞춤</option><option value="peaks">진폭 상위 3개</option><option value="bands">장·중·단기 각 1개</option><option value="balanced">장·중·단기 같은 진폭</option></select></label>
     <label>표시 기간<select id="pg-span"><option value="183">앞으로 6개월</option><option value="365">앞으로 1년</option><option value="full" selected>다다음 해 말까지</option></select></label>
   </div>
   <div class="pg-row">
@@ -69,12 +69,13 @@ function mountPricePath(engine,history,tests){
     <div id="pg-turns" class="pg-row" style="margin:10px 0" aria-label="표시 기간의 파란 선에서 저점과 고점 찾기"></div>
     <p id="pg-window"></p>
     <p id="pg-fit"></p>
-    <details><summary>참조 연도와 계산 기준</summary>
+    <details><summary>참조 자료와 계산 기준</summary>
       <p id="pg-info"></p>
+      <p id="pg-waves" hidden>직전 5,478일의 로그 종가에서 직선 추세를 뺀 뒤, 세 주기의 위상을 기준일에서 그대로 연장합니다. 아래는 파란 선을 구성한 주기 길이, 로그 진폭 × 100, 기준일 위상입니다. 주황 선과 주기가 모두 같으면 두 선이 겹칩니다.</p>
       <p id="pg-clock" hidden>직전 52주 종가 흐름이 닮은 과거 5개 해를 골라 각각 20%씩 반영합니다. 파란 선은 시작일을 최대 14일 옮기고 속도를 95~105%로 바꿔 주간 로그 종가의 상관이 가장 높거나 고점·저점 시기가 가장 가까운 조합을 씁니다. 주황 선은 같은 해의 원래 경로입니다. 두 선 모두 후행 7일 평균 로그 종가를 씁니다.</p>
       <p id="pg-standard">과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
       <p>파란 선에서 앞뒤 21일 안의 고점과 저점 중 양쪽 변화 폭이 가장 큰 지점을 표시합니다. 이 날짜는 곡선의 굴곡을 확인하기 위한 것이며 실제 매매 신호로 검증되지 않았습니다.</p>
-      <p>아래는 참조 기간과 가중치 또는 시작일 이동과 속도입니다. 과거 중간 50%는 참조 경로들의 25~75백분위입니다. 경로 간 기간이 겹치며 실제 미래가 이 안에 들 확률을 뜻하지 않습니다.</p>
+      <p id="pg-weights">아래는 참조 기간과 가중치 또는 시작일 이동과 속도입니다. 과거 중간 50%는 참조 경로들의 25~75백분위입니다. 경로 간 기간이 겹치며 실제 미래가 이 안에 들 확률을 뜻하지 않습니다.</p>
       <div id="pg-sources"></div>
       <p>과거 날짜를 선택하면 이후 실제값을 별도로 켤 수 있습니다. 기준일 이전의 실제 종가는 기준일 종가를 100으로 맞췄습니다. 휴장일은 직전 종가로 표시합니다.</p>
     </details>
@@ -166,18 +167,23 @@ function mountPricePath(engine,history,tests){
     body+='<path d="'+observed+'" stroke="#344255" stroke-width="2" fill="none"/><g id="pg-guide"><path d="M0 18V'+B+'" stroke="#215bd6" stroke-dasharray="2 3"/></g>';
     graph.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+body+'</svg>';
     guide=el('guide');
-    el('window').textContent='마지막 입력 '+result.through+' · '+result.inputs.length+'개 과거 경로 · 표시 종료 '+p[n].date;
+    el('window').textContent='마지막 입력 '+result.through+' · '+(result.compare?result.inputs.map(a=>a.period.toFixed(1)+'일').join(' + '):result.inputs.length+'개 과거 경로')+' · 표시 종료 '+p[n].date;
     move();
   }
   function calculate(){
     result=null;guide=null;el('error').hidden=true;
     try{
-      const mode=el('method').value,clock=mode!=='standard';
-      result=clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      const mode=el('method').value,clock=['turn','speed'].includes(mode);
+      const names={peaks:'진폭 상위',bands:'장·중·단기',balanced:'같은 진폭'};
+      const wave=Object.hasOwn(names,mode);
+      result=wave?engine.spectrum(rows,date.value,mode):clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      el('waves').hidden=!wave;
+      el('weights').hidden=el('band').parentElement.hidden=wave;
+      if(wave)el('band').checked=false;
       el('clock').hidden=!clock;
-      el('standard').hidden=clock;
-      el('main').textContent=clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
-      el('base').textContent=clock?'같은 5개 해 미조정':'동일 비중';
+      el('standard').hidden=clock||wave;
+      el('main').textContent=wave?names[mode]:clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
+      el('base').textContent=wave?names[result.compare]:clock?'같은 5개 해 미조정':'동일 비중';
       el('title').textContent=name+' 예상선';
       el('body').hidden=false;
       el('show').checked=false;
@@ -187,12 +193,12 @@ function mountPricePath(engine,history,tests){
       const back=tests[code.value];
       const finished=back?.origins.filter(a=>day(a[0]+'-12-11')+364<=day(result.date))||[];
       const hit=[1,2,3].map(i=>finished.reduce((n,a)=>n+a[i],0));
-      el('fit').textContent=clock?'시간축 실험선입니다. 공개된 두 그림에서 모두 개선되지는 않았습니다. 실제 가격 방향에 대한 예측력은 검증하지 않았습니다.':finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
+      el('fit').textContent=wave?'세 주기를 합친 실험선입니다. 두 공개 그림의 굴곡을 일관되게 재현하지 못했습니다. 실제 가격 예측력은 검증하지 않았습니다.':clock?'시간축 실험선입니다. 공개된 두 그림에서 모두 개선되지는 않았습니다. 실제 가격 방향에 대한 예측력은 검증하지 않았습니다.':finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
       el('info').textContent=result.date+' 기준으로 '+result.points.at(-1).date+'까지 계산했습니다. CSV에는 전체 기간이 들어갑니다.';
       el('sources').replaceChildren(...result.inputs.map(a=>{
         const row=document.createElement('div'),w=document.createElement('span');
-        row.textContent=a.start+' ~ '+a.end;
-        w.textContent=clock?(a.offset>0?'+':'')+a.offset+'일 · '+a.speed+'%':(100*a.weight).toFixed(2)+'%';row.append(w);return row;
+        row.textContent=wave?a.period.toFixed(1)+'일':a.start+' ~ '+a.end;
+        w.textContent=wave?'진폭 '+fmt(a.amplitude*100)+' · '+fmt(a.phase*180/Math.PI)+'°':clock?(a.offset>0?'+':'')+a.offset+'일 · '+a.speed+'%':(100*a.weight).toFixed(2)+'%';row.append(w);return row;
       }));
       draw();
     }catch(e){

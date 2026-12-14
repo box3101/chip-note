@@ -165,11 +165,53 @@ function makePricePath(){
     });
     return {date,through:iso(last),points,inputs,mode,...(audit?{library}:{})};
   }
+  function spectrum(rows,date,mode='peaks'){
+    if(!['peaks','bands','balanced'].includes(mode))throw Error('주파수 방식을 확인하세요.');
+    const cut=day(date),{last,read}=history(rows,cut),n=5478;
+    const x=Array.from({length:n},(_,i)=>read(cut+i+1-n));
+    if(!x.every(Number.isFinite))throw Error('직전 5,478일의 연속 시세가 필요합니다. 기준일이나 시세 공백을 확인하세요.');
+    const center=(n-1)/2,mu=mean(x);
+    const slope=x.reduce((s,v,i)=>s+(i-center)*(v-mu),0)/(n*(n*n-1)/12);
+    const residual=x.map((v,i)=>v-mu-slope*(i-center));
+    // Integer frequencies share a lookup table. The last sample has phase origin 0.
+    const cos=Array.from({length:n},(_,i)=>Math.cos(2*Math.PI*i/n));
+    const sin=Array.from({length:n},(_,i)=>Math.sin(2*Math.PI*i/n));
+    const ranked=[];
+    for(let k=3;k<=195;k++){
+      let a=0,b=0;
+      for(let i=0;i<n;i++){
+        const j=(i+1)*k%n;
+        a+=residual[i]*cos[j];b+=residual[i]*sin[j];
+      }
+      ranked.push({k,period:n/k,amplitude:2*Math.hypot(a,b)/n,phase:Math.atan2(-b,a)});
+    }
+    ranked.sort((a,b)=>b.amplitude-a.amplitude||a.k-b.k);
+    const peaks=[];
+    for(const c of ranked){
+      if(peaks.every(v=>Math.abs(v.k-c.k)>1))peaks.push(c);
+      if(peaks.length===3)break;
+    }
+    const bands=[[3,14],[15,59],[60,195]].map(([l,h])=>ranked.find(v=>v.k>=l&&v.k<=h));
+    const rms=Math.sqrt(mean(bands.map(v=>v.amplitude**2)));
+    const balanced=bands.map(v=>({...v,amplitude:rms}));
+    const inputs={peaks,bands,balanced}[mode],compare=mode==='peaks'?'bands':'peaks';
+    const other=compare==='bands'?bands:peaks;
+    if([...inputs,...other].some(v=>v.amplitude<1e-12))throw Error('선별할 주기의 가격 변동이 부족합니다.');
+    const level=(list,d)=>100*Math.exp(list.reduce((s,v)=>
+      s+v.amplitude*(Math.cos(2*Math.PI*d/v.period+v.phase)-Math.cos(v.phase)),0));
+    const end=Date.UTC(Number(date.slice(0,4))+2,11,31)/unit;
+    const points=Array.from({length:end-cut+1},(_,i)=>({
+      date:iso(cut+i),value:level(inputs,i),equal:level(other,i)
+    }));
+    return {date,through:iso(last),mode,compare,inputs,points};
+  }
   function exportCSV(output){
+    if(output.compare)return 'date,'+output.mode+','+output.compare+'\n'+output.points.map(p=>
+      [p.date,p.value.toFixed(6),p.equal.toFixed(6)].join(',')).join('\n')+'\n';
     const header=output.mode?'date,aligned,unadjusted,p25,p75':'date,weighted,equal,p25,p75';
     return header+'\n'+output.points.map(p=>[p.date,...[p.value,p.equal,p.low,p.high].map(v=>v.toFixed(6))].join(',')).join('\n')+'\n';
   }
-  return {day,iso,shift,asof,unpack,csv,generate,timing,exportCSV};
+  return {day,iso,shift,asof,unpack,csv,generate,timing,spectrum,exportCSV};
 }
 const PricePath=makePricePath();
 if(typeof module!=='undefined')module.exports=PricePath;

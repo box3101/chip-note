@@ -93,12 +93,9 @@
     turn:'과거 52주간 고점과 저점의 시기가 가장 가까운 시작일과 속도를 해마다 골랐습니다.',
     oracle:'원본 앞 절반에 맞춰 759,375개 조합 중 하나를 골랐습니다. 이 방식은 원본이 있어야 합니다.'
   };
-  function showTiming(row,model,axis){
-    const fitted=clock==='oracle';
-    el('clock-note').textContent=descriptions[clock];
-    el('legend').textContent=fitted?'원본 앞쪽에 맞춘 선':'종가만으로 생성한 선';
-    el('clock-rows').replaceChildren(...clocks.map(button=>{
-      const key=button.dataset.clock,m=row.cases[key],active=key===clock;
+  function comparisonRows(type,buttons,selected,row){
+    el(type+'-rows').replaceChildren(...buttons.map(button=>{
+      const key=button.dataset[type],m=row.cases[key],active=key===selected;
       button.setAttribute('aria-pressed',String(active));
       const tr=document.createElement('tr'),title=document.createElement('th');
       tr.classList.toggle('is-active',active);
@@ -107,6 +104,34 @@
       tr.insertCell().textContent=m.hits+'/'+m.count;
       return tr;
     }));
+  }
+  const waves=[...el('waves').querySelectorAll('[data-wave]')];
+  let wave='bands';
+  function showWaves(row,m,axis){
+    const fitted=wave==='oracle';
+    comparisonRows('wave',waves,wave,row);
+    el('legend').textContent=fitted?'원본 전체에 맞춘 선':'종가만으로 생성한 선';
+    el('wave-note').textContent=fitted?
+      '원본 전체에서 1,179,616개 조합을 비교하고 진폭·위상과 직선 추세까지 맞췄습니다. 사전 생성에는 쓸 수 없습니다.':
+      axis.cut+'까지 약 15년간의 종가에서 추세를 빼고 '+({
+        peaks:'진폭이 큰 주기 세 개를 연장했습니다.',
+        bands:'긴 주기와 중간, 짧은 주기에서 하나씩 연장했습니다.',
+        balanced:'장·중·단기 주기 하나씩을 같은 진폭으로 합쳤습니다.'
+      })[wave];
+    el('periods').textContent=m.bins.map(k=>(5478/k).toFixed(1)+'일').join('  +  ');
+    el('error').textContent='원본 변곡점 '+m.turnCount+'개 중 '+m.turnHits+'개가 5칸 이내에서 일치했습니다. 비교선의 변곡점은 '+m.generated+'개입니다.';
+    el('wave-test').textContent=fitted?
+      row.transfer.source+'년 그림에서 고른 주기 길이를 이 해로 옮기면 종가로 위상과 진폭을 정할 때 변화 상관은 '+row.transfer.price.toFixed(3)+', 원본을 보고 다시 맞추면 '+row.transfer.refit.toFixed(3)+'입니다.':
+      '주기와 진폭을 유지하고 위상만 무작위로 바꾼 1,000회 중 '+m.random+'회의 변화 상관이 이 선 이상이었습니다. 방향은 겹치지 않는 5칸씩 비교합니다.';
+    el('wave-run').hidden=fitted;
+  }
+  for(const button of waves)button.onclick=()=>{wave=button.dataset.wave;draw()};
+  el('wave-run').onclick=()=>replayMode(wave);
+  function showTiming(row,model,axis){
+    const fitted=clock==='oracle';
+    el('clock-note').textContent=descriptions[clock];
+    el('legend').textContent=fitted?'원본 앞쪽에 맞춘 선':'종가만으로 생성한 선';
+    comparisonRows('clock',clocks,clock,row);
     el('error').textContent='음영은 '+axis.dates[row.stop]+'부터입니다. 연간 원본 변곡점 '+model.turnCount+'개 중 '+model.turnHits+'개가 5칸 이내에서 일치했습니다.';
     el('clock-test').textContent='방향은 5칸씩 겹치지 않게 비교합니다. '+(fitted?
       '앞 절반의 5칸 변화 오차는 평균제곱근 기준 '+fixed(model.headRMSE)+'눈금입니다. 뒤 절반은 조합 선택에 쓰지 않았습니다.':
@@ -117,10 +142,10 @@
     el('clock-run').textContent=clock==='plain'?'생성기에서 미조정선과 비교':'원본 없이 다시 계산';
   }
   for(const button of clocks)button.onclick=()=>{clock=button.dataset.clock;draw()};
-  el('clock-run').onclick=()=>{
-    if(clock==='oracle')return;
+  el('clock-run').onclick=()=>replayMode(clock==='plain'?'speed':clock);
+  function replayMode(mode){
+    if(mode==='oracle')return;
     const cut=axisData.find(r=>r.year===traceData[year.value].year).cut;
-    const mode=clock==='plain'?'speed':clock;
     document.getElementById('generate').dispatchEvent(new CustomEvent('replayTiming',{detail:{cut,mode}}));
     location.hash='generate';
   };
@@ -158,6 +183,8 @@
   }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const waveRow=fit.value==='spectrum'?spectrumData.find(r=>r.year===d.year):null;
+    const spectral=waveRow?.cases[wave];
     const clockRow=fit.value==='timing'?clockfitData.find(r=>r.year===d.year):null;
     const timed=clockRow?.cases[clock];
     const stageRow=fit.value==='stages'?stagesData.find(r=>r.year===d.year):null;
@@ -177,7 +204,7 @@
     const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
-    const generated=(timed&&clock!=='oracle')||vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
+    const generated=(spectral&&wave!=='oracle')||(timed&&clock!=='oracle')||vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -186,7 +213,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=timed?.path??staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=spectral?.path??timed?.path??staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -240,7 +267,8 @@
     el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
     el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').hidden=!!(inverse||vote||lag||staged||timed);
+    el('toggle').hidden=!!(inverse||vote||lag||staged||timed||spectral);
+    el('waves').hidden=el('wave-results').hidden=!spectral;
     el('timing').hidden=el('clock-results').hidden=!timed;
     el('stages').hidden=el('stage-results').hidden=!staged;
     el('lags').hidden=!lag;
@@ -251,7 +279,9 @@
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(timed){
+    if(spectral){
+      showWaves(waveRow,spectral,axis);
+    }else if(timed){
       showTiming(clockRow,timed,axis);
     }else if(staged){
       showStages(stageRow,staged,d,axis);
@@ -326,7 +356,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#timing')fit.value='timing';
+    if(location.hash==='#spectrum')fit.value='spectrum';
+    else if(location.hash==='#timing')fit.value='timing';
     else if(location.hash==='#stages')fit.value='stages';
     else if(location.hash==='#amplitude'||location.hash==='#lags'){
       kind=location.hash==='#amplitude'?'price':'sign';
@@ -342,7 +373,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#spectrum','#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

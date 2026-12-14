@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [강한 주기 3개 연장](https://box3101.github.io/chip-note/#spectrum)에서 종가로 만든 세 가지 선과 원본을 보고 맞춘 선을 비교할 수 있습니다. [종가 생성기](https://box3101.github.io/chip-note/#generate)에서 주기 길이·진폭·위상을 확인하고 오프라인으로 저장할 수 있습니다. [연간 주기 검증](method/spectrum.md)에 다른 연도 적용과 무작위 대조를 정리했습니다.
+
 - [자연주기선 시간축 비교](https://box3101.github.io/chip-note/#timing)에서 과거 5개 해의 시작일과 속도를 바꾼 결과를 확인할 수 있습니다. [종가 생성기](https://box3101.github.io/chip-note/#generate)의 흐름 맞춤과 고저점 맞춤은 원본 없이 동작합니다. [두 방식 모두 두 그림에서 일관되게 개선되지 않았습니다.](method/clockfit.md)
 
 - [반올림 순서 비교](https://box3101.github.io/chip-note/#stages)에서 같은 연도별 비중을 유지한 채 반올림 위치를 바꾸거나 가장 크게 어긋난 날로 이동할 수 있습니다. [중간 반올림 검사](method/stages.md)에 앞부분만 보고 맞춘 결과와 전체 자료를 사용한 오차 하한을 정리했습니다.

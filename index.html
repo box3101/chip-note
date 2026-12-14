@@ -46,6 +46,7 @@
 <script defer src="rounding-data.js"></script>
 <script defer src="lags-data.js"></script>
 <script defer src="amplitude-data.js"></script>
+<script defer src="spectrum-data.js"></script>
 <script defer src="clockfit-data.js"></script>
 <script defer src="stages-data.js"></script>
 <script defer src="analog-data.js"></script>
@@ -137,13 +138,14 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
+    <h2 id="tr-title"><span id="spectrum"></span><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
+      <option value="spectrum">강한 주기 3개 연장</option>
       <option value="timing">과거 5개 해의 시간축 비교</option>
       <option value="stages">반올림 순서 비교</option>
       <optgroup label="연도 비중과 변동 폭 검증"><option value="lagselected">앞 절반에서 연도와 비중 선택</option><option value="lagequal">동일 비중 · 배율과 높이 맞춤</option><option value="lagdirect">변동 폭 평균 · 높이 조정 없음</option><option value="lagtransfer">2023년 비중을 2026년에 적용</option></optgroup>
@@ -154,6 +156,16 @@
       <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
     </select></label>
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
+  </div>
+  <div id="tr-waves" hidden>
+    <div class="tr-jump" role="group" aria-label="주기 선택 방식">
+      <button type="button" data-wave="peaks">진폭 상위</button>
+      <button type="button" data-wave="bands">장·중·단기</button>
+      <button type="button" data-wave="balanced">같은 진폭</button>
+      <button type="button" data-wave="oracle">원본 전체 맞춤</button>
+    </div>
+    <p id="tr-wave-note"></p>
+    <strong id="tr-periods"></strong>
   </div>
   <div id="tr-timing" hidden>
     <div class="tr-jump" role="group" aria-label="시작일과 속도 선택 방식">
@@ -201,6 +213,16 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-wave-results" hidden>
+    <table>
+      <caption>연간 원본과 5칸씩 비교한 결과</caption>
+      <thead><tr><th scope="col">방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-wave-rows"></tbody>
+    </table>
+    <p id="tr-wave-test"></p>
+    <div class="tr-jump"><button id="tr-wave-run" type="button">종가만으로 다시 계산</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/spectrum.md">주기 선택과 다른 해 교차 적용 결과 ↗</a>
+  </div>
   <div id="tr-clock-results" hidden>
     <table>
       <caption>뒤 절반에서 원본과 5칸 변화를 비교한 결과</caption>

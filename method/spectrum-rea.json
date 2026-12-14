@@ -1,0 +1,50 @@
+{
+  "nc-2026-specpeaks": {
+    "id": "ev_9deafac6b56d3f0e2f4a09f453dcaee7c4a6d35a424011cda6351e6171f13537",
+    "changed": 17749,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "e1af65d50e656d634c9190de252d108b01b83d9c82859b1e1a58ea391c6926fc"
+  },
+  "nc-2026-specbands": {
+    "id": "ev_2325e89fbf43215cccd214faa6d7cb731267550c952db0dd7dd601fd788ccff7",
+    "changed": 21344,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "caad91c43bd398ca344b12da570eeb8ad1a0e04347656698f1638d3095e76675"
+  },
+  "nc-2026-specbalanced": {
+    "id": "ev_70d7e0d5c1e9e0b6ee49bab0a07698d68f70d3c8502a3f307dff96a073e318fe",
+    "changed": 21663,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "eb653e07e59dc8592b7b2d25929a21a0852d1b2aec71d3a8fc88056cec980e54"
+  },
+  "nc-2026-specoracle": {
+    "id": "ev_31c55f5f92c166f3a4d682904bacdfa34ab12ba22b9b8964f646a242faea84bd",
+    "changed": 20971,
+    "before": "194030e89e457ba6abb72182eaf7f32a53ad0bbbb1ffd4c9d4f336a146a21136",
+    "after": "84bf34c005a02bf8a3c0a32bb483e45adccd0d4ca5f2bda013d7d64f74801386"
+  },
+  "nc-2023-specpeaks": {
+    "id": "ev_4f0046ed32c0a16226b2b4bf40aed3e472023d1bada33eb7138e1e6f011f7632",
+    "changed": 6399,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "d2658de4525d02d99963a2050be6ccdc19abd7490b9713fc200c91ef98a21235"
+  },
+  "nc-2023-specbands": {
+    "id": "ev_245dd45cc309f46ae3f9e616498bbe194eb1eadbcbb1cf84a72903053c0ecec3",
+    "changed": 6338,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "8a21b99783d637c2246ea9ed00b3a49b9325822379d46a48670e8ddcc0f45036"
+  },
+  "nc-2023-specbalanced": {
+    "id": "ev_61f75ebf8fc566bc96a1fa80f069154d980f1ebe437ee9361528048aa37b1598",
+    "changed": 7085,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "6cf8152223797005e91771908d3b428b11acda2e443ed860691d0d1610026c7b"
+  },
+  "nc-2023-specoracle": {
+    "id": "ev_1d094ee30cc90298ae5b03bd3bdb11dafabda197215bc4c5975ab201a4853b8f",
+    "changed": 7622,
+    "before": "25bade9aad84d0dbd63d785e5376ca3117f84732dcc4303017c4281d3ece8b45",
+    "after": "155407940d56e42f2794447caeec1b4a629398bee5139716abee7f3b1a27fb26"
+  }
+}
