@@ -46,6 +46,7 @@
 <script defer src="rounding-data.js"></script>
 <script defer src="lags-data.js"></script>
 <script defer src="amplitude-data.js"></script>
+<script defer src="clockfit-data.js"></script>
 <script defer src="stages-data.js"></script>
 <script defer src="analog-data.js"></script>
 <script defer src="triples-data.js"></script>
@@ -136,13 +137,14 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
+    <h2 id="tr-title"><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
+      <option value="timing">과거 5개 해의 시간축 비교</option>
       <option value="stages">반올림 순서 비교</option>
       <optgroup label="연도 비중과 변동 폭 검증"><option value="lagselected">앞 절반에서 연도와 비중 선택</option><option value="lagequal">동일 비중 · 배율과 높이 맞춤</option><option value="lagdirect">변동 폭 평균 · 높이 조정 없음</option><option value="lagtransfer">2023년 비중을 2026년에 적용</option></optgroup>
       <optgroup label="공개 그림에서 복원"><option value="step" selected>한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
@@ -152,6 +154,15 @@
       <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
     </select></label>
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
+  </div>
+  <div id="tr-timing" hidden>
+    <div class="tr-jump" role="group" aria-label="시작일과 속도 선택 방식">
+      <button type="button" data-clock="plain">미조정</button>
+      <button type="button" data-clock="speed">흐름 맞춤</button>
+      <button type="button" data-clock="turn">고저점 맞춤</button>
+      <button type="button" data-clock="oracle">원본 앞쪽 맞춤</button>
+    </div>
+    <p id="tr-clock-note"></p>
   </div>
   <div id="tr-stages" hidden>
     <label>연도별 비중<select id="tr-policy">
@@ -190,6 +201,17 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-clock-results" hidden>
+    <table>
+      <caption>뒤 절반에서 원본과 5칸 변화를 비교한 결과</caption>
+      <thead><tr><th scope="col">방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-clock-rows"></tbody>
+    </table>
+    <p id="tr-clock-test"></p>
+    <details><summary>참조 연도별 시작일 이동과 속도</summary><p id="tr-clock-inputs"></p></details>
+    <div class="tr-jump"><button id="tr-clock-run" type="button">원본 없이 다시 계산</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/clockfit.md">시간축 검증 방법과 실패 사례 ↗</a>
+  </div>
   <div id="tr-stage-results" hidden>
     <table>
       <caption>뒤 절반의 정수 눈금 비교</caption>

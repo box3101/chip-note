@@ -85,6 +85,45 @@
       used.length+'개 연도 · 계수 합 '+fixed(total)+' · '+used.map(a=>a.y+'년 '+fixed(100*a.w/total)+'%').join(' / ');
     el('lag-swap').textContent=fit.value==='lagequal'?'연도 선택 결과 보기':'동일 비중과 비교';
   }
+  const clocks=[...el('timing').querySelectorAll('[data-clock]')];
+  let clock='speed';
+  const descriptions={
+    plain:'같은 월일에 시작한 5개 해의 경로를 동일 비중으로 합쳤습니다.',
+    speed:'과거 52주간 주간 로그 종가의 상관이 가장 높은 시작일과 속도를 해마다 골랐습니다.',
+    turn:'과거 52주간 고점과 저점의 시기가 가장 가까운 시작일과 속도를 해마다 골랐습니다.',
+    oracle:'원본 앞 절반에 맞춰 759,375개 조합 중 하나를 골랐습니다. 이 방식은 원본이 있어야 합니다.'
+  };
+  function showTiming(row,model,axis){
+    const fitted=clock==='oracle';
+    el('clock-note').textContent=descriptions[clock];
+    el('legend').textContent=fitted?'원본 앞쪽에 맞춘 선':'종가만으로 생성한 선';
+    el('clock-rows').replaceChildren(...clocks.map(button=>{
+      const key=button.dataset.clock,m=row.cases[key],active=key===clock;
+      button.setAttribute('aria-pressed',String(active));
+      const tr=document.createElement('tr'),title=document.createElement('th');
+      tr.classList.toggle('is-active',active);
+      title.scope='row';title.textContent=button.textContent;tr.append(title);
+      tr.insertCell().textContent=m.corr.toFixed(3);
+      tr.insertCell().textContent=m.hits+'/'+m.count;
+      return tr;
+    }));
+    el('error').textContent='음영은 '+axis.dates[row.stop]+'부터입니다. 연간 원본 변곡점 '+model.turnCount+'개 중 '+model.turnHits+'개가 5칸 이내에서 일치했습니다.';
+    el('clock-test').textContent='방향은 5칸씩 겹치지 않게 비교합니다. '+(fitted?
+      '앞 절반의 5칸 변화 오차는 평균제곱근 기준 '+fixed(model.headRMSE)+'눈금입니다. 뒤 절반은 조합 선택에 쓰지 않았습니다.':
+      '다른 5개 해를 무작위로 뽑은 1,000회 중 '+model.better+'회가 이 선 이상의 변화 상관을 보였습니다. 두 그림에서 공통으로 개선된 조정법은 없었습니다.');
+    el('clock-inputs').textContent=axis.cut+'까지 '+row.eligible+'개 후보 중 5개를 골랐습니다. '+
+      model.settings.map(([date,offset,speed])=>date.slice(0,4)+'년 '+(offset>0?'+':'')+offset+'일 · '+speed+'%').join(' / ');
+    el('clock-run').hidden=fitted;
+    el('clock-run').textContent=clock==='plain'?'생성기에서 미조정선과 비교':'원본 없이 다시 계산';
+  }
+  for(const button of clocks)button.onclick=()=>{clock=button.dataset.clock;draw()};
+  el('clock-run').onclick=()=>{
+    if(clock==='oracle')return;
+    const cut=axisData.find(r=>r.year===traceData[year.value].year).cut;
+    const mode=clock==='plain'?'speed':clock;
+    document.getElementById('generate').dispatchEvent(new CustomEvent('replayTiming',{detail:{cut,mode}}));
+    location.hash='generate';
+  };
   const stageButtons=[...el('stages').querySelectorAll('[data-stage]')];
   const stageNote={
     last:'여러 해의 가격 변동 폭을 합성하고 5칸 평균을 누적한 뒤 표시할 때만 반올림합니다.',
@@ -119,6 +158,8 @@
   }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const clockRow=fit.value==='timing'?clockfitData.find(r=>r.year===d.year):null;
+    const timed=clockRow?.cases[clock];
     const stageRow=fit.value==='stages'?stagesData.find(r=>r.year===d.year):null;
     const staged=stageRow?.cases[stage+el('policy').value];
     const lags=lagsData.find(r=>r.year===d.year);
@@ -136,7 +177,7 @@
     const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
-    const generated=vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
+    const generated=(timed&&clock!=='oracle')||vote||aligned||price||fit.value==='lagdirect'||(staged&&el('policy').value==='fixed');
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -145,7 +186,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=timed?.path??staged?.path??lag?.path.map(x=>Math.floor(x+.5))??inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -163,8 +204,8 @@
     const x=a=>L+(R-L)*(a-lo)/size,y=a=>B-(B-12)*(a-min)/(max-min);
     const point=(a,b)=>x(a).toFixed(2)+','+y(b).toFixed(2);
     let svg='';
-    const boundary=stageRow?.stop??(lag?lags.stop:t.limit);
-    if((staged||lag||['prefix','partial'].includes(fit.value))&&hi>=boundary){
+    const boundary=clockRow?.stop??stageRow?.stop??(lag?lags.stop:t.limit);
+    if((timed||staged||lag||['prefix','partial'].includes(fit.value))&&hi>=boundary){
       const start=x(Math.max(lo,boundary-.5));
       svg+='<rect x="'+start+'" y="5" width="'+(R-start)+'" height="'+(B-5)+'" fill="#fff3df"/>';
     }
@@ -199,7 +240,8 @@
     el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
     el('legend').textContent=fit.value==='lagdirect'?'높이 조정 없는 평균선':lag?'앞 절반에 맞춘 선':inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').hidden=!!(inverse||vote||lag||staged);
+    el('toggle').hidden=!!(inverse||vote||lag||staged||timed);
+    el('timing').hidden=el('clock-results').hidden=!timed;
     el('stages').hidden=el('stage-results').hidden=!staged;
     el('lags').hidden=!lag;
     el('kind').hidden=!lag;
@@ -209,7 +251,9 @@
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(staged){
+    if(timed){
+      showTiming(clockRow,timed,axis);
+    }else if(staged){
       showStages(stageRow,staged,d,axis);
     }else if(lag){
       showLags(lags,lag,axis,all);
@@ -282,7 +326,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#stages')fit.value='stages';
+    if(location.hash==='#timing')fit.value='timing';
+    else if(location.hash==='#stages')fit.value='stages';
     else if(location.hash==='#amplitude'||location.hash==='#lags'){
       kind=location.hash==='#amplitude'?'price':'sign';
       fit.value='lagselected';
@@ -297,7 +342,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#timing','#stages','#amplitude','#lags','#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

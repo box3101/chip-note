@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [자연주기선 시간축 비교](https://box3101.github.io/chip-note/#timing)에서 과거 5개 해의 시작일과 속도를 바꾼 결과를 확인할 수 있습니다. [종가 생성기](https://box3101.github.io/chip-note/#generate)의 흐름 맞춤과 고저점 맞춤은 원본 없이 동작합니다. [두 방식 모두 두 그림에서 일관되게 개선되지 않았습니다.](method/clockfit.md)
+
 - [반올림 순서 비교](https://box3101.github.io/chip-note/#stages)에서 같은 연도별 비중을 유지한 채 반올림 위치를 바꾸거나 가장 크게 어긋난 날로 이동할 수 있습니다. [중간 반올림 검사](method/stages.md)에 앞부분만 보고 맞춘 결과와 전체 자료를 사용한 오차 하한을 정리했습니다.
 - [가격 변동 폭과 등락 방향 비교](https://box3101.github.io/chip-note/#amplitude)에서 같은 기간에 입력을 바꿔 보거나 원본 높이를 사용하지 않은 평균선을 확인할 수 있습니다. [변동 폭과 로그 수익률 검사](method/amplitude.md)에 재현이 어려운 구간을 정리했습니다.
 - [연도별 비중 검증](https://box3101.github.io/chip-note/#lags)에서 공개선 앞 절반으로 정한 연도와 비중을 뒤쪽에서도 유지해 비교합니다. [70가지 오차 하한과 가림 실험](method/lags.md)에 고정 비중 가설이 실패한 범위를 정리했습니다.

@@ -8,7 +8,7 @@ function mountPricePath(engine,history,tests){
     #generate h2{margin:0;font-size:clamp(19px,3vw,25px);letter-spacing:-.04em}
     #generate p{margin:6px 0 12px;font-size:14px;line-height:1.55;color:#526379}
     #generate .pg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-    #generate .pg-fields{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:10px;margin:16px 0 10px}
+    #generate .pg-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 10px}
     #generate label{display:block;min-width:0;font-size:13px;font-weight:600;color:#526379}
     #generate :is(button,select,input:not([type=range],[type=checkbox])){font:inherit;min-width:0;min-height:40px;background:white;border:1px solid #c7d3e4;color:#203c67;border-radius:9px;cursor:pointer;padding:7px 10px}
     #generate :is(select,input[type=date]){display:block;width:100%;margin-top:4px;font-size:15px}
@@ -37,7 +37,6 @@ function mountPricePath(engine,history,tests){
     #generate [hidden]{display:none!important}
     @media(max-width:620px){
       #generate .pg-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px}
-      #generate .pg-fields label:last-child{grid-column:1/-1}
       #generate :is(button,select,input[type=date]){font-size:13px;padding:6px}
       #generate .pg-keys{gap:5px 10px;font-size:12px}
       #pg-sources{font-size:12px}
@@ -48,6 +47,7 @@ function mountPricePath(engine,history,tests){
   <div class="pg-fields">
     <label>시장·종목<select id="pg-code"></select></label>
     <label>계산 기준일<input type="date" id="pg-date"></label>
+    <label>생성 방식<select id="pg-method"><option value="standard">전체 · 유사도 가중</option><option value="speed">5개 해 · 흐름 맞춤</option><option value="turn">5개 해 · 고저점 맞춤</option></select></label>
     <label>표시 기간<select id="pg-span"><option value="183">앞으로 6개월</option><option value="365">앞으로 1년</option><option value="full" selected>다다음 해 말까지</option></select></label>
   </div>
   <div class="pg-row">
@@ -58,22 +58,23 @@ function mountPricePath(engine,history,tests){
   </div>
   <p id="pg-error" role="alert" hidden></p>
   <div id="pg-body">
-    <div class="pg-keys pg-row"><span>유사도 가중</span><span>동일 비중</span><span>실제 종가</span>
+    <div class="pg-keys pg-row"><span id="pg-main">유사도 가중</span><span id="pg-base">동일 비중</span><span>실제 종가</span>
       <label><input type="checkbox" id="pg-band"> 과거 중간 50%</label>
       <label><input type="checkbox" id="pg-show"> 이후 실제값</label>
     </div>
     <div id="pg-graph" role="img" aria-label="기준일 전후 실제 종가와 두 예상 경로"></div>
     <input id="pg-time" type="range" aria-label="경로 날짜 선택" min="0" step="1">
     <output id="pg-values" for="pg-time"></output>
-    <p id="pg-turn-note">가중선에서 앞뒤 21일 기준으로 굴곡이 뚜렷한 날</p>
-    <div id="pg-turns" class="pg-row" style="margin:10px 0" aria-label="표시 기간의 가중 경로에서 저점과 고점 찾기"></div>
+    <p id="pg-turn-note">파란 선에서 앞뒤 21일 기준으로 굴곡이 뚜렷한 날</p>
+    <div id="pg-turns" class="pg-row" style="margin:10px 0" aria-label="표시 기간의 파란 선에서 저점과 고점 찾기"></div>
     <p id="pg-window"></p>
     <p id="pg-fit"></p>
     <details><summary>참조 연도와 계산 기준</summary>
       <p id="pg-info"></p>
-      <p>과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
-      <p>가중 경로에서 앞뒤 21일 안의 고점과 저점 중 양쪽 변화 폭이 가장 큰 지점을 표시합니다. 이 날짜는 곡선의 굴곡을 확인하기 위한 것이며 실제 매매 신호로 검증되지 않았습니다.</p>
-      <p>아래는 시작일과 종료일, 유사도 가중치입니다. 과거 중간 50%는 참조 경로들의 25~75백분위입니다. 경로 간 기간이 겹치며 실제 미래가 이 안에 들 확률을 뜻하지 않습니다.</p>
+      <p id="pg-clock" hidden>직전 52주 종가 흐름이 닮은 과거 5개 해를 골라 각각 20%씩 반영합니다. 파란 선은 시작일을 최대 14일 옮기고 속도를 95~105%로 바꿔 주간 로그 종가의 상관이 가장 높거나 고점·저점 시기가 가장 가까운 조합을 씁니다. 주황 선은 같은 해의 원래 경로입니다. 두 선 모두 후행 7일 평균 로그 종가를 씁니다.</p>
+      <p id="pg-standard">과거 같은 월일에서 시작하는 경로를 모읍니다. 각 경로의 직전 52주 흐름이 기준일과 비슷하면 비중을 높입니다. 동일 비중은 같은 경로를 똑같이 반영합니다. 두 선 모두 후행 7일 평균 로그 종가를 사용합니다.</p>
+      <p>파란 선에서 앞뒤 21일 안의 고점과 저점 중 양쪽 변화 폭이 가장 큰 지점을 표시합니다. 이 날짜는 곡선의 굴곡을 확인하기 위한 것이며 실제 매매 신호로 검증되지 않았습니다.</p>
+      <p>아래는 참조 기간과 가중치 또는 시작일 이동과 속도입니다. 과거 중간 50%는 참조 경로들의 25~75백분위입니다. 경로 간 기간이 겹치며 실제 미래가 이 안에 들 확률을 뜻하지 않습니다.</p>
       <div id="pg-sources"></div>
       <p>과거 날짜를 선택하면 이후 실제값을 별도로 켤 수 있습니다. 기준일 이전의 실제 종가는 기준일 종가를 100으로 맞췄습니다. 휴장일은 직전 종가로 표시합니다.</p>
     </details>
@@ -95,7 +96,7 @@ function mountPricePath(engine,history,tests){
     const i=+slider.value,p=result.points[i],v=visible[i];
     const x=px(i);
     guide.setAttribute('transform','translate('+x+',0)');
-    const label=[p.date,'유사도 가중 '+fmt(p.value),'동일 비중 '+fmt(p.equal)];
+    const label=[p.date,el('main').textContent+' '+fmt(p.value),el('base').textContent+' '+fmt(p.equal)];
     if(el('band').checked)label.push('중간 50% '+fmt(p.low)+'~'+fmt(p.high));
     if(v!=null)label.push('실제 '+fmt(v));
     el('values').textContent=label.join(' · ');
@@ -171,7 +172,12 @@ function mountPricePath(engine,history,tests){
   function calculate(){
     result=null;guide=null;el('error').hidden=true;
     try{
-      result=engine.generate(rows,date.value);
+      const mode=el('method').value,clock=mode!=='standard';
+      result=clock?engine.timing(rows,date.value,mode):engine.generate(rows,date.value);
+      el('clock').hidden=!clock;
+      el('standard').hidden=clock;
+      el('main').textContent=clock?(mode==='turn'?'고저점 맞춤':'흐름 맞춤'):'유사도 가중';
+      el('base').textContent=clock?'같은 5개 해 미조정':'동일 비중';
       el('title').textContent=name+' 예상선';
       el('body').hidden=false;
       el('show').checked=false;
@@ -181,12 +187,12 @@ function mountPricePath(engine,history,tests){
       const back=tests[code.value];
       const finished=back?.origins.filter(a=>day(a[0]+'-12-11')+364<=day(result.date))||[];
       const hit=[1,2,3].map(i=>finished.reduce((n,a)=>n+a[i],0));
-      el('fit').textContent=finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
+      el('fit').textContent=clock?'시간축 실험선입니다. 공개된 두 그림에서 모두 개선되지는 않았습니다. 실제 가격 방향에 대한 예측력은 검증하지 않았습니다.':finished.length?'과거 28일 방향 비교 · '+finished[0][0]+'~'+finished.at(-1)[0]+'년 12월 기준, '+finished.length*13+'구간 중 유사도 가중 '+hit[0]+'회, 동일 비중 '+hit[1]+'회, 항상 상승 '+hit[2]+'회 일치했습니다. 이 집계는 생성에 쓰지 않습니다.':back?'이 기준일까지 완료된 과거 방향 검증이 없습니다.':'개인 CSV를 사용 중입니다. 이 자료에 대한 과거 방향 검증은 제공하지 않습니다.';
       el('info').textContent=result.date+' 기준으로 '+result.points.at(-1).date+'까지 계산했습니다. CSV에는 전체 기간이 들어갑니다.';
       el('sources').replaceChildren(...result.inputs.map(a=>{
         const row=document.createElement('div'),w=document.createElement('span');
         row.textContent=a.start+' ~ '+a.end;
-        w.textContent=(100*a.weight).toFixed(2)+'%';row.append(w);return row;
+        w.textContent=clock?(a.offset>0?'+':'')+a.offset+'일 · '+a.speed+'%':(100*a.weight).toFixed(2)+'%';row.append(w);return row;
       }));
       draw();
     }catch(e){
@@ -221,14 +227,20 @@ function mountPricePath(engine,history,tests){
   };
   el('import').onclick=()=>el('file').click();
   el('last').onclick=()=>select(true);
+  panel.addEventListener('replayTiming',e=>{
+    el('method').value=e.detail.mode;
+    code.value='DJI';span.value='full';date.value=e.detail.cut;select();
+  });
   panel.addEventListener('replayDow',e=>{
+    el('method').value='standard';
     code.value='DJI';span.value='full';date.value=e.detail;select();
   });
   el('winter').onclick=()=>{
+    el('method').value='standard';
     code.value='KOSPI';span.value='183';date.value='2026-10-30';select();
     slider.value=day('2027-02-15')-day(result.date);move();
   };
-  el('export').onclick=()=>save(engine.exportCSV(result),'text/csv;charset=utf-8',code.value+'-'+result.date+'.csv');
+  el('export').onclick=()=>save(engine.exportCSV(result),'text/csv;charset=utf-8',code.value+'-'+result.date+(result.mode?'-'+result.mode:'')+'.csv');
   el('offline').onclick=()=>{
     const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칩노트 예상선</title><body style="font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 12px"><main id="generate"></main><script>'+
       makePricePath.toString()+'\n'+mountPricePath.toString()+'\nmountPricePath(makePricePath(),'+JSON.stringify(history)+','+JSON.stringify(tests)+');<\/script></body></html>';
@@ -238,7 +250,7 @@ function mountPricePath(engine,history,tests){
     const x=e.clientX-graph.getBoundingClientRect().left;
     slider.value=Math.round((x-px(0))/(px(1)-px(0)));move();
   };
-  code.onchange=()=>select();date.onchange=calculate;
+  code.onchange=()=>select();date.onchange=el('method').onchange=calculate;
   span.onchange=el('band').onchange=el('show').onchange=draw;
   slider.oninput=move;
   select(true);

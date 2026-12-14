@@ -106,10 +106,70 @@ function makePricePath(){
     }
     return {date,through:iso(last),points,inputs:inputs.map(({path,...a})=>a).sort((a,b)=>b.weight-a.weight)};
   }
-  function exportCSV(output){
-    return 'date,weighted,equal,p25,p75\n'+output.points.map(p=>[p.date,...[p.value,p.equal,p.low,p.high].map(v=>v.toFixed(6))].join(',')).join('\n')+'\n';
+  // Freeze the same five years before trying any changes to their clocks.
+  function timing(rows,date,mode='speed',audit=false){
+    if(!['plain','speed','turn'].includes(mode))throw Error('시간축 방식을 확인하세요.');
+    const cut=day(date),{first,last,read}=history(rows,cut);
+    const length=Date.UTC(Number(date.slice(0,4))+2,11,31)/unit-cut+1;
+    const weekly=fn=>Array.from({length:53},(_,i)=>fn((i-52)*7));
+    const current=weekly(d=>read(cut+d));
+    if(!current.every(Number.isFinite))throw Error('기준일 이전 52주 종가가 부족합니다.');
+    const extremes=a=>[a.indexOf(Math.max(...a)),a.indexOf(Math.min(...a))];
+    const [high,low]=extremes(current);
+    const library=[];
+    const scale=(d,s)=>Math.floor((d*s+50)/100);
+    const from=scale(-364,105)-14,to=scale(length-1,105)+14;
+    for(let lag=1;shift(cut,-lag)-364>=first;lag++){
+      const base=shift(cut,-lag);
+      if(base+to>cut)continue;
+      const prices=Array.from({length:to-from+1},(_,i)=>read(base+from+i));
+      if(!prices.every(Number.isFinite))continue;
+      const variants=[];
+      for(const offset of [0,-7,7,-14,14])for(const speed of [100,95,105]){
+        const at=d=>prices[offset+scale(d,speed)-from];
+        const f=weekly(at),[hi,lo]=extremes(f);
+        variants.push({offset,speed,r:similarity(current,f),dist:Math.abs(high-hi)+Math.abs(low-lo),
+          start:iso(base+offset),end:iso(base+offset+scale(length-1,speed)),
+          build(){
+            let sum=0,initial;
+            for(let d=-6;d<0;d++)sum+=at(d);
+            return Array.from({length},(_,d)=>{
+              sum+=at(d);
+              if(d===0)initial=sum;
+              const v=(sum-initial)/7;
+              sum-=at(d-6);
+              return v;
+            });
+          }});
+      }
+      const order=variants.map((_,i)=>i);
+      const best=(i,j)=>variants[j].r-variants[i].r;
+      const picks={plain:0,speed:order.sort(best)[0],turn:order.sort((i,j)=>variants[i].dist-variants[j].dist||best(i,j))[0]};
+      library.push({origin:iso(base),variants,picks});
+    }
+    if(library.length<5)throw Error('시간축 비교에 필요한 완결된 과거 경로가 5개 미만입니다.');
+    library.sort((a,b)=>b.variants[0].r-a.variants[0].r);
+    const chosen=library.slice(0,5);
+    for(const [rank,a] of library.entries()){
+      if(!audit&&rank>=5)break;
+      const ids=audit?(rank<5?a.variants.keys():new Set(Object.values(a.picks))):new Set([0,a.picks[mode]]);
+      for(const i of ids)a.variants[i].path=a.variants[i].build();
+    }
+    const selected=chosen.map(a=>a.variants[a.picks[mode]]);
+    const inputs=selected.map(({start,end,r,speed,offset},i)=>({start,end,r,speed,offset,weight:.2,origin:chosen[i].origin}));
+    const index=x=>100*Math.exp(x);
+    const points=Array.from({length},(_,d)=>{
+      const paths=selected.map(v=>v.path[d]).sort((a,b)=>a-b);
+      return {date:iso(cut+d),value:index(mean(paths)),equal:index(mean(chosen.map(a=>a.variants[0].path[d]))),
+        low:index(paths[1]),high:index(paths[3])};
+    });
+    return {date,through:iso(last),points,inputs,mode,...(audit?{library}:{})};
   }
-  return {day,iso,shift,asof,unpack,csv,generate,exportCSV};
+  function exportCSV(output){
+    const header=output.mode?'date,aligned,unadjusted,p25,p75':'date,weighted,equal,p25,p75';
+    return header+'\n'+output.points.map(p=>[p.date,...[p.value,p.equal,p.low,p.high].map(v=>v.toFixed(6))].join(',')).join('\n')+'\n';
+  }
+  return {day,iso,shift,asof,unpack,csv,generate,timing,exportCSV};
 }
 const PricePath=makePricePath();
 if(typeof module!=='undefined')module.exports=PricePath;

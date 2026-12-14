@@ -13,9 +13,9 @@ export function load(code){
   if(!Object.hasOwn(data,code))throw Error('종목 코드 또는 CSV 경로가 필요합니다. '+Object.keys(data).join(', '));
   return engine.unpack(data[code]);
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [, ,code='KOSPI',asof,mode]=process.argv;
   const rows=load(code);
-  const path=engine.generate(rows,asof||engine.iso(rows.at(-1)[0]));
+  const path=['speed','turn','plain'].includes(mode)?engine.timing(rows,asof,mode):engine.generate(rows,asof||engine.iso(rows.at(-1)[0]));
   process.stdout.write(mode==='--json'?JSON.stringify(path)+'\n':engine.exportCSV(path));
 }
