@@ -42,6 +42,7 @@
 <script defer src="capital.js"></script>
 <link rel="stylesheet" href="trace.css">
 <script defer src="trace-data.js"></script>
+<script defer src="analog-data.js"></script>
 <script defer src="trace.js"></script>
 <link rel="stylesheet" href="capital.css">
 <link rel="stylesheet" href="entry.css">
@@ -120,16 +121,19 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title">래리 윌리엄스의 자연주기선 복원</h2>
+    <h2 id="tr-title"><span id="analog">래리 윌리엄스의 자연주기선 복원</span></h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
   <div class="tr-controls">
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
-    <label>그리는 방식<select id="tr-fit"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></select></label>
+    <label>그리는 방식<select id="tr-fit">
+      <optgroup label="공개 그림에서 복원"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
+      <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
+    </select></label>
     <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
   </div>
-  <div class="tr-key"><span>파란 선의 중앙값</span><span>선택한 복원선</span></div>
+  <div class="tr-key"><span>파란 선의 중앙값</span><span id="tr-legend">선택한 복원선</span></div>
   <div id="tr-chart" role="img" aria-label="자연주기선 측정값과 선택한 복원선의 겹침"></div>
   <div class="tr-scrub">
     <button id="tr-prev" type="button" aria-label="이전 칸">‹</button>
@@ -140,8 +144,15 @@
   <div class="tr-jump" aria-label="계단식 복원선의 양 끝값 확대">
     <button type="button" id="tr-low"></button>
     <button type="button" id="tr-high"></button>
+    <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-analog" hidden>
+    <p id="tr-years"></p>
+    <p id="tr-check"></p>
+    <p>변곡점 비교는 두 선을 252칸으로 맞춘 뒤 같은 종류의 고점·저점을 앞뒤 5칸까지 짝지었습니다. 세로 배율은 2023년에 정한 값을 유지했습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/analog.md">가격으로 그린 선과 원본의 차이 ↗</a>
+  </div>
   <details><summary>어디까지 복원했나요?</summary>
     <p>공개된 그림의 파란 선을 읽어 높이와 꺾이는 위치를 추정했습니다. 0은 첫 복원점이고 세로 한 눈금은 그림에서 반복되는 계단 하나입니다. 가로 한 칸은 그림의 봉 간격으로 추정한 값입니다.</p>
     <p>오차는 짝수 열로 선을 맞춘 뒤 홀수 열에서 따로 쟀습니다. 화면에는 전체 열로 다시 맞춘 선을 표시합니다. 작은 오차는 그림이 비슷하다는 뜻입니다. 이 그림을 만드는 가격 입력과 계산식, 코스피 인터뷰에서 사용한 설정은 확인되지 않았습니다.</p>
