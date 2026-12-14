@@ -27,12 +27,41 @@
     const j=Math.min(Math.floor(t),v.length-2);
     return v[j]+(v[j+1]-v[j])*(t-j);
   };
+  function reconstruct(example,k){
+    let sum=example.q;
+    const path=[0],latent=[(sum+.5)/k-.5];
+    for(let j=k;j<=example.x.length;j++){
+      sum+=example.x.slice(j-k,j).reduce((a,b)=>a+b,0);
+      path.push(Math.floor(sum/k));
+      latent.push((sum+.5)/k-.5);
+    }
+    return {...example,k,path,latent};
+  }
+  function showVotes(vote,inverse,i,axis,d){
+    el('switch').textContent=vote?'그림에서 역산한 선 보기':'종가만으로 만든 선 보기';
+    if(vote){
+      el('error').textContent=axis.cut+' 기준으로 직전 52주가 닮은 해를 골라 그 이듬해 '+vote.years.length+'개 경로의 등락을 합쳤습니다. 5일 후행평균을 누적해 반올림했습니다.';
+      el('result').textContent='변곡점 '+vote.hits+'/'+vote.count+' 일치 · 5칸 변화 상관 '+fixed(vote.five)+' · 최대 차이 '+vote.peak+'눈금';
+      el('input').textContent='사용한 해는 '+vote.years.join(', ')+'년입니다. 복원 높이와 같은 지점은 '+d.values.length+'개 중 '+vote.equal+'개입니다.';
+      return;
+    }
+    const {k,x,limit,latent,path}=inverse;
+    el('error').textContent='그림 전체를 보고 입력을 역산한 예시입니다. 미리 예측한 결과가 아닙니다.';
+    el('result').textContent=k+'칸 평균 · 복원 높이 '+d.values.length+'개 모두 일치 · 필요한 최소 입력 범위 ±'+limit+'표';
+    const recent=i?x.slice(i-1,i+k-1):[];
+    const change=i?'최근 '+k+'칸의 입력 ['+recent.join(', ')+']의 평균 '+fixed(recent.reduce((a,b)=>a+b)/k)+'을 직전 값에 더했습니다. ':'초기 높이를 조정했습니다. ';
+    el('input').textContent=change+'반올림 전 '+fixed(latent[i])+' → 표시 '+path[i]+'눈금. 한 표가 한 눈금이고 매 칸마다 정수 입력을 자유롭게 고른다는 가정입니다.';
+  }
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
     const axis=axisData.find(r=>r.year===d.year);
     const aligned=({axisW:axis.cases.value,axisE:axis.cases.equal})[fit.value];
+    const record=roundingData.find(r=>r.year===d.year);
+    const vote=record.paths[fit.value],k=Number(fit.value.slice(5));
+    const inverse=fit.value.startsWith('round')?reconstruct(record.examples[k],k):null;
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
+    const generated=vote||aligned||price;
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
     const trial=fit.value==='mix'?m.fit:fit.value==='partial'?m.prefix:t[fit.value]?.free;
     el('source').textContent=(d.year===2026?'윌리엄스가 공개한 다우 비교 그림':'방송 캡처에서 다우로 추정한 그림')+
@@ -41,7 +70,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=inverse?.path??vote?.path??aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -91,15 +120,19 @@
     const raw=d.centers[col];
     const alt=axis.uncertain!=null&&i>=axis.uncertain?' 또는 '+axis.alternative[i-axis.uncertain]:'';
     const time='추정 '+axis.dates[i]+alt;
-    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(price||aligned?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
+    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(generated?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
-    el('legend').textContent=trial?'원본에 맞춘 가격선':price||aligned?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').textContent=price||aligned?'그림에서 복원':'과거 가격에서 생성';
+    el('legend').textContent=inverse?'역산 후 반올림':trial?'원본에 맞춘 가격선':generated?'가격으로 생성한 선':'선택한 복원선';
+    el('toggle').hidden=!!(inverse||vote);
+    el('toggle').textContent=generated?'그림에서 복원':'과거 가격에서 생성';
+    el('round').hidden=!(inverse||vote);
     el('axis').hidden=!aligned;
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(aligned){
+    if(inverse||vote){
+      showVotes(vote,inverse,i,axis,d);
+    }else if(aligned){
       const {before,after,tail}=aligned;
       const grid=axis.grid.find(g=>g.mode===axis.mode);
       el('error').textContent=axis.cut+'까지의 다우 종가로 만든 선입니다. 가격 계산에는 공개 그림을 쓰지 않았습니다.';
@@ -143,6 +176,7 @@
   el('prev').onclick=()=>{at.stepDown();draw()};
   el('next').onclick=()=>{at.stepUp();draw()};
   el('toggle').onclick=()=>{fit.value=el('analog').hidden&&el('axis').hidden?'axisE':'step';draw()};
+  el('switch').onclick=()=>{fit.value=fit.value.startsWith('round')?'five':'round5';draw()};
   el('replay').onclick=()=>{
     const cut=(traceData[year.value].year-1)+'-12-11';
     document.getElementById('generate').dispatchEvent(new CustomEvent('replayDow',{detail:cut}));
@@ -154,7 +188,8 @@
     draw();
   };
   function followLink(){
-    if(location.hash==='#axis')fit.value='axisE';
+    if(location.hash==='#rounding')fit.value='round5';
+    else if(location.hash==='#axis')fit.value='axisE';
     else if(location.hash==='#mixture')fit.value='mix';
     else if(location.hash==='#analog')fit.value='main';
     else if(location.hash==='#trace')fit.value='step';
@@ -163,7 +198,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(['#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  if(['#rounding','#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
   else select();
   new ResizeObserver(draw).observe(chart);
 })();

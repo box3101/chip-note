@@ -6,6 +6,7 @@
 
 ## 화면과 분석
 
+- [계단 높이의 역산과 종가 생성 비교](https://box3101.github.io/chip-note/#rounding)에서 반올림 직전의 계산값을 살펴보고 과거 연도의 실제 등락으로 만든 선으로 전환할 수 있습니다. [정수 입력의 최소 범위](method/rounding.md)를 함께 확인하세요.
 - [윌리엄스 공개선과 날짜별 비교](https://box3101.github.io/chip-note/#axis)에서 과거 종가로 생성한 다우 예상선을 두 그림의 월 눈금에 맞춰 대조합니다. [시간축 검증](method/axis.md)에 거래일과 평일을 구분한 근거를 정리했습니다.
 - [종가만으로 예상선 만들기](https://box3101.github.io/chip-note/#generate)에서 아홉 시장 또는 개인 CSV로 기준일 이후 경로를 계산하고 오프라인 HTML로 저장할 수 있습니다. [산식과 과거 검증](method/standalone.md)에 윌리엄스 공개선과 달라지는 구간을 정리했습니다.
 - [다우 과거 연도 합성과 가림 검사](https://box3101.github.io/chip-note/#mixture)에서 윌리엄스의 공개선 전체를 보고 맞춘 결과와 앞 절반만 사용한 결과를 번갈아 볼 수 있습니다. [세 해 전수 탐색과 오차 하한](method/triples.md)에 연도 수를 풀었을 때의 한계도 정리했습니다.

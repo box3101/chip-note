@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="trace.css">
 <script defer src="trace-data.js"></script>
 <script defer src="axis-data.js"></script>
+<script defer src="rounding-data.js"></script>
 <script defer src="analog-data.js"></script>
 <script defer src="triples-data.js"></script>
 <script defer src="mixture-data.js"></script>
@@ -132,7 +133,7 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="axis"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></span></h2>
+    <h2 id="tr-title"><span id="rounding"><span id="axis"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></span></span></h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
@@ -140,6 +141,7 @@
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
       <optgroup label="공개 그림에서 복원"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
+      <optgroup label="정수 눈금과 반올림"><option value="round5">그림에서 역산 · 5칸 평균</option><option value="round10">그림에서 역산 · 10칸 평균</option><option value="round20">그림에서 역산 · 20칸 평균</option><option value="five">종가로 생성 · 5개 연도</option><option value="ten">종가로 생성 · 10개 연도</option></optgroup>
       <optgroup label="종가 생성기를 공개 그림의 날짜에 대조"><option value="axisE">날짜 맞춤 · 동일 비중</option><option value="axisW">날짜 맞춤 · 유사도 가중</option></optgroup>
       <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
       <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
@@ -161,6 +163,13 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-round" hidden>
+    <strong id="tr-result"></strong>
+    <p id="tr-input"></p>
+    <div class="tr-jump"><button id="tr-switch" type="button">종가만으로 만든 선 보기</button></div>
+    <p>역산은 원본 높이를 보고 각 칸의 입력을 고릅니다. 종가 실험은 과거의 실제 등락으로 먼저 계산한 뒤 그림의 추정 날짜에 표시합니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/rounding.md">한 표의 크기와 반올림 검증 ↗</a>
+  </div>
   <div id="tr-axis" hidden>
     <strong id="tr-spacing"></strong>
     <p id="tr-compare"></p>
