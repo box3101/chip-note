@@ -36,6 +36,8 @@
 <script defer src="match.js"></script>
 <script defer src="oil-lead.js"></script>
 <script defer src="oil-flow.js"></script>
+<script defer src="conviction.js"></script>
+<link rel="stylesheet" href="conviction.css">
 <link rel="stylesheet" href="oil-lead.css">
 <script defer src="annual.js?v=4"></script>
 </head><body>
@@ -689,7 +691,29 @@
       <details><summary>추가 하락과 회복 기간</summary><div id="of-risk"></div></details>
       <details><summary>매년 다시 예측한 방향 적중 수</summary><p id="of-walk"></p></details>
       <p>기관과 WTI 저점이 겹친 하이닉스 6건은 모두 올랐습니다. 하지만 유가 조건으로 걸러진 4건에도 상승이 3건 있었습니다. 표본이 작고 같은 급락이 여러 종목에 겹칩니다.</p>
-      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#conviction">기관 매수 강도와 실적 ↓</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+    </div>
+  </section>
+  <section id="conviction" class="box macro" aria-labelledby="cv-heading">
+    <h2 id="cv-heading">기관이 더 많이 살수록 크게 올랐을까?</h2>
+    <p>2017년~2026년 8월 · 추가 191종목의 급락 1,712건 중 4주 뒤 기관이 순매수한 666건을 살폈습니다. 다음 거래일 시가부터 63번째 거래일 종가까지 20% 이상 오른 경우를 셉니다.</p>
+    <p id="cv-load" role="status">기관 수급과 실적을 불러오고 있습니다.</p>
+    <div id="cv-body" hidden>
+      <div class="cv-controls">
+        <label>비교 조건<select id="cv-key"></select></label>
+        <label>판단 시기<select id="cv-period"><option value="all">전체 기간</option><option value="early">2017~2021</option><option value="late">2022년 이후</option></select></label>
+        <label>WTI 저점<select id="cv-oil"><option value="all">전체</option><option value="yes">확인</option><option value="no">미확인</option></select></label>
+      </div>
+      <p id="cv-rule"></p>
+      <div id="cv-table" aria-live="polite"></div>
+      <p id="cv-sample"></p>
+      <details><summary>평균 수익률과 하락·회복 위험</summary><div id="cv-risk"></div></details>
+      <details><summary>전체 기간의 같은 날 비교와 연도별 예측 오차</summary><p id="cv-walk"></p></details>
+      <h3>조건을 충족한 사례</h3>
+      <label>판단일과 63일 수익률 · 손실이 큰 순서<select id="cv-case"></select></label>
+      <div id="cv-detail" aria-live="polite"></div>
+      <p>공시 이력과 종목 선정에 한계가 있습니다. 기관 매수의 지속·가속만으로 큰 상승을 선별하지 못했습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/conviction.md">11개 조건 검증과 실패 사례 ↗</a><a href="#oil-flow">WTI 저점 판정법 ↑</a></div>
     </div>
   </section>
   <section aria-labelledby="macro-h" class="box macro">
