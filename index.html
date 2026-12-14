@@ -27,6 +27,7 @@
 <script defer src="money-data.js"></script><script defer src="money.js"></script>
 <script defer src="four.js"></script>
 <script defer src="memory-data.js"></script><script defer src="memory.js"></script>
+<script defer src="absorb-study.js"></script><script defer src="absorb.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -96,6 +97,36 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="absorb" class="paper research-panel">
+  <summary>급락 직후 매집 신호 · 10일을 기다릴까?</summary>
+  <div class="fc-top"><h2>첫 8거래일의 기관 매수</h2>
+    <div class="fc-tools">
+      <select id="ab-stock" aria-label="매집 연구 종목">
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="other">기존 6종목</option><option value="extra">추가 191종목</option>
+      </select>
+      <select id="ab-rule" aria-label="조기 매집 조건">
+        <option value="two">이틀 연속 순매수</option><option value="first">첫 누적 순매수</option>
+        <option value="turn">순매수 전환</option><option value="cross">외국인 매도 동반</option>
+        <option value="speed">매수 강도 증가</option><option value="absorb">거래량 급증과 회복</option>
+      </select>
+    </div>
+  </div>
+  <p id="ab-note" role="status"></p>
+  <div class="fc-top"><label for="ab-event">급락일별 수급 다시 보기</label>
+    <div class="fc-tools"><select id="ab-company" aria-label="사례 차트 종목" hidden></select><select id="ab-event"></select></div>
+  </div>
+  <div id="ab-legend"><span>종가 등락률</span><span>기관 누적</span><span>외국인 누적</span></div>
+  <div id="ab-chart" role="img" aria-label="급락일 이후 종가 변화와 기관 및 외국인 누적 순매매"></div>
+  <input type="range" id="ab-day" min="1" max="11" value="11" aria-label="급락 후 판단 거래일">
+  <output id="ab-label" for="ab-day"></output>
+  <p id="ab-case"></p>
+  <h2>조기 진입과 10일 대기 비교</h2>
+  <p id="ab-paired"></p>
+  <div id="ab-table"></div>
+  <p id="ab-result"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/absorb.md">조건·실패 사례·검증 기록 ↗</a><a href="#memory">10일 수급과 업황 ↓</a></div>
+</details>
 <details id="memory" class="paper research-panel">
   <summary>반도체 급락과 매집 · 첫 10일에 알 수 있었던 것</summary>
   <div class="fc-top"><h2>기관 매수를 얼마나 기다려야 했을까?</h2>
