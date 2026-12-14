@@ -29,6 +29,8 @@
   };
   function draw(){
     const d=traceData[year.value],n=d.values.length-1,i=+at.value;
+    const axis=axisData.find(r=>r.year===d.year);
+    const aligned=({axisW:axis.cases.value,axisE:axis.cases.equal})[fit.value];
     const test=analogData.cases.find(c=>c.year===d.year);
     const price=['main','every','decade'].includes(fit.value)?test[fit.value]:null;
     const t=tripleData.find(c=>c.year===d.year),m=mixData.find(c=>c.year===d.year);
@@ -39,7 +41,7 @@
     const dx=(d.end-d.start)/n;
     const size=[n,40,12][zoom.value],lo=Math.max(0,Math.min(n-size,i-size/2)),hi=lo+size;
     const height=v=>(d.zero-v)/d.pitch;
-    const line=trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
+    const line=aligned?.after.path??trial?.path??price?.path??(fit.value==='step'?d.values:d[fit.value].map(height));
     const pos=j=>j*n/(line.length-1);
     const valueAt=j=>interpolate(line,j*(line.length-1)/n);
     const pts=[[lo,valueAt(lo)]];
@@ -87,14 +89,24 @@
     chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'</svg>';
     const col=Math.max(0,Math.min(d.centers.length-1,Math.round(d.start+i*dx)-d.left));
     const raw=d.centers[col];
-    el('value').textContent=i+'칸 · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(price?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
+    const alt=axis.uncertain!=null&&i>=axis.uncertain?' 또는 '+axis.alternative[i-axis.uncertain]:'';
+    const time='추정 '+axis.dates[i]+alt;
+    el('value').textContent=i+'칸 · '+time+' · 인접 열 측정값 '+(raw===null?'가려짐':fixed(height(raw)))+' · '+(price||aligned?'생성값 ':'복원값 ')+fixed(valueAt(i))+' 눈금';
     at.setAttribute('aria-valuetext',el('value').textContent);
-    el('legend').textContent=trial?'원본에 맞춘 가격선':price?'가격으로 생성한 선':'선택한 복원선';
-    el('toggle').textContent=price?'그림에서 복원':'과거 가격에서 생성';
+    el('legend').textContent=trial?'원본에 맞춘 가격선':price||aligned?'가격으로 생성한 선':'선택한 복원선';
+    el('toggle').textContent=price||aligned?'그림에서 복원':'과거 가격에서 생성';
+    el('axis').hidden=!aligned;
     el('analog').hidden=!price;
     el('limits').hidden=!trial;
     el('half').hidden=!trial;
-    if(trial){
+    if(aligned){
+      const {before,after,tail}=aligned;
+      const grid=axis.grid.find(g=>g.mode===axis.mode);
+      el('error').textContent=axis.cut+'까지의 다우 종가로 만든 선입니다. 가격 계산에는 공개 그림을 쓰지 않았습니다.';
+      el('spacing').textContent=(axis.mode==='sessions'?'뉴욕증시 거래일':'휴장일을 포함한 월~금')+' 간격 · 2~12월 눈금 오차 '+fixed(grid.rmse)+'픽셀';
+      el('compare').textContent='연초와 연말에 맞췄을 때와 날짜별로 맞췄을 때의 5칸 변화 상관은 '+fixed(before.five)+' → '+fixed(after.five)+', 변곡점 일치는 '+before.hits+'/'+before.count+' → '+after.hits+'/'+after.count+'입니다. 두 선을 252칸으로 나눈 뒤 같은 종류의 고점·저점을 앞뒤 5칸까지 짝지었습니다.';
+      el('range').textContent=tail?'12월 말부터는 한 칸 차이가 남습니다. 그래프는 거래일로 연장했습니다. 12월부터 평일로 연장하면 상관은 '+fixed(tail.five)+', 변곡점 일치는 '+tail.hits+'/'+tail.count+'입니다.':'방송 캡처에 종목명은 없습니다. 검은 가격 막대와 대조해 다우로 추정했습니다.';
+    }else if(trial){
       showLimit(t,m,trial);
     }else if(price){
       const years=price.years;
@@ -130,14 +142,20 @@
   fit.onchange=zoom.onchange=at.oninput=draw;
   el('prev').onclick=()=>{at.stepDown();draw()};
   el('next').onclick=()=>{at.stepUp();draw()};
-  el('toggle').onclick=()=>{fit.value=el('analog').hidden?'main':'step';draw()};
+  el('toggle').onclick=()=>{fit.value=el('analog').hidden&&el('axis').hidden?'axisE':'step';draw()};
+  el('replay').onclick=()=>{
+    const cut=(traceData[year.value].year-1)+'-12-11';
+    document.getElementById('generate').dispatchEvent(new CustomEvent('replayDow',{detail:cut}));
+    location.hash='generate';
+  };
   el('half').onclick=()=>{
     fit.value=({mix:'partial',partial:'mix',whole:'prefix',prefix:'whole'})[fit.value];
     zoom.value='0';
     draw();
   };
   function followLink(){
-    if(location.hash==='#mixture')fit.value='mix';
+    if(location.hash==='#axis')fit.value='axisE';
+    else if(location.hash==='#mixture')fit.value='mix';
     else if(location.hash==='#analog')fit.value='main';
     else if(location.hash==='#trace')fit.value='step';
     else return;
@@ -145,8 +163,7 @@
     select();
   }
   window.addEventListener('hashchange',followLink);
-  if(location.hash==='#mixture')fit.value='mix';
-  else if(location.hash==='#analog')fit.value='main';
-  select();
+  if(['#axis','#mixture','#analog','#trace'].includes(location.hash))followLink();
+  else select();
   new ResizeObserver(draw).observe(chart);
 })();

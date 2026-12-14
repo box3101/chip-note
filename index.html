@@ -42,6 +42,7 @@
 <script defer src="capital.js"></script>
 <link rel="stylesheet" href="trace.css">
 <script defer src="trace-data.js"></script>
+<script defer src="axis-data.js"></script>
 <script defer src="analog-data.js"></script>
 <script defer src="triples-data.js"></script>
 <script defer src="mixture-data.js"></script>
@@ -74,7 +75,7 @@
 
 <div class="fc-top">
   <h1>시장 예상 차트</h1>
-  <a class="tr-link" href="#trace">윌리엄스 원본과 복원선 비교 ↓</a>
+  <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
 </div>
 <article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
 <script src="path-engine.js"></script>
@@ -131,7 +132,7 @@
 <div id="fc-state"></div>
 <article id="trace" class="paper" aria-labelledby="tr-title">
   <div class="fc-top">
-    <h2 id="tr-title"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></h2>
+    <h2 id="tr-title"><span id="axis"><span id="analog"><span id="mixture">래리 윌리엄스의 자연주기선 복원</span></span></span></h2>
     <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
   </div>
   <p id="tr-source"></p>
@@ -139,6 +140,7 @@
     <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
     <label>그리는 방식<select id="tr-fit">
       <optgroup label="공개 그림에서 복원"><option value="step">한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
+      <optgroup label="종가 생성기를 공개 그림의 날짜에 대조"><option value="axisE">날짜 맞춤 · 동일 비중</option><option value="axisW">날짜 맞춤 · 유사도 가중</option></optgroup>
       <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
       <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
     </select></label>
@@ -159,6 +161,14 @@
     <button type="button" id="tr-toggle">과거 가격에서 생성</button>
   </div>
   <p id="tr-error"></p>
+  <div id="tr-axis" hidden>
+    <strong id="tr-spacing"></strong>
+    <p id="tr-compare"></p>
+    <p id="tr-range"></p>
+    <div class="tr-jump"><button id="tr-replay" type="button">원본 없이 다시 계산</button></div>
+    <p>공개 그림의 날짜를 추정해 이미 만든 선과 대조했습니다. 첫 점을 0으로 맞추고 로그 변화 0.01을 한 눈금으로 놓았습니다. 이 배율은 칩노트의 가정입니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/axis.md">월 눈금과 검은 가격 막대 대조 결과 ↗</a>
+  </div>
   <div id="tr-limits" hidden>
     <strong id="tr-limit-title"></strong>
     <p id="tr-limit-rule"></p>

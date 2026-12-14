@@ -221,6 +221,9 @@ function mountPricePath(engine,history,tests){
   };
   el('import').onclick=()=>el('file').click();
   el('last').onclick=()=>select(true);
+  panel.addEventListener('replayDow',e=>{
+    code.value='DJI';span.value='full';date.value=e.detail;select();
+  });
   el('winter').onclick=()=>{
     code.value='KOSPI';span.value='183';date.value='2026-10-30';select();
     slider.value=day('2027-02-15')-day(result.date);move();
