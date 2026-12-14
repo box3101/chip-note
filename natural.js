@@ -6,6 +6,11 @@
   const demo={main:'182일 EMA · 고정',second:'126일 EMA · 대조',bridge:'로그 추세 제거',
     price:'연초 대비 종가',past:'182일 EMA · 2009년 제외'};
   const periods={all:'전체 기간',ten:'최근 10년',digit:'끝자리 일치'};
+  const driftRules={trend:'최근 55년 연간선 + 추세',base:'최근 55년 연간선',line:'추세 직선만',
+    fitted:'원본 맞춤 · 배율과 추세',height:'원본 맞춤 · 높이 반올림',step:'원본 맞춤 · 변화 반올림'};
+  const switches=[...el('switch').querySelectorAll('button')];
+  const units=el('units').textContent;
+  let difference=false;
   function options(id,values){
     el(id).replaceChildren(...Object.entries(values).map(([k,v])=>new Option(v,k)));
   }
@@ -35,12 +40,34 @@
       text:'date,oscillator,relative_height\n'+labels.map((d,i)=>[d,out.path[i].toFixed(10),line[i].toFixed(5)].join(',')).join('\n')+'\n'};
     return {labels,line};
   }
+  function showDrift(row,key){
+    const data=driftData.find(a=>a.year===row.year),c=data.cases[key];
+    const after=['fitted','height','step'].includes(key);
+    el('summary').textContent='높이 상관 '+c.level.toFixed(3)+' · 5칸 변화 상관 '+(c.five===null?'계산 불가':c.five.toFixed(3));
+    el('model').textContent=after?'원본에 맞춘 선':'종가 계산선';
+    el('note').textContent=after?
+      '이미 본 원본 전체에 맞춘 실험입니다. '+(key==='fitted'?'주기선 배율과 기울기를 자유롭게 조정했습니다.'+(data.coef[2]<0?' 이 그림에서는 주기선 방향이 뒤집혔습니다.':''):
+        '12차까지의 배음과 추세를 조정해 '+(key==='height'?'높이를 반올림했습니다.':'한 칸 변화를 반올림해 누적했습니다.')):
+      data.start+'부터 '+data.end+'까지 종가로 계산했습니다. '+(c.five===null?'5칸마다 직선의 변화가 같아 상관을 정의할 수 없습니다.':
+        '추세는 55년간의 로그 종가 변화를 연 단위로 나눈 값입니다. 윌리엄스의 원래 공식은 미확인입니다.');
+    el('reversals').textContent=row.year+'년 복원선의 방향 전환은 '+data.main.turns[0]+'회입니다. 직선과 12차 연간파를 합치면 한 주기 안에 최대 24회입니다. 각 높이에 ±1눈금 오차를 허용하면 최소 '+data.main.turns[1]+'회로 줄어듭니다.';
+    el('limits').innerHTML=[4,12,24].map(k=>'<tr><th scope="row">'+k+'차</th>'+
+      ['height','step'].map(s=>'<td>'+data.main.tests['calendar-'+k+'-'+s].toFixed(3)+'</td>').join('')+'</tr>').join('');
+    const line=normalize(c.path),ref=normalize(row.ref);
+    if(!difference)return {labels:row.dates,line,ref};
+    const delta=a=>a.slice(5).map((v,i)=>v-a[i]);
+    const u=delta(line),v=delta(ref);
+    const limit=2*Math.ceil(Math.max(...u.map(Math.abs),...v.map(Math.abs))/2);
+    el('units').textContent='각 선의 최저·최고를 0과 100으로 맞춘 뒤 5칸 전과의 높이 차이를 표시합니다. 0 위는 상승, 아래는 하락입니다.';
+    return {labels:row.dates.slice(5),line:u,ref:v,limit};
+  }
   function compare(){
     const key=el('panel').value,row=naturalData.find(r=>String(r.year)===key);
     const c=row.cases[el('rule').value],maker=view==='demo';
-    el('summary').textContent='높이 상관 '+c.score[0].toFixed(3)+' · '+(maker?'5일':'5칸')+' 변화 상관 '+c.score[1].toFixed(3);
     el('source').href=maker?'https://www.timingsolution.com/TS/Articles/patterned_cycles/'+key+'.gif':
       key==='2026'?'https://ireallytrade.com/resources/images/forecastimages/Natural-2026.png':'https://note.com/731_to/n/nc40a1ffc0f61';
+    if(view==='drift')return showDrift(row,el('rule').value);
+    el('summary').textContent='높이 상관 '+c.score[0].toFixed(3)+' · '+(maker?'5일':'5칸')+' 변화 상관 '+c.score[1].toFixed(3);
     el('note').textContent=maker?(key==='p5'?'계산법을 정한 뒤 처음 대조한 제작사 그림입니다.':'계산법을 고를 때 참고한 제작사 그림입니다.')+
       ' 2009년 6월 25일까지의 다우 종가와 12차 배음을 사용했습니다.':
       '이미 검토한 그림입니다. 전년도 12월 11일까지의 다우 종가와 182일 EMA, 12차 배음을 사용했습니다. 제작사 예시와 달리 두 해에 공통으로 잘 맞지 않았습니다.';
@@ -50,10 +77,11 @@
     const w=el('chart').clientWidth;
     if(!series||!w)return;
     const {line,labels,ref}=series,n=line.length,h=w<480?224:275;
-    const x=i=>30+(w-42)*i/(n-1),y=v=>12+(100-v)*(h-45)/100;
+    const limit=series.limit,min=limit?-limit:0,max=limit||100;
+    const x=i=>30+(w-42)*i/(n-1),y=v=>12+(max-v)*(h-45)/(max-min);
     let svg='';
-    for(const v of [0,25,50,75,100]){
-      svg+='<path d="M30 '+y(v)+'H'+(w-12)+'" stroke="#dae3f2"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+    for(const v of [min,min+(max-min)/4,(min+max)/2,max-(max-min)/4,max]){
+      svg+='<path d="M30 '+y(v)+'H'+(w-12)+'" stroke="'+(limit&&v===0?'#6c82a7':'#dae3f2')+'"/><text x="24" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
     }
     for(let m=1;m<=12;m+=w<520?2:1){
       const i=labels.findIndex(d=>Number(d.slice(5,7))===m);
@@ -73,6 +101,9 @@
   }
   function update(){
     series=download=null;
+    el('units').textContent=units;
+    el('model').textContent='종가 계산선';
+    for(const b of switches)b.setAttribute('aria-pressed',String(!!+b.dataset.diff===difference));
     try{
       series=view==='make'?generate():compare();
       const pos=el('pos');
@@ -90,13 +121,15 @@
   }
   function setView(next){
     view=next;
+    difference=false;
+    el('bound').hidden=el('switch').hidden=next!=='drift';
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.nc===next));
     el('input').hidden=next!=='make';
     el('compare').hidden=el('source').hidden=next==='make';
     if(next!=='make'){
       const choices=next==='demo'?['p5','p1','p3']:['2026','2023'];
       el('panel').replaceChildren(...choices.map(k=>new Option(names[k],k)));
-      options('rule',next==='demo'?demo:periods);
+      options('rule',next==='demo'?demo:next==='drift'?driftRules:periods);
     }
     el('pos').value=0;
     update();
@@ -109,8 +142,15 @@
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   for(const b of tabs)b.onclick=()=>setView(b.dataset.nc);
+  for(const b of switches)b.onclick=()=>{
+    const next=!!+b.dataset.diff;
+    if(next===difference)return;
+    const i=+el('pos').value+(next?-5:5);
+    difference=next;update();el('pos').value=Math.max(0,i);draw();
+  };
   for(const s of document.querySelectorAll('#natural select'))s.onchange=update;
   el('pos').oninput=draw;
   new ResizeObserver(draw).observe(el('chart'));
-  setView('demo');
+  window.addEventListener('hashchange',()=>{if(location.hash==='#drift')setView('drift')});
+  setView(location.hash==='#drift'?'drift':'demo');
 })();
