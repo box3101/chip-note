@@ -23,6 +23,7 @@
 <script defer src="pressure-data.js"></script><script defer src="pressure.js"></script>
 <script defer src="context-data.js"></script><script defer src="context.js"></script>
 <script defer src="desks.js"></script>
+<script defer src="paunch-data.js"></script><script defer src="paunch.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -92,6 +93,30 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="paunch" class="paper research-panel">
+  <summary>Williams Pinch/Paunch · 공개 주봉과 8봉 ADX 비교</summary>
+  <div class="fc-top">
+    <h2>하락세가 꺾이는 시점 찾기</h2>
+    <div class="fc-tools">
+      <select id="pp-stock" aria-label="핀치·폰치 비교 대상"><option value="SPY">SPY · 원본 대조</option></select>
+      <select id="pp-frame" aria-label="봉 주기"><option value="week">주봉</option><option value="day">일봉</option></select>
+    </div>
+  </div>
+  <p>윌리엄스의 공개 설명은 하락 추세에서 지표가 40을 넘으면 반등을 준비하고, 지표가 꺾이는지 살피는 방식이에요. 8봉 ADX는 공개 그림으로 추정한 식입니다.</p>
+  <div id="pp-legend"></div>
+  <div id="pp-chart" class="plot" role="img"></div>
+  <input id="pp-range" type="range" aria-label="지표 날짜 선택" min="0" max="122" value="122">
+  <output id="pp-label" for="pp-range"></output>
+  <p id="pp-note"></p>
+  <div class="fc-top">
+    <h2>급락 후 반등을 더 잘 가려냈을까?</h2>
+    <select id="pp-test" aria-label="국내 급락 후 조건"><option value="day">일봉 ADX 하락 전환</option><option value="week">주봉 ADX 하락 전환</option><option value="fear">일봉 VIX Fix 상위 5%</option></select>
+  </div>
+  <p>아래는 국내 191종목 중 급락 후 6거래일 동안 종가가 한 번도 급락일 종가를 넘지 않은 422건입니다. 첫 5일 기관 순매수 여부와 지표를 살피고 7일째 시가부터 63거래일을 비교했어요.</p>
+  <div id="pp-table"></div>
+  <p id="pp-result" aria-live="polite"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/paunch.md">공개 자료·계산 방법·실패 사례 ↗</a><a href="#desks">기관 수급별 비교 ↓</a></div>
+</details>
 <details id="desks" class="paper research-panel">
   <summary>급락 후 5일·10일 · 연기금·투신·사모 수급 비교</summary>
   <div class="fc-top"><h2>종가가 회복되기 전에 누가 샀을까?</h2></div>

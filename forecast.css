@@ -64,15 +64,15 @@
 :is(#hm-scores,#cf-summary,#ea-summary){display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
 :is(#hm-scores,#cf-summary,#ea-summary) div{padding:10px 2px;background:#f2f6fa;color:#485d75;border-radius:8px;text-align:center}
 :is(#hm-scores,#cf-summary,#ea-summary) strong{display:block;font-size:18px;color:#183657}
-:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table) table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
-:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table) :is(td,th){padding:6px 0;text-align:right;border-bottom:1px solid var(--ln)}
-:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table) th:first-child{text-align:left}
+:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table,#pp-table) table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table,#pp-table) :is(td,th){padding:6px 0;text-align:right;border-bottom:1px solid var(--ln)}
+:is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table,#pp-table) th:first-child{text-align:left}
 .research-panel .fc-links{margin-bottom:0}
 @media(max-width:720px){
  .research-panel{font-size:13px;padding:13px}
  .research-panel summary{font-size:14px}
  .research-panel h2{font-size:17px}
- :is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table){font-size:12px}
+ :is(#hm-table,#ps-table,#ps-summary,#cx-table,#dk-table,#pp-table){font-size:12px}
  :is(#hm-scores,#cf-summary,#ea-summary) div,:is(#hm-plot,#cf-plot) text{font-size:11px}
  .hm-key{font-size:12px;gap:8px}
 }
@@ -94,6 +94,20 @@
 #dk-chart text{font-size:12px}
 #dk-check:not(:empty){padding:10px 12px;border-radius:8px;background:#f1f5fa}
 #dk-actor{color:#086a62;border-color:#87b9b6;font-weight:650}
+#paunch select{max-width:100%;min-width:0}
+#pp-chart{height:288px;cursor:crosshair}
+#pp-chart text{font-size:11px}
+#pp-range{width:100%;margin:8px 0;accent-color:#254eaa}
+#pp-label{display:block;font-weight:600;color:#183657;line-height:1.65;font-variant-numeric:tabular-nums}
+#pp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 5px;font-size:12px}
+#pp-legend span::before{content:"";display:inline-block;width:14px;vertical-align:middle;border-top:3px solid #285ccc;margin-right:5px}
+#pp-legend span+span::before{border-color:#b54f1c;border-top-style:dashed}
+#pp-note{background:#f1f5fa;padding:10px 12px;border-radius:8px}
+@media(max-width:600px){
+ #paunch .fc-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ #paunch select{font-size:12px;width:100%}
+ #pp-table :is(th,td){font-size:11px}
+}
 @media(max-width:700px){
  #desks .fc-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #dk-actor{grid-column:1/-1}
@@ -105,8 +119,8 @@
  #fundamentals .fc-tools{display:grid;grid-template-columns:1.2fr 1fr}
  #fundamentals select{width:100%;font-size:12px}
 }
-:is(#ps-summary,#cx-table,#dk-table) tbody tr:first-child{background:#eaf6f3;color:#086a62}
-:is(#ps-summary,#cx-table,#dk-table) :is(th,td){padding-inline:6px}
+:is(#ps-summary,#cx-table,#dk-table,#pp-table) tbody tr:first-child{background:#eaf6f3;color:#086a62}
+:is(#ps-summary,#cx-table,#dk-table,#pp-table) :is(th,td){padding-inline:6px}
 #ps-table tbody th{font-weight:500}
 #ps-case strong,#ps-outcome strong{color:#183657}
 @media(max-width:540px){
@@ -114,7 +128,7 @@
  #pressure select{font-size:12px;width:100%}
  #ps-price{grid-column:1/-1}
  #ps-plot text{font-size:11px}
- :is(#ps-summary,#cx-table,#dk-table) :is(th,td){padding-inline:2px}
+ :is(#ps-summary,#cx-table,#dk-table,#pp-table) :is(th,td){padding-inline:2px}
 }
 #ea-plot{height:266px;margin-top:12px}
 #ea-plot text{font-size:12px}

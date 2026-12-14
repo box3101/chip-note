@@ -1,0 +1,9 @@
+{
+  "period": 8, "level": 40, "warmup": 26,
+  "referenceEnd": "2020-11-20", "trainEnd": "2019-12-27",
+  "image": "bb20f3bb92b07cc67fecfd5eb5bb489720ca89525fd4e7e96343a48417466733",
+  "samples": 123, "x0": 8.8, "dx": 15.459, "y40": 1134, "scale": 8.75,
+  "decision": 6, "flowDays": 5, "hold": 63, "trendDays": 5, "confirmEnd": 20,
+  "fearLength": 22, "fearHistory": 252, "fearPercentile": 95,
+  "split": "2022-01-01", "cutoff": "2026-08-21", "chartEnd": "2026-12-11"
+}

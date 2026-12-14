@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [Williams Pinch/Paunch 비교](https://box3101.github.io/chip-note/#paunch)에서 SPY 공개선과 추정한 8봉 ADX의 오차를 확인하고 국내 일봉·주봉을 볼 수 있습니다. [원본 대조와 국내 검증](method/paunch.md)은 공개 차트 재현과 반등 예측력을 따로 평가합니다.
+
 - [연기금·투신·사모 비교](https://box3101.github.io/chip-note/#desks)에서 기존 8종목과 추가 191종목의 급락 후 첫 5일·10일 수급을 비교합니다. [회복 전 수급 검증](method/desks.md)에 하이닉스 세부 주체, 같은 날 발생한 급락 비교와 실패 사례가 있습니다.
 
 - [실적·반도체 업황과 기관 순매수](https://box3101.github.io/chip-note/#fundamentals)에서 하이닉스와 삼성전자 급락 46건의 실적 발표와 SOX 흐름을 비교합니다. [조건을 맞춘 결과와 한계](method/context.md)에 연도별 검증과 다음 분기 D램 가격을 정리했습니다.
