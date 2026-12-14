@@ -27,7 +27,7 @@ def fetch(session, url, **params):
             time.sleep(delay)
 
 
-def collect(root, code):
+def collect(root, code, *, prices_only=False):
     with requests.Session() as session:
         price = root / f"{code}.csv"
         if not price.exists():
@@ -40,7 +40,7 @@ def collect(root, code):
             assert p.index.is_unique and p.index.is_monotonic_increasing and p.index[-1] == END
             p[["open", "close", "volume"]].to_csv(price, index_label="date")
         dest = root / f"{code}-flow.csv"
-        if code == "KOSPI" or dest.exists():
+        if prices_only or code == "KOSPI" or dest.exists():
             return
         cursor = (END + pd.Timedelta(days=1)).strftime("%Y%m%d")
         data = []

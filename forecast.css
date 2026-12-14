@@ -240,7 +240,27 @@
  #ab-table th,#ab-table td{font-size:11px}
 }
 
-#phase .fc-tools,#phase select{min-width:0;max-width:100%}
+:is(#phase,#annual) .fc-tools,:is(#phase,#annual) select{min-width:0;max-width:100%}
+#annual .fc-top h2{margin:0}
+#yr-key{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin-top:14px}
+#yr-key span:before{display:inline-block;content:"";width:16px;border-top:3px solid #bb531c;margin-right:5px;vertical-align:middle}
+#yr-calc:before{border-color:#255bc4!important}
+#yr-actual:before{border-color:#137e71!important;border-top-style:dashed!important}
+#yr-plot svg{display:block;width:100%;height:265px;stroke:none;stroke-width:1;cursor:crosshair}
+#yr-week{width:calc(100% - 30px);margin:4px 15px;accent-color:#245ac1}
+#yr-point{display:block;line-height:1.65;color:#193c72;font-weight:650;font-variant-numeric:tabular-nums}
+#yr-scores{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin-top:12px}
+#yr-scores div{border-radius:8px;padding:10px 3px;text-align:center;font-size:13px;background:#f2f6fc}
+#yr-scores b{display:block;font-size:18px;color:#183657}
+#yr-result{font-weight:600;color:#233d64}
+#yr-source[hidden]{display:none}
+@media(max-width:740px){
+ #annual .fc-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+ #annual select{width:100%;font-size:12px}
+ #yr-model{grid-column:1/-1}
+ #yr-scores div,#yr-key{font-size:12px}
+}
+@media(max-width:430px){#annual .fc-tools{grid-template-columns:minmax(0,1fr)}}
 #selection{margin:14px 0 20px;border-block:1px solid var(--ln);padding:14px 0;scroll-margin-top:100px}
 #sl-heading{font-size:16px;color:#183657}
 #selection p,#selection details{font-size:14px;line-height:1.65}

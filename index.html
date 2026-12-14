@@ -31,6 +31,7 @@
 <script defer src="exit.js"></script>
 <script defer src="continuation.js"></script>
 <script defer src="phase.js"></script>
+<script defer src="annual.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -100,6 +101,33 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="annual" class="paper research-panel">
+  <summary>연간 예상 차트 · 윌리엄스 공개선 대조와 2027년 실험</summary>
+  <div id="yr-loading" role="status">연간 경로를 불러오고 있습니다.</div>
+  <div id="yr-body" hidden>
+    <div class="fc-top">
+      <h2 id="yr-title"></h2>
+      <div class="fc-tools">
+        <select id="yr-year" aria-label="연간 비교 시점"></select>
+        <select id="yr-market" aria-label="시장 또는 공개선"></select>
+        <select id="yr-model" aria-label="연간 예상선 계산 방식"></select>
+      </div>
+    </div>
+    <p id="yr-intro"></p>
+    <div id="yr-key"><span id="yr-reference">공개선 측정값</span><span id="yr-calc"></span><span id="yr-actual">실제 주간 종가</span></div>
+    <div id="yr-plot" role="img" aria-label="주별 예상선과 관측된 종가의 표준화 경로"></div>
+    <input type="range" id="yr-week" aria-label="연간 차트에서 주 선택" min="0" max="51" value="0">
+    <output id="yr-point" for="yr-week"></output>
+    <p>각 선의 평균을 0, 표준편차를 1로 맞춰 모양을 비교합니다. 높이는 목표가나 수익률을 뜻하지 않습니다. 금요일이 휴장이면 직전 종가를 씁니다.</p>
+    <div id="yr-scores"></div>
+    <p id="yr-result"></p>
+    <p id="yr-method"></p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+      <a id="yr-source" href="https://ireallytrade.com/forecasts/">공개 원본 ↗</a>
+      <a href="#phase">단기 주기선 비교 ↓</a>
+    </div>
+  </div>
+</details>
 <details id="phase" class="paper research-panel">
   <summary>예상선 비교 · 과거 성적과 시장 여건으로 선 고르기</summary>
   <p id="ph-loading" role="status">주기선과 과거 비교 자료를 불러오고 있습니다.</p>
