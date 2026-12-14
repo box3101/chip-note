@@ -30,6 +30,7 @@
 <script defer src="absorb-study.js"></script><script defer src="absorb.js"></script>
 <script defer src="exit.js"></script>
 <script defer src="continuation.js"></script>
+<script defer src="phase.js"></script>
 </head><body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -99,6 +100,36 @@
   </details>
 </article>
 <div id="fc-state"></div>
+<details id="phase" class="paper research-panel">
+  <summary>예상선 비교 · 132일 이동과 종목별 주기</summary>
+  <p id="ph-loading" role="status">주기선과 과거 비교 자료를 불러오고 있습니다.</p>
+  <div id="ph-body" hidden>
+    <div class="fc-top">
+      <h2>같은 날 계산한 두 예상선</h2>
+      <div class="fc-tools">
+        <select id="ph-asset" aria-label="주기 분석 대상"></select>
+        <select id="ph-date" aria-label="기준일과 과거 재현"></select>
+        <select id="ph-model" aria-label="132일 고정식과 비교할 방식">
+          <option value="phase">종목별 합성파</option><option value="lag">과거 성적으로 이동일 선택</option>
+          <option value="calendar">계절·4·5·10년 평균</option><option value="blend">합성파와 달력 평균 혼합</option>
+        </select>
+      </div>
+    </div>
+    <p id="ph-caption"></p>
+    <div id="ph-key"><span id="ph-name"></span><span>132일 고정 B식</span><span id="ph-real">실제 종가 흐름</span></div>
+    <div id="ph-chart" role="img" aria-label="기준일 이후 두 예상선과 관측된 실제 가격의 상대적인 모양"></div>
+    <input id="ph-cursor" type="range" min="0" max="63" aria-label="예상선 날짜 탐색">
+    <output id="ph-point" for="ph-cursor"></output>
+    <p>각 선의 출발점을 0으로 맞추고 크기를 조정했습니다. 세로축은 모양 비교용이며 예상 수익률을 뜻하지 않습니다. 실제 종가는 관측된 구간만 그립니다. 날짜 사이의 상승은 끝값이 더 높다는 뜻이며, 중간에 하락할 수 있습니다.</p>
+    <p id="ph-method"></p>
+    <div id="ph-scores"></div>
+    <p id="ph-verdict"></p>
+    <h2>공개 그림에서 찾은 이동 일수</h2>
+    <div id="ph-public"></div>
+    <p>66~198거래일을 하루씩 옮기며 A·B식과 원본 선의 하루 변화량 상관을 비교했습니다. MS는 과거 구간이며, 애플 두 그림은 일부 겹칩니다. 이 일치도는 주가 예측 정확도를 나타내지 않습니다.</p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/phase.md">검증 결과와 계산 방법 ↗</a><a href="#continuation">급락 후 상승 지속 ↓</a></div>
+  </div>
+</details>
 <details id="continuation" class="paper research-panel">
   <summary>2월 중순 전망과 급락 후 상승 지속 · 조건별 검증</summary>
   <p id="ct-loading" role="status">비교 자료를 불러오고 있습니다.</p>
