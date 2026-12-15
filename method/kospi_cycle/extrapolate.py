@@ -143,3 +143,66 @@ def null_rate_seasonal(T, years: int, base_rmse: float, sims: int = 1000, seed: 
         P = paths.mean(axis=0)[1:]
         hits += judge(P, T, base_rmse)["passed"]
     return hits / sims
+
+
+# ===== 실행 =====
+def load_kospi_long(fetch: bool) -> pd.Series:
+    path = WORK / "prices" / "KS11-long.csv"
+    if fetch or not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        s = candidates.fetch_weekly("^KS11", start=datetime(2000, 1, 3, tzinfo=timezone.utc))
+        s.rename("close").to_csv(path, index_label="date")
+    return pd.read_csv(path, index_col="date", parse_dates=True)["close"]
+
+
+def run(fetch: bool, sims: int):
+    target = pd.read_csv(WORK / "target.csv", parse_dates=["date"])
+    T = target[target.segment == "holdout"].value.to_numpy()
+    L = target[target.segment == "fit"].value.to_numpy()
+    kos = load_kospi_long(fetch)
+    hist = kos[kos.index <= LAST_KNOWN]
+    K = scoring.detrend(hist.to_numpy())[-104:]
+    assert len(T) == 12 and len(L) == 50 and not np.isnan(K).any()
+
+    base_L = baseline_rmse(L, T, 0)
+    base_K = baseline_rmse(K, T, 1)  # K 는 10-26 에서 끝나므로 11-02 한 칸을 건너뜀
+    out, rates = {}, {}
+
+    P, chosen = sine_extrapolate(L, 12)
+    out["A-L"] = dict(input="L", periods=chosen, P=P.tolist(), **judge(P, T, base_L))
+    rates["A-L"] = null_rate_sine(T, n=50, sims=sims, seed=11)
+
+    P, chosen = sine_extrapolate(K, 13)
+    out["A-K"] = dict(input="K", periods=chosen, P=P[1:].tolist(), **judge(P[1:], T, base_K))
+    rates["A-K"] = null_rate_sine(T, n=104, sims=sims, seed=12, detrend_input=True, offset=1)
+
+    fit_dates = target[target.segment == "fit"].date
+    for n in (5, 10, 15, 20):
+        path, used = seasonal_path(kos, range(2026 - n, 2026), 11, 1, weeks=13)
+        aux, aux_used = seasonal_path(kos, range(2025 - n, 2025), 11, 24, weeks=len(fit_dates))
+        key = f"B{n}"
+        out[key] = dict(input="K", seasons=used, P=path[1:].tolist(),
+                        fit_r=scoring.pearson(aux, L), fit_seasons=aux_used,
+                        **judge(path[1:], T, base_K))
+        rates[key] = null_rate_seasonal(T, years=n, base_rmse=base_K, sims=sims, seed=20 + n)
+
+    for k2 in out:
+        out[k2]["null_pass_rate"] = rates[k2]
+    any_chance = 1 - float(np.prod([1 - r for r in rates.values()]))
+    result = dict(target_holdout=T.tolist(), base_rmse_L=base_L, base_rmse_K=base_K,
+                  sims=sims, any_chance=any_chance, methods=out,
+                  reproduced_from_prices=any(out[k2]["passed"] for k2 in out if k2 != "A-L"))
+    dest = ROOT / "method" / "kospi_cycle" / "extrapolate-results.json"
+    dest.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for k2, v in out.items():
+        print(f"{k2}: 고점차 {v['peak_gap']}주, 방향 {v['dir_hits']}/11, "
+              f"RMSE {v['rmse']:.1f} (기준 {v['base_rmse']:.1f}), 통과 {v['passed']}, 우연 {v['null_pass_rate']:.3f}")
+    print(f"6개 중 하나 이상 우연 통과 확률 {any_chance:.3f}, 가격 재현 {result['reproduced_from_prices']}")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--fetch", action="store_true")
+    cli.add_argument("--sims", type=int, default=1000)
+    a = cli.parse_args()
+    run(a.fetch, a.sims)

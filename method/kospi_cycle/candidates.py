@@ -38,8 +38,8 @@ def parse_weekly(raw) -> pd.Series:
     return s[~s.index.duplicated(keep="last")]
 
 
-def fetch_weekly(symbol: str) -> pd.Series:
-    p1 = int(datetime(2014, 12, 29, tzinfo=timezone.utc).timestamp())
+def fetch_weekly(symbol: str, start: datetime = datetime(2014, 12, 29, tzinfo=timezone.utc)) -> pd.Series:
+    p1 = int(start.timestamp())
     p2 = int(datetime(2026, 12, 16, tzinfo=timezone.utc).timestamp())
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
            f"?period1={p1}&period2={p2}&interval=1wk")
