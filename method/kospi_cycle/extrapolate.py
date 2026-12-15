@@ -84,3 +84,62 @@ def seasonal_path(weekly: pd.Series, years, month: int, day: int, weeks: int):
         lv = np.log(v.to_numpy())
         paths.append(lv - lv[0])
     return np.mean(paths, axis=0), len(paths)
+
+
+# ===== 판정 =====
+def peak_gap(P, T) -> int:
+    return abs(int(np.argmax(P)) - int(np.argmax(T)))
+
+
+def direction_hits(P, T) -> int:
+    return int((np.sign(np.diff(P)) == np.sign(np.diff(T))).sum())
+
+
+def affine_rmse(P, T) -> float:
+    """T ≈ a + b·P (b ≥ 0) 최소제곱 잔차 RMSE. b<0 이면 b=0(평균)으로 둔다."""
+    P = np.asarray(P, float); T = np.asarray(T, float)
+    if np.ptp(P) == 0:
+        return float(T.std())
+    b, a = np.polyfit(P, T, 1)
+    if b < 0:
+        return float(T.std())
+    return float(np.sqrt(np.mean((a + b * P - T) ** 2)))
+
+
+def judge(P, T, base_rmse: float) -> dict:
+    gap, hits, rmse = peak_gap(P, T), direction_hits(P, T), affine_rmse(P, T)
+    return dict(peak_gap=gap, dir_hits=hits, rmse=rmse, base_rmse=base_rmse,
+                passed=bool(gap <= 2 and hits >= 8 and rmse < base_rmse))
+
+
+def baseline_rmse(y, T, offset: int) -> float:
+    """C1 평평·C2 AR(4) 중 작은 RMSE. offset: 입력 끝과 예측 구간 첫 점 사이 건너뛸 칸 수."""
+    steps = len(T) + offset
+    c1 = affine_rmse(flat_extrapolate(y, steps)[offset:], T)
+    c2 = affine_rmse(ar_extrapolate(y, steps)[offset:], T)
+    return min(c1, c2)
+
+
+# ===== 무작위 기준 =====
+def null_rate_sine(T, n: int, sims: int = 1000, seed: int = 0,
+                   detrend_input: bool = False, offset: int = 0) -> float:
+    """무작위 보행 입력(길이 n)에 사인파 외삽을 적용해 판정 통과 비율."""
+    rng = np.random.default_rng(seed); hits = 0
+    for _ in range(sims):
+        if detrend_input:
+            y = scoring.detrend(np.cumsum(rng.standard_normal(n + 52)))[-n:]
+        else:
+            y = np.cumsum(rng.standard_normal(n))
+        P, _ = sine_extrapolate(y, len(T) + offset)
+        hits += judge(P[offset:], T, baseline_rmse(y, T, offset))["passed"]
+    return hits / sims
+
+
+def null_rate_seasonal(T, years: int, base_rmse: float, sims: int = 1000, seed: int = 0) -> float:
+    """무작위 보행 시즌 years개 평균 경로(13주)로 판정 통과 비율. 비교 기준은 실제 K 값."""
+    rng = np.random.default_rng(seed); hits = 0
+    for _ in range(sims):
+        paths = np.cumsum(np.c_[np.zeros(years), rng.standard_normal((years, len(T)))], axis=1)
+        P = paths.mean(axis=0)[1:]
+        hits += judge(P, T, base_rmse)["passed"]
+    return hits / sims
