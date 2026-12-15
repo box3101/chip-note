@@ -89,6 +89,7 @@
   <a class="tr-link" href="#ibm">IBM 계절성과 추세 전환 ↓</a>
   <a class="tr-link" href="#seasonflow">국내 계절선과 기관 매수 ↓</a>
   <a class="tr-link" href="#progo">Pro-Go와 실제 기관 매수 ↓</a>
+  <a class="tr-link" href="#will">WillTrend와 WillStop ↓</a>
   <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
 </div>
 <article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
@@ -341,6 +342,44 @@
   <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/progo.md">수식과 연도별 검증 ↗</a>
 </details>
 <script src="progo.js"></script>
+<details class="paper" id="will">
+  <summary>WillTrend는 언제 방향을 바꿨을까?</summary>
+  <p id="wt-status" role="status"></p>
+  <div id="wt-content" hidden>
+  <p>공개 차트의 선과 과거 고가·저가·종가로 만든 추정선을 겹쳤습니다. 선이 바뀌는 날과 가상 매매일을 나눠 확인하세요.</p>
+  <div class="sf-examples" role="group" aria-label="추세 전환 사례">
+    <button type="button" data-will="2020-03-03">3월 반등 실패</button>
+    <button type="button" data-will="2020-03-26">3월 재진입</button>
+    <button type="button" data-will="2020-06-26">6월 종가 이탈</button>
+    <button type="button" data-will="2020-07-31">7월 추세 전환</button>
+    <button type="button" data-will="cc">코코아 두 선 비교</button>
+  </div>
+  <h3 id="wt-title"></h3>
+  <div class="ib-legend"><span>종가</span><span>공개 WillTrend</span><span>재현선</span><span id="wt-stop" hidden>공개 WillStop</span></div>
+  <div id="wt-plot" role="img" aria-labelledby="wt-title"></div>
+  <label id="wt-track">봉 선택 <input id="wt-pos" type="range" min="0" max="161" value="0"></label>
+  <output id="wt-read" for="wt-pos"></output>
+  <p id="wt-case" aria-live="polite"></p>
+  <p id="wt-note"></p>
+  <details><summary>수식과 측정 오차</summary>
+    <p>오늘 고가와 저가의 중간값이 직전 선을 넘으면 상승, 밑돌면 하락으로 봅니다. 상승 중에는 중간값의 최고치에서 최근 66일 실제 변동폭(TR) 단순평균의 2.236배를 빼고, 기존 선보다 낮아지지 않게 합니다. 하락 중에는 반대로 계산합니다.</p>
+    <p>알파벳은 완성된 162봉의 평균 절대오차가 0.75픽셀입니다. 9월 2일 장중 값은 별도로 검산했습니다. 2013년 코코아는 계산선을 한 봉 뒤로 표시했습니다. WillStop의 원래 계산법은 확인되지 않았습니다.</p>
+  </details>
+  <h3>국내에서도 도움이 됐을까?</h3>
+  <div class="ib-controls">
+    <label>대상<select id="wt-stock"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="KOSPI">코스피</option></select></label>
+    <label>비교 기간<select id="wt-era"><option value="2016">2016~2026</option><option value="2005">2005~2015</option></select></label>
+    <label>보유 조건<select id="wt-rule"><option value="mid">추정선 상승 상태</option><option value="close">종가가 추정선 위</option><option value="channel">11일 고저 돌파</option></select></label>
+    <label>가상 거래<select id="wt-trade"></select></label>
+  </div>
+  <div class="ib-comparison" id="wt-stats" aria-live="polite"></div>
+  <p id="wt-summary"></p>
+  <p id="wt-outcome"></p>
+  <p>국내 비교는 전날 확인하고 다음 거래일 시가에 매매합니다. 편도 비용 0.1%를 적용하고 배당과 현금 이자는 제외했습니다. 2026년은 12월 11일까지입니다. 모두 칩노트의 모의 실험입니다.</p>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/will.md">공개 자료와 검산 보고서 ↗</a>
+  </div>
+</details>
+<script src="will.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>
   <div class="fc-modes" role="group" aria-label="분석 기준일">

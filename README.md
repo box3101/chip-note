@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [WillTrend와 WillStop](https://box3101.github.io/chip-note/#will)에서 알파벳의 반등 실패와 재진입, 코코아의 두 선을 비교합니다. [검증 보고서](method/will.md)에는 공개선과의 오차, 국내 세 대상의 가상 거래와 계속 보유 결과가 있습니다.
+
 - [코스피 방송선과 재현선](https://box3101.github.io/chip-note/#weekly)에서 11월 2일 기준 방송선과 가격만 쓴 8개 후보를 비교합니다. [주봉 검산 보고서](method/kospi_cycle/weekly.md)에는 20년 계절 평균이 첫 주에 어긋난 이유와 표본을 바꾼 결과를 정리했습니다.
 
 - [Pro-Go와 실제 기관 매수](https://box3101.github.io/chip-note/#progo)에서 미국 국채선물 공개 그림의 두 선을 가격으로 재현하고, 국내 199종목의 상향 교차와 기관 순매매를 비교합니다. [검증 보고서](method/progo.md)에서 갭의 부호에 따라 교차의 의미가 어떻게 달라지는지 확인할 수 있습니다.
