@@ -5,16 +5,29 @@
 .ib-controls,.ib-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .ib-comparison div{background:#edf4ff;border-radius:10px;padding:11px;font-size:13px}
 .ib-comparison strong{display:block;color:#143873;font-size:20px}
-#ibm select{width:100%;min-width:0;display:block;min-height:40px;padding:6px 7px;margin-top:4px;border-radius:8px;border:1px solid #cbd7e9;background:white;font:inherit;color:#19458d}
-#ibm label{min-width:0}
+:is(#ibm,#seasonflow) select{width:100%;min-width:0;display:block;min-height:40px;padding:6px 7px;margin-top:4px;border-radius:8px;border:1px solid #cbd7e9;background:white;font:inherit;color:#19458d}
+:is(#ibm,#seasonflow) label{min-width:0}
 #ibm summary{cursor:pointer;font-weight:650}
 #ib-track,.ib-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #ib-pos{flex:1;min-width:100px;accent-color:#2355c9}
 #ib-value{font-variant-numeric:tabular-nums}
 .ib-legend span:before{content:"";display:inline-block;border-top:3px solid #2257c4;width:19px;vertical-align:middle;margin-right:5px}
-#ib-prior:before{border-top:3px dashed #c65117}
-#ib-plot svg{width:100%;height:auto;display:block;stroke:none}
-#ib-plot text{fill:#405470;stroke:none;font:12px system-ui}
+#ib-prior:before,#sf-prior:before{border-top:3px dashed #c65117}
+#ib-plot svg,#sf-plot svg{width:100%;height:auto;display:block;stroke:none}
+#ib-plot text,#sf-plot text{fill:#405470;stroke:none;font:12px system-ui}
+#seasonflow{margin:0 0 26px;scroll-margin-top:115px;min-width:0;color:#374e69;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#seasonflow summary{cursor:pointer;font-weight:650;margin:8px 0}
+#seasonflow>summary{font-size:clamp(18px,3vw,23px);color:#182940}
+#seasonflow p{margin:10px 0}
+#seasonflow [hidden]{display:none!important}
+.sf-examples{display:flex;gap:6px;flex-wrap:wrap}
+.sf-examples button{border:1px solid #cbd7e9;color:#19458d;background:white;border-radius:8px;padding:6px 10px;min-height:40px;font:inherit;cursor:pointer}
+.sf-examples button[aria-pressed=true]{background:#214fc6;border-color:#214fc6;color:white}
+#sf-track{display:flex;align-items:center;gap:12px}
+#sf-pos{flex:1;min-width:0;accent-color:#2355c9}
+#sf-value{display:block;font-variant-numeric:tabular-nums;margin:8px 0}
+#sf-outcome{background:#edf4ff;color:#143873;padding:10px 14px;border-radius:10px;font-weight:600}
+@media(max-width:550px){.sf-examples{display:grid;grid-template-columns:1fr 1fr}.sf-examples button{padding:6px 3px;font-size:13px}}
 #ib-trade{background:#f0f5ff;border-left:3px solid #2355c9;padding:10px 12px;font-weight:600;color:#143873}
 @media(max-width:550px){
  .ib-controls{grid-template-columns:1fr}

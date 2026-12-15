@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [국내 계절선과 기관 매수](https://box3101.github.io/chip-note/#seasonflow)에서 첫 급락 후 11거래일째 만든 계절선과 실제 주가를 비교합니다. [검증 보고서](method/seasonflow.md)에는 과거 같은 시기와 무작위 날짜의 비교, SK하이닉스에서 놓친 상승과 손실 사례가 있습니다.
+
 - [IBM 계절성과 추세 전환](https://box3101.github.io/chip-note/#ibm)에서 매년 10월 15일 이후 시세와 이전 연도 평균을 비교합니다. [전문가 매수의 대용 지표와 Pinch/Paunch, 추세 이탈 검증](method/october.md)에는 손실과 미진입 사례도 포함했습니다.
 - [36차 필터와 연도 비중의 한계](method/ceiling.md)에서 원본 없이 계산한 선과 원본 전체를 보고 얻은 상관 상한을 구분했습니다.
 

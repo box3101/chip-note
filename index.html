@@ -86,6 +86,7 @@
   <h1>시장 예상 차트</h1>
   <a class="tr-link" href="#natural">자연주기선 만들기 ↓</a>
   <a class="tr-link" href="#ibm">IBM 계절성과 추세 전환 ↓</a>
+  <a class="tr-link" href="#seasonflow">국내 계절선과 기관 매수 ↓</a>
   <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
 </div>
 <article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
@@ -219,6 +220,48 @@
 </article>
 <script src="october-data.js"></script>
 <script src="october.js"></script>
+<details class="paper" id="seasonflow">
+  <summary>국내 계절선과 기관 매수</summary>
+  <p>급락 후 기관이 순매수하고 주가가 반등했을 때, 계절선이 오르는 종목만 골랐다면 어땠을까요?</p>
+  <div class="ib-comparison">
+    <div>돌파 436건 모두 진입<strong>+3.62%</strong>205건 상승</div>
+    <div>계절선 상승 258건만 진입<strong>+1.89%</strong>미진입 178건 포함</div>
+  </div>
+  <p>기존 8종목을 제외한 168종목의 사건별 평균입니다. 미진입은 0%로 계산했습니다. 계절선 조건을 추가하면 평균이 낮아졌습니다.</p>
+  <details>
+    <summary>Pinch/Paunch 전환까지 겹친 131건은?</summary>
+    <p>계절선이 오른 74건 중 40건(54.1%), 나머지 57건 중 21건(36.8%)이 상승했습니다. 하지만 미진입을 포함하면 평균은 +2.76%로 131건 전부 진입한 +3.03%보다 낮았습니다.</p>
+    <p>무작위 날짜로 만든 대조군 1,000개 중 405개가 계절선 선별과 같거나 더 높은 평균을 냈습니다. 신호로 채택하지 않은 탐색 결과입니다.</p>
+  </details>
+  <div id="sf-status" role="status">사례를 불러오는 중입니다.</div>
+  <div id="sf-content" hidden>
+    <div class="sf-examples" role="group" aria-label="대표 급락 사례">
+      <button type="button" data-sf="miss">놓친 상승</button>
+      <button type="button" data-sf="loss">예상과 반대</button>
+      <button type="button" data-sf="hit">상승 일치</button>
+      <button type="button" data-sf="fail">세 조건 뒤 손실</button>
+    </div>
+    <div class="ib-controls">
+      <label>종목<select id="sf-stock"></select></label>
+      <label>첫 급락일<select id="sf-origin"></select></label>
+    </div>
+    <p id="sf-flow"></p>
+    <p id="sf-condition"></p>
+    <div class="ib-legend"><span>실제 종가</span><span id="sf-prior">과거 계절선</span></div>
+    <div id="sf-plot" role="img" aria-label="급락 11거래일 후 종가 대비 계절선과 실제 종가 변화율"></div>
+    <label id="sf-track">거래일 확인 <input id="sf-pos" type="range" min="0" max="63" value="0"></label>
+    <output id="sf-value" for="sf-pos"></output>
+    <div id="sf-outcome" aria-live="polite"></div>
+    <details><summary>판단 시점과 참조한 과거 날짜</summary>
+      <p>첫 급락 뒤 1~10거래일의 기관 순매매를 11일째 확인합니다. 그날 종가를 0%로 두고 과거 같은 월일에서 출발한 63거래일 경로를 평균했습니다. 이전 경로가 3개 미만이면 계절선을 그리지 않습니다.</p>
+      <p>11~20일째 직전 5일 최고 종가를 처음 넘으면 그날의 계절선과 마지막 예상값을 비교합니다. 회색 점선은 돌파일입니다. 수익률은 돌파 다음 시가부터 급락 후 74일째 종가까지입니다. 배당·비용은 제외했습니다.</p>
+      <p>Pinch/Paunch는 급락일부터 11일째까지 8봉 ADX로 추정한 보조 조건입니다. 기관 수급은 실제 순매매 수량입니다. 윌리엄스의 원래 공식은 확인되지 않았습니다.</p>
+      <p id="sf-anchors"></p>
+    </details>
+  </div>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/seasonflow.md">검증 결과와 실패 사례 ↗</a>
+</details>
+<script src="seasonflow.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>
   <div class="fc-modes" role="group" aria-label="분석 기준일">
