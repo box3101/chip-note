@@ -1,0 +1,174 @@
+{
+  "target_weeks": 62,
+  "fit_weeks": 50,
+  "holdout_weeks": 12,
+  "tests": 704,
+  "null_sets": 1000,
+  "null_q95": 0.9101252998472232,
+  "passes_null": false,
+  "top15": [
+    {
+      "name": "코스피",
+      "form": "detrend",
+      "lead": 0,
+      "r_fit": 0.843089916301146,
+      "timing_fit": 4.666666666666667
+    },
+    {
+      "name": "삼성전자",
+      "form": "detrend",
+      "lead": 0,
+      "r_fit": 0.7828892741239667,
+      "timing_fit": 4.333333333333333
+    },
+    {
+      "name": "코스피",
+      "form": "detrend",
+      "lead": 1,
+      "r_fit": 0.7738203529092637,
+      "timing_fit": 5.666666666666667
+    },
+    {
+      "name": "원달러",
+      "form": "raw",
+      "lead": 0,
+      "r_fit": 0.7603096976680059,
+      "timing_fit": 2.3333333333333335
+    },
+    {
+      "name": "원달러",
+      "form": "detrend",
+      "lead": 0,
+      "r_fit": 0.74102316779117,
+      "timing_fit": 2.3333333333333335
+    },
+    {
+      "name": "WTI",
+      "form": "detrend",
+      "lead": 208,
+      "r_fit": 0.7396829884277868,
+      "timing_fit": 4.0
+    },
+    {
+      "name": "원달러",
+      "form": "raw",
+      "lead": 1,
+      "r_fit": 0.7372558043612597,
+      "timing_fit": 2.0
+    },
+    {
+      "name": "원달러",
+      "form": "detrend",
+      "lead": 1,
+      "r_fit": 0.7352682834319682,
+      "timing_fit": 2.0
+    },
+    {
+      "name": "원달러",
+      "form": "detrend",
+      "lead": 2,
+      "r_fit": 0.7232104386071532,
+      "timing_fit": 2.3333333333333335
+    },
+    {
+      "name": "브렌트",
+      "form": "detrend",
+      "lead": 208,
+      "r_fit": 0.7149758105095564,
+      "timing_fit": 4.0
+    },
+    {
+      "name": "원달러",
+      "form": "detrend",
+      "lead": 3,
+      "r_fit": 0.7072732570204373,
+      "timing_fit": 2.3333333333333335
+    },
+    {
+      "name": "원달러",
+      "form": "raw",
+      "lead": 2,
+      "r_fit": 0.7067246549777952,
+      "timing_fit": 2.3333333333333335
+    },
+    {
+      "name": "원달러",
+      "form": "detrend",
+      "lead": 4,
+      "r_fit": 0.7050746741895988,
+      "timing_fit": 2.0
+    },
+    {
+      "name": "SK하이닉스",
+      "form": "detrend",
+      "lead": 0,
+      "r_fit": 0.6952399379915132,
+      "timing_fit": 4.666666666666667
+    },
+    {
+      "name": "삼성전자",
+      "form": "detrend",
+      "lead": 1,
+      "r_fit": 0.6876534132209389,
+      "timing_fit": 5.333333333333333
+    }
+  ],
+  "best_holdout": {
+    "name": "코스피",
+    "form": "detrend",
+    "lead": 0,
+    "r_fit": 0.843089916301146,
+    "timing_fit": 4.666666666666667,
+    "coverage": 0.0,
+    "r_hold": null,
+    "timing_hold": 12.0
+  },
+  "best_full_coverage": {
+    "name": "WTI",
+    "form": "detrend",
+    "lead": 208,
+    "r_fit": 0.7396829884277868,
+    "timing_fit": 4.0,
+    "coverage": 1.0,
+    "r_hold": 0.19889390871181675,
+    "timing_hold": 1.5
+  },
+  "actual_kospi": [
+    {
+      "date": "2026-11-02",
+      "line": 3507.3,
+      "kospi": 5059.68994140625,
+      "same_direction": null
+    },
+    {
+      "date": "2026-11-09",
+      "line": 4141.2,
+      "kospi": 5290.52978515625,
+      "same_direction": true
+    },
+    {
+      "date": "2026-11-16",
+      "line": 4136.8,
+      "kospi": 4869.9599609375,
+      "same_direction": true
+    },
+    {
+      "date": "2026-11-23",
+      "line": 4405.4,
+      "kospi": 4915.68017578125,
+      "same_direction": true
+    },
+    {
+      "date": "2026-11-30",
+      "line": 4562.4,
+      "kospi": 5241.5498046875,
+      "same_direction": true
+    },
+    {
+      "date": "2026-12-07",
+      "line": 5558.0,
+      "kospi": 5064.31982421875,
+      "same_direction": false
+    }
+  ]
+}
