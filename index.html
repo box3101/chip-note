@@ -87,6 +87,7 @@
   <a class="tr-link" href="#natural">자연주기선 만들기 ↓</a>
   <a class="tr-link" href="#ibm">IBM 계절성과 추세 전환 ↓</a>
   <a class="tr-link" href="#seasonflow">국내 계절선과 기관 매수 ↓</a>
+  <a class="tr-link" href="#progo">Pro-Go와 실제 기관 매수 ↓</a>
   <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
 </div>
 <article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
@@ -262,6 +263,47 @@
   <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/seasonflow.md">검증 결과와 실패 사례 ↗</a>
 </details>
 <script src="seasonflow.js"></script>
+<details class="paper" id="progo">
+  <summary>Pro-Go 교차는 기관 매수를 보여줄까?</summary>
+  <p>윌리엄스의 <a href="https://www.prorealcode.com/wp-content/uploads/2017/07/progo2.jpg">미국 30년물 국채선물 차트</a>에서 두 선의 간격을 읽었습니다. 위쪽 가격 막대로 계산한 간격과 비교해 보세요. 0선을 통과하면 두 선이 교차합니다.</p>
+  <div id="pg-status" role="status">차트를 불러오는 중입니다.</div>
+  <div id="pg-content" hidden>
+    <div class="sf-examples" role="group" aria-label="갭 방향 선택">
+      <button type="button" data-gap="reverse" aria-pressed="true">전일 종가 − 시가</button>
+      <button type="button" data-gap="direct" aria-pressed="false">시가 − 전일 종가</button>
+    </div>
+    <div class="ib-legend"><span>그림에서 측정</span><span>가격으로 재현</span></div>
+    <div id="pg-source" role="img" aria-label="공개 차트 85봉의 두 선 사이 간격과 가격으로 재현한 간격"></div>
+    <p id="pg-fit" aria-live="polite"></p>
+    <h3>국내 급락 뒤 10거래일</h3>
+    <p>아래는 전일 종가에서 시가를 뺀 방식으로 고정했습니다. 추가 191종목에서 교차 여부를 더해도 다음 10일의 기관 순매수 예측 오차가 줄지 않았습니다.</p>
+    <div class="ib-comparison">
+      <div>상향 교차 있음<strong>50.0%</strong>다음 10일 기관 순매수 392/784건</div>
+      <div>상향 교차 없음<strong>45.0%</strong>다음 10일 기관 순매수 428/952건</div>
+    </div>
+    <div class="sf-examples" role="group" aria-label="SK하이닉스 사례">
+      <button type="button" data-case="2026-08-07">교차에도 순매도</button>
+      <button type="button" data-case="2025-04-11">교차와 순매수</button>
+      <button type="button" data-case="2019-05-24">교차 없이 순매수</button>
+    </div>
+    <div class="ib-controls">
+      <label>종목<select id="pg-stock"></select></label>
+      <label>첫 급락일<select id="pg-origin"></select></label>
+    </div>
+    <div class="ib-legend"><span>장중선</span><span>역방향 갭선</span></div>
+    <div id="pg-lines" role="img" aria-label="급락일 종가 대비 장중 변화와 역방향 갭의 14일 이동평균"></div>
+    <p id="pg-hits"></p>
+    <p id="pg-flow"></p>
+    <div id="pg-outcome" aria-live="polite"></div>
+    <details><summary>계산 방식과 해석의 한계</summary>
+      <p>장중선은 종가에서 시가를 뺀 값의 14일 평균입니다. 역방향 갭선은 전일 종가에서 시가를 뺀 값의 14일 평균입니다. 두 선은 급락일 종가 대비 %로 표시합니다. 회색 세로선은 상향 교차일입니다.</p>
+      <p>급락 후 10일간의 수급을 11일째 확인하고, 12일째 시가부터 63거래일 수익을 비교합니다. 이후 수급은 사후 확인용입니다. 배당과 거래비용은 제외했습니다.</p>
+      <p>그림 한 장으로 추정한 보조 지표입니다. 한국 인터뷰에서 쓴 지표인지 확인되지 않았으며 연간 예상선과 별개입니다.</p>
+    </details>
+  </div>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/progo.md">수식과 연도별 검증 ↗</a>
+</details>
+<script src="progo.js"></script>
 <div class="fc-top">
   <h2>단기 주기선과 인터뷰 재현</h2>
   <div class="fc-modes" role="group" aria-label="분석 기준일">

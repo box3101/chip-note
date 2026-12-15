@@ -59,6 +59,8 @@ SK하이닉스의 기관 순매수 10건 중 9건은 판단일 종가가 이미 
 
 ## 가격으로 수급을 추정할 수 있나
 
+[후속 연구](progo.md)에서 공개 그림의 갭 방향을 검토했다. 아래 수치는 시가−전일 종가 방식으로 계산한 기존 결과다. 후속 연구는 반대 부호와 교차 시점도 비교했다.
+
 [ProGo 참고 구현](https://algolang.io/docs/reference/indicators/momentum-and-oscillators/)은 윌리엄스의 저서에 근거해 종가에서 시가를 뺀 장중 변화와 시가에서 전일 종가를 뺀 갭을 각각 14일 평균한다. 여기서는 10일째까지의 14개 거래일을 쓰므로 급락일과 그 이전 자료도 포함된다. 장중 평균이 갭 평균보다 높으면 양수로 분류한 것은 칩노트의 비교 기준이다. 윌리엄스가 사용한 정확한 매매 조건은 미확인이다.
 
 [Williams A/D 공개 수식](https://infront-portfolio-manager.helpcenter.infront.co/en/pm/latest/williams-accumulation-distribution)은 종가 상승일에 종가에서 당일 저가와 전일 종가 중 낮은 값을 뺀다. 하락일에는 종가에서 당일 고가와 전일 종가 중 높은 값을 빼고 보합은 0이다. 1~10일 합계가 양수인지 비교했다.
