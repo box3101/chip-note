@@ -1,4 +1,26 @@
 #natural{min-width:0;scroll-margin-top:115px;margin:0 0 26px;overflow-wrap:anywhere;color:#182940}
+#ibm{margin:0 0 26px;scroll-margin-top:115px;min-width:0;color:#374e69;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#ibm h2{font-size:clamp(19px,3vw,24px);margin:0;color:#182940}
+#ibm p{margin:10px 0}
+.ib-controls,.ib-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ib-comparison div{background:#edf4ff;border-radius:10px;padding:11px;font-size:13px}
+.ib-comparison strong{display:block;color:#143873;font-size:20px}
+#ibm select{width:100%;min-width:0;display:block;min-height:40px;padding:6px 7px;margin-top:4px;border-radius:8px;border:1px solid #cbd7e9;background:white;font:inherit;color:#19458d}
+#ibm label{min-width:0}
+#ibm summary{cursor:pointer;font-weight:650}
+#ib-track,.ib-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#ib-pos{flex:1;min-width:100px;accent-color:#2355c9}
+#ib-value{font-variant-numeric:tabular-nums}
+.ib-legend span:before{content:"";display:inline-block;border-top:3px solid #2257c4;width:19px;vertical-align:middle;margin-right:5px}
+#ib-prior:before{border-top:3px dashed #c65117}
+#ib-plot svg{width:100%;height:auto;display:block;stroke:none}
+#ib-plot text{fill:#405470;stroke:none;font:12px system-ui}
+#ib-trade{background:#f0f5ff;border-left:3px solid #2355c9;padding:10px 12px;font-weight:600;color:#143873}
+@media(max-width:550px){
+ .ib-controls{grid-template-columns:1fr}
+ #ib-value{width:100%}
+ #ibm .ib-comparison div{font-size:12px;padding:9px}
+}
 #natural [hidden]{display:none!important}
 #natural h2{font-size:clamp(19px,3vw,24px);margin:0}
 #natural :is(button,select){font:inherit;font-size:14px;min-height:40px;min-width:0;cursor:pointer;background:white;border:1px solid #cbd7e9;border-radius:9px;padding:7px 10px;color:#19458d}

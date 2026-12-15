@@ -6,6 +6,9 @@
 
 ## 화면과 분석
 
+- [IBM 계절성과 추세 전환](https://box3101.github.io/chip-note/#ibm)에서 매년 10월 15일 이후 시세와 이전 연도 평균을 비교합니다. [전문가 매수의 대용 지표와 Pinch/Paunch, 추세 이탈 검증](method/october.md)에는 손실과 미진입 사례도 포함했습니다.
+- [36차 필터와 연도 비중의 한계](method/ceiling.md)에서 원본 없이 계산한 선과 원본 전체를 보고 얻은 상관 상한을 구분했습니다.
+
 - [닮은 해 찾기](https://box3101.github.io/chip-note/#ranked)에서 2023·2024·2026년 공개선과 과거 연도 상위 5개, 하위 5개, 전체 55개의 합성선을 비교합니다. [선택 기준과 연도별 검증 결과](method/ranked.md)를 확인하세요.
 
 - [2024년 공개선과 비교](https://box3101.github.io/chip-note/#oak)에서 Oak Harvest가 소개한 윌리엄스의 자연주기선과 과거 종가로 만든 다우·S&P 500 후보를 겹쳐 봅니다. [사전 기준과 24개 조합의 결과](method/oak.md)를 확인하세요.

@@ -50,10 +50,10 @@ def build(d,p,year):
     return ranks,project(pool),project(moves),project(moves[ids].mean(1))
 
 
-def reference(root,year):
+def reference(root,year,prefix="rank"):
     if year!=2024:
         ref=next(row for row in archive("trace-data.js") if row["year"]==year)
-        return np.array(ref["values"],float),lambda z,tag:masks(root,ref,z,tag,"rank")
+        return np.array(ref["values"],float),lambda z,tag:masks(root,ref,z,tag,prefix)
     _,marks,xx,mid,mask,_=read_chart(root)
     pos=positions(dates(year),marks)
     where=pos[(pos>=xx[0])&(pos<=xx[-1])]
@@ -61,11 +61,11 @@ def reference(root,year):
     y=-np.interp(where,xx,mid)
     selected=(xx>=where[0])&(xx<=where[-1])
     ref=mask[:,selected]
-    artifact(root,"2024-rankref",ref)
+    artifact(root,"2024-"+prefix+"ref",ref)
     def render(z,tag):
         v=y.min()+np.ptp(y)*(z-z.min())/np.ptp(z)
         image=raster(xx[selected],where,-v,TOP,BOTTOM,2.4)
-        artifact(root,"2024-rank"+tag,image)
+        artifact(root,"2024-"+prefix+tag,image)
         return dict(changed=int((ref^image).sum()))
     return y,render
 
