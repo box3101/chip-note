@@ -84,6 +84,7 @@
 
 <div class="fc-top">
   <h1>시장 예상 차트</h1>
+  <a class="tr-link" href="#weekly">코스피 방송선과 재현선 ↓</a>
   <a class="tr-link" href="#natural">자연주기선 만들기 ↓</a>
   <a class="tr-link" href="#ibm">IBM 계절성과 추세 전환 ↓</a>
   <a class="tr-link" href="#seasonflow">국내 계절선과 기관 매수 ↓</a>
@@ -97,6 +98,42 @@
 <script src="blend-data.js"></script>
 <script src="blend.js"></script>
 <script src="price-path.js"></script>
+<details class="paper" id="weekly">
+  <summary>코스피 방송선과 재현선 비교</summary>
+  <p>2026년 11월 2일 기준 방송 그래프를 주별로 읽었습니다. 파란 선의 예측 구간은 <strong>1월 초에 가장 높고 1월 25일 주에 끝납니다.</strong> 인터뷰에서 말한 2월 중순까지는 그려져 있지 않습니다.</p>
+  <div class="ib-controls">
+    <label>과거 가격으로 만든 선<select id="wk-method">
+      <option value="B20">20년 계절 평균</option>
+      <option value="B15">15년 계절 평균</option>
+      <option value="B10">10년 계절 평균</option>
+      <option value="B5">5년 계절 평균</option>
+      <option value="C4">4년 간격 평균</option>
+      <option value="C5">5년 간격 평균</option>
+      <option value="C10">10년 간격 평균</option>
+      <option value="sine">주기 3개 합성</option>
+    </select></label>
+    <label>표시 범위<select id="wk-range"><option value="49">예측 12주</option><option value="0">전체 62주</option></select></label>
+  </div>
+  <div class="ib-legend"><span>방송 그림 측정값</span><span id="wk-name">20년 계절 평균</span></div>
+  <div id="wk-plot" role="img" aria-label="방송 그림과 재현선의 상대적인 높이"></div>
+  <label id="wk-track">주차 선택 <input type="range" min="49" max="61" value="50" id="wk-pos"></label>
+  <output id="wk-read" for="wk-pos"></output>
+  <div class="ib-comparison" aria-live="polite">
+    <div>12주 방향 일치<strong id="wk-hits"></strong><span id="wk-first"></span></div>
+    <div>재현선 최고점<strong id="wk-peak"></strong>방송선은 1월 초</div>
+  </div>
+  <p id="wk-desc"></p>
+  <details><summary>세로축과 재현 오차 해석</summary>
+    <p>방송선에서 1월 4일 주와 11일 주의 높이 차이는 약 0.5픽셀입니다. 주간 방향 일치 횟수에는 이런 작은 차이도 포함됩니다. 고점 날짜는 한 주 이상 달라질 수 있습니다.</p>
+    <p>각 선에서 11월 2일 값을 빼고, 그날까지 50개 값의 표준편차로 나눴습니다. 세로축은 상대적인 높이입니다. 실제 코스피 가격이나 수익률을 뜻하지 않습니다.</p>
+    <p id="wk-diagnostic"></p>
+    <p>방송사는 윌리엄스가 제공한 자료를 다시 그렸습니다. 이 비교는 같은 그림을 본 뒤 진행한 탐색입니다. 실제 투자 성과나 새로운 연도의 적중률을 측정하지 않았습니다.</p>
+  </details>
+  <a class="tr-link" href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=621s">방송 화면 보기 ↗</a>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/kospi_cycle/weekly.md">8개 후보 검증 결과 ↗</a>
+</details>
+<script src="weekly-audit-data.js"></script>
+<script src="weekly-audit.js"></script>
 <article class="paper" id="natural" aria-labelledby="nc-title">
   <div class="fc-top">
     <h2 id="nc-title">자연주기선 실험</h2>

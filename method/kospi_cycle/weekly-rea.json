@@ -1,0 +1,14 @@
+{
+  "nc-wk-mean": {
+    "id": "ev_18919df8c3640d0fa06704726f66dcaa54ce50cffbdfc4b9d8503ec5cd1c27e1",
+    "changed": 2238,
+    "before": "f26146b9b32284878bd408bb14485e41878f4ed53f9c19962521b799c1c41fd8",
+    "after": "e0fb6388c9f3c550ea4cf174a355fa508eb3eb9cf7ae79b765bc2ef4e958ba0b"
+  },
+  "nc-wk-sine": {
+    "id": "ev_e5bd820aeff8ff16045bcd1b2a1fb521bcf87a298993e2ae4c2ebb54cc49364f",
+    "changed": 2264,
+    "before": "f26146b9b32284878bd408bb14485e41878f4ed53f9c19962521b799c1c41fd8",
+    "after": "85b42699676447ddb5e55d9bdeec2d24d108fe283a63aa40a8c70a51901e9246"
+  }
+}

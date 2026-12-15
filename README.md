@@ -6,6 +6,8 @@
 
 ## 화면과 분석
 
+- [코스피 방송선과 재현선](https://box3101.github.io/chip-note/#weekly)에서 11월 2일 기준 방송선과 가격만 쓴 8개 후보를 비교합니다. [주봉 검산 보고서](method/kospi_cycle/weekly.md)에는 20년 계절 평균이 첫 주에 어긋난 이유와 표본을 바꾼 결과를 정리했습니다.
+
 - [Pro-Go와 실제 기관 매수](https://box3101.github.io/chip-note/#progo)에서 미국 국채선물 공개 그림의 두 선을 가격으로 재현하고, 국내 199종목의 상향 교차와 기관 순매매를 비교합니다. [검증 보고서](method/progo.md)에서 갭의 부호에 따라 교차의 의미가 어떻게 달라지는지 확인할 수 있습니다.
 
 - [국내 계절선과 기관 매수](https://box3101.github.io/chip-note/#seasonflow)에서 첫 급락 후 11거래일째 만든 계절선과 실제 주가를 비교합니다. [검증 보고서](method/seasonflow.md)에는 과거 같은 시기와 무작위 날짜의 비교, SK하이닉스에서 놓친 상승과 손실 사례가 있습니다.
