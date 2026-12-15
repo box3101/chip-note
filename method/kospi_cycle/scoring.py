@@ -67,3 +67,20 @@ def variants(series):
         base = np.asarray(series, float) if form == "raw" else detrend(series)
         for lead in LEADS:
             yield form, lead, shift_forward(base, lead)
+
+
+def null_threshold(target_fit, fit_idx, n_series: int, length: int,
+                   sets: int = 1000, seed: int = 0, q: float = 0.95):
+    """무작위 보행 n_series개를 실제와 같은 격자로 시험했을 때 세트별 최고 r의 q 분위수."""
+    rng = np.random.default_rng(seed)
+    best = []
+    for _ in range(sets):
+        top = -1.0
+        for _ in range(n_series):
+            walk = np.cumsum(rng.standard_normal(length))
+            for _, _, v in variants(walk):
+                r = pearson(target_fit, v[fit_idx])
+                if r == r and r > top:
+                    top = r
+        best.append(top)
+    return float(np.quantile(best, q)), best

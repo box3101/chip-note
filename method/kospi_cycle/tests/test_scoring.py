@@ -33,3 +33,15 @@ def test_turning_points_and_timing_error():
     assert kinds == [1, -1, 1, -1]
     shifted = scoring.shift_forward(t, 2)
     assert scoring.timing_error(t, shifted, gap=4) == 2.0
+
+
+def test_null_threshold_deterministic_and_bounded():
+    rng = np.random.default_rng(1)
+    length = 400
+    fit_idx = np.arange(300, 348)
+    target = np.cumsum(rng.standard_normal(48))
+    q1, best1 = scoring.null_threshold(target, fit_idx, n_series=3, length=length, sets=20, seed=7)
+    q2, _ = scoring.null_threshold(target, fit_idx, n_series=3, length=length, sets=20, seed=7)
+    assert q1 == q2
+    assert len(best1) == 20
+    assert -1.0 <= q1 <= 1.0
