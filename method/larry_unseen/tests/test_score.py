@@ -46,3 +46,20 @@ def test_verdict_pass_and_fail():
     v2 = sc.verdict(targets, noise)
     assert v2["pass"] is False
     assert len(v2["placebo"]) == 51
+
+
+def test_rank_p_exact_alpha():
+    placebo = list(np.linspace(0.0, 1.0, 51))
+    # 위약 51개 중 49개만 넘으면 p = 3/52 > 0.025 → 불통과
+    m49 = (placebo[48] + placebo[49]) / 2
+    p = sc.rank_p(m49, placebo)
+    assert abs(p - 3 / 52) < 1e-12 and not (p <= sc.ALPHA)
+    # 전부 넘으면 p = 1/52 <= 0.025
+    assert abs(sc.rank_p(2.0, placebo) - 1 / 52) < 1e-12
+    assert sc.rank_p(2.0, placebo) <= sc.ALPHA
+
+
+def test_verdict_keys():
+    t = np.linspace(0, 12, 365)
+    v = sc.verdict([np.sin(t)], [np.sin(t)])
+    assert set(v) == {"m", "p", "placebo_max", "placebo", "pass"}

@@ -49,12 +49,21 @@ def change_corr(measured: np.ndarray, cand: np.ndarray) -> float:
     return corr(dm[ok], dc[ok])
 
 
-def verdict(targets: list[np.ndarray], cands: list[np.ndarray]) -> dict:
-    """targets[i] 와 cands[i] 는 같은 그림. 평균 변화 상관 m 과 위약 분포로 판정."""
+def rank_p(m: float, placebo) -> float:
+    """정확한 순위 p값. m 이 위약 전부보다 클 때만 1/(n+1) 이 된다."""
+    pl = np.asarray(placebo, float)
+    return float((1 + (pl >= m).sum()) / (len(pl) + 1))
+
+
+def verdict(targets: list[np.ndarray], cands: list[np.ndarray], detrend: bool = False) -> dict:
+    """targets[i] 와 cands[i] 는 같은 그림. 평균 변화 상관 m 과 위약 분포로 판정.
+
+    detrend 는 위약 이동에 추세 제거를 쓸지 (C2 True, C1 False).
+    """
     m = float(np.mean([change_corr(t, c) for t, c in zip(targets, cands)]))
-    shifted = [placebo_shifts(c) for c in cands]
+    shifted = [placebo_shifts(c, detrend) for c in cands]
     placebo = [float(np.mean([change_corr(t, s[k]) for t, s in zip(targets, shifted)]))
                for k in range(51)]
-    q = float(np.quantile(placebo, 1 - ALPHA))
-    return {"m": m, "q975": q, "placebo": placebo,
-            "pass": bool(m > q and m > 0.0)}
+    p = rank_p(m, placebo)
+    return {"m": m, "p": p, "placebo_max": float(max(placebo)), "placebo": placebo,
+            "pass": bool(p <= ALPHA and m > 0.0)}

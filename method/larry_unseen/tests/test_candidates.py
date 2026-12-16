@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 import pandas as pd
 import candidates as cd
@@ -56,3 +57,47 @@ def test_shifts_are_51_weekly_rolls():
     assert s.shape == (51, 365)
     np.testing.assert_array_equal(s[0], np.roll(y, 7))
     np.testing.assert_array_equal(s[50], np.roll(y, 357))
+
+
+def _weekly_band_ratio(x):
+    """차분 신호에서 주기 6.5~7.5칸 대역의 파워 밀도 / 나머지 대역 파워 밀도.
+
+    백색잡음이면 약 1, 7일 톱니가 있으면 크게 커진다.
+    """
+    x = np.asarray(x, float) - np.mean(x)
+    pw = np.abs(np.fft.rfft(x)) ** 2
+    per = np.full(len(pw), np.inf)
+    per[1:] = len(x) / np.arange(1, len(pw))
+    band = (per >= 6.5) & (per <= 7.5)
+    rest = ~band
+    rest[0] = False
+    return pw[band].mean() / pw[rest].mean()
+
+
+def test_c2_has_no_weekly_sawtooth():
+    # 무작위 걷기 잡음의 대역 비중은 약 4%라 2% 문턱이 불가능해 밀도 비율로 본다.
+    # 옛 코드는 아래 시드에서 비율 5.9~36.8, 새 코드는 1.4 이하.
+    for seed in (0, 1, 4):
+        r = _weekly_band_ratio(np.diff(cd.c2(fake_prices(seed=seed), 2020)))
+        assert r < 2.5, (seed, r)
+
+
+def test_c2_raises_when_history_too_short():
+    p = fake_prices(start="2005-01-01")
+    with pytest.raises(ValueError):
+        cd.c2(p, 2020)
+
+
+def test_c1_raises_when_history_too_short():
+    p = fake_prices(start="2012-01-01")
+    with pytest.raises(ValueError):
+        cd.c1(p, 2020)
+
+
+def test_detrended_shift_has_no_wrap_jump():
+    y = np.linspace(0, 10, 365) + 0.1 * np.sin(np.arange(365) / 5)
+    plain = cd.placebo_shifts(y)
+    det = cd.placebo_shifts(y, detrend=True)
+    assert det.shape == (51, 365)
+    assert np.abs(np.diff(plain, axis=1)).max() > 9
+    assert np.abs(np.diff(det, axis=1)).max() < 1
