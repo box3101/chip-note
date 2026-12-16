@@ -1,0 +1,44 @@
+[
+ {
+  "name": "forecast2006final.gif",
+  "year": 2006,
+  "sha256": "70556116780c7f1af78c0aa5484638c9cf831703483b03bb0522f56f1f17557d",
+  "bytes": 5407,
+  "already_seen": false
+ },
+ {
+  "name": "forecast2007final.jpg",
+  "year": 2007,
+  "sha256": "9b1c87f9701727bd5c797c2e275acd9f2f0fb0dec01424dca22f567bfa8c28a3",
+  "bytes": 6269,
+  "already_seen": false
+ },
+ {
+  "name": "forecast2008final.jpg",
+  "year": 2008,
+  "sha256": "ceac430199f2884757b66ff341c6631d477391aa269e94dbf6c8adbe6d40cba4",
+  "bytes": 9458,
+  "already_seen": false
+ },
+ {
+  "name": "forecast2009.jpg",
+  "year": 2009,
+  "sha256": "61cfd58bbe57696ea9cb9b5de9b314b0d87fb3bec5fd4a93712a5506db702d27",
+  "bytes": 10325,
+  "already_seen": false
+ },
+ {
+  "name": "forecast2021.jpg",
+  "year": 2021,
+  "sha256": "4aa7929d34211133abf76da1e4934a27bd48c55fc1e95726589dde4df5fe9527",
+  "bytes": 14139,
+  "already_seen": false
+ },
+ {
+  "name": "forecast2022.jpg",
+  "year": 2022,
+  "sha256": "dcfc2e39ac89fa19b8b664e2c2b109d6dce63a015de0637e08b70679e1ed072b",
+  "bytes": 58474,
+  "already_seen": false
+ }
+]
