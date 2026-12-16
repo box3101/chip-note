@@ -827,8 +827,9 @@ def main() -> None:
         targets.append(y); c1s.append(a); c2s.append(b)
     out = {"n": len(targets), "rows": rows}
     if len(targets) >= 3:
-        out["C1"] = sc.verdict(targets, c1s)
-        out["C2"] = sc.verdict(targets, c2s)
+        out["C1"] = sc.verdict(targets, c1s, detrend=False)
+        out["C2"] = sc.verdict(targets, c2s, detrend=True)
+    out["distinct_years"] = len({r["year"] for r in rows if "year" in r})
     else:
         out["verdict"] = "판정 불가: 채점 그림 3장 미만"
     (HERE / "results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -842,7 +843,7 @@ if __name__ == "__main__":
 - [ ] **Step 2: 실행**
 
 Run: `python -B method/larry_unseen/run.py`
-Expected: `n`, C1·C2의 `m`·`q975`·`pass`. 결과를 보고 어떤 파일도 고치지 않는다.
+Expected: `n`, `distinct_years`, C1·C2의 `m`·`p`·`placebo_max`·`pass`. 결과를 보고 어떤 파일도 고치지 않는다.
 
 - [ ] **Step 3: REA 대조**
 
@@ -885,7 +886,7 @@ git commit -m "처음 보는 래리 예측 그림 채점 결과"
 1. 질문과 동결 커밋 해시
 2. 채점 그림 목록: 사용 그림과 제외 그림·사유. 처음 보는 그림과 이미 본 그림을 별도 표로 분리
 3. 그림별 표: 연도, 측정 칸, C1·C2 높이·변화 상관, B1 높이 상관
-4. 판정: C1·C2 각각 m, q975, 통과 여부
+4. 판정: C1·C2 각각 m, p, 위약 최댓값, 통과 여부. N과 서로 다른 연도 수
 5. 결론: 스펙 9절 문구를 그대로 쓰거나, 통과 시 "N장, 단일 출처, 사후 해석 금지" 한계를 함께 적는다
 6. 교차검토: REA 실행 여부와 범위, 독립 검토 요약
 7. 한계: EP.12 코스피 그림과 도구가 다를 수 있음, 측정 오차, 아카이브 그림의 원래 게시 시점 불확실
