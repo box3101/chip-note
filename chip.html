@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7f9"><title>칩노트 · 시장 예상 차트와 패닉·매집</title>
+<link rel="stylesheet" href="ispark-ui.css">
+<link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="icon" href="chip.svg"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="outlook.css"><link rel="stylesheet" href="dashboard.css"><script defer src="outlook.js"></script>
+<link rel="stylesheet" href="cycles.css"><script defer src="cycle-data.js"></script><script defer src="cycles.js"></script>
+<link rel="stylesheet" href="turns.css"><script defer src="timing-data.js"></script><script defer src="turns.js"></script>
+<link rel="stylesheet" href="feb.css"><script defer src="feb-data.js"></script><script defer src="feb.js"></script>
+<link rel="stylesheet" href="curve.css"><script defer src="curve-data.js"></script><script defer src="curve-engine.js"></script><script defer src="curve.js"></script>
+<link rel="stylesheet" href="interview.css"><script defer src="interview-data.js"></script><script defer src="interview.js"></script>
+<link rel="stylesheet" href="chip3.css"><script defer src="chip3-data.js"></script><script defer src="chip3.js"></script>
+<link rel="stylesheet" href="audit.css"><script defer src="audit-data.js"></script><script defer src="audit.js"></script>
+<link rel="stylesheet" href="panic.css">
+<link rel="stylesheet" href="forecast.css?v=4">
+<script defer src="panic-data.js"></script><script defer src="flow-data.js"></script>
+<script defer src="panic.js"></script><script defer src="forecast-data.js"></script>
+<script defer src="projection-data.js"></script><script defer src="projection.js"></script><script defer src="forecast.js"></script>
+<script defer src="harmonics-data.js"></script><script defer src="harmonics.js"></script>
+<script defer src="confirmation-data.js"></script><script defer src="confirmation.js"></script>
+<script defer src="early-data.js"></script><script defer src="early.js"></script>
+<script defer src="pressure-data.js"></script><script defer src="pressure.js"></script>
+<script defer src="context-data.js"></script><script defer src="context.js"></script>
+<script defer src="desks.js"></script>
+<script defer src="paunch-data.js"></script><script defer src="paunch.js"></script>
+<script defer src="money-data.js"></script><script defer src="money.js"></script>
+<script defer src="four.js"></script>
+<script defer src="memory-data.js"></script><script defer src="memory.js"></script>
+<script defer src="absorb-study.js"></script><script defer src="absorb.js"></script>
+<script defer src="exit.js"></script>
+<script defer src="continuation.js"></script>
+<script defer src="phase.js"></script>
+<script defer src="annual-vote.js"></script>
+<script defer src="steps.js"></script>
+<script defer src="match.js"></script>
+<script defer src="oil-lead.js"></script>
+<script defer src="oil-flow.js"></script>
+<script defer src="conviction.js"></script>
+<script defer src="watch.js"></script>
+<script defer src="entry.js"></script>
+<script defer src="capital.js"></script>
+<link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="natural.css">
+<script defer src="trace-data.js"></script>
+<script defer src="axis-data.js"></script>
+<script defer src="rounding-data.js"></script>
+<script defer src="lags-data.js"></script>
+<script defer src="amplitude-data.js"></script>
+<script defer src="autoc-data.js"></script>
+<script defer src="transfer-data.js"></script>
+<script defer src="spectrum-data.js"></script>
+<script defer src="clockfit-data.js"></script>
+<script defer src="stages-data.js"></script>
+<script defer src="analog-data.js"></script>
+<script defer src="triples-data.js"></script>
+<script defer src="mixture-data.js"></script>
+<script defer src="trace.js"></script>
+<link rel="stylesheet" href="capital.css">
+<link rel="stylesheet" href="entry.css">
+<link rel="stylesheet" href="conviction.css">
+<link rel="stylesheet" href="oil-lead.css">
+<script defer src="annual.js?v=4"></script>
+</head><body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.5L20 12 6.5 19.5Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="idea" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 4.7 11 4.7 15a7.3 7.3 0 0 0 14.6 0C19.3 11 14 6 12 2Z"/><path d="M9 15c0 1.5 1.3 2.8 3 2.8"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 19V9h3v10zm7 0V4h3v15zm7 0v-6h3v6z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.8 7.2-3 6.6-6.6 3 3-6.6z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</defs></svg>
+<header><div class="wrap top"><a class="brand" href="#top"><img src="chip.svg" width="35" height="35" alt="">칩노트</a>
+<div class="ui-tab size-md mainnav"><nav class="ui-tab-inner" aria-label="그래프 바로가기"><a class="ui-tab-item" href="#outlook"><span class="ui-tab-item-label">예상 차트</span></a><a class="ui-tab-item" href="#panic"><span class="ui-tab-item-label">패닉·매집</span></a><a class="ui-tab-item" href="#peers"><span class="ui-tab-item-label">8종목 비교</span></a><a class="ui-tab-item" href="#cycles"><span class="ui-tab-item-label">주기 검증</span></a><a class="ui-tab-item" href="#demand"><span class="ui-tab-item-label">수요·이익</span></a><a class="ui-tab-item" href="#earn"><span class="ui-tab-item-label">실적·주가</span></a><a class="ui-tab-item" href="#oil"><span class="ui-tab-item-label">유가</span></a></nav></div>
+<button type="button" class="src ui-button variant-outline size-md shape-rounded" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></div></header>
+<main class="wrap" id="top">
+<section id="outlook">
+
+<div class="fc-top">
+  <h1>시장 예상 차트</h1>
+  <a class="tr-link" href="#weekly">코스피 방송선과 재현선 ↓</a>
+  <a class="tr-link" href="#natural">자연주기선 만들기 ↓</a>
+  <a class="tr-link" href="#ibm">IBM 계절성과 추세 전환 ↓</a>
+  <a class="tr-link" href="#seasonflow">국내 계절선과 기관 매수 ↓</a>
+  <a class="tr-link" href="#progo">Pro-Go와 실제 기관 매수 ↓</a>
+  <a class="tr-link" href="#will">WillTrend와 WillStop ↓</a>
+  <a class="tr-link" href="#axis">윌리엄스 원본과 날짜별 비교 ↓</a>
+</div>
+<article class="paper" id="generate" aria-label="과거 종가로 예상선 생성"></article>
+<script src="path-engine.js"></script>
+<script src="path-history.js"></script>
+<script src="path-test.js"></script>
+<script src="blend-data.js"></script>
+<script src="blend.js"></script>
+<script src="price-path.js"></script>
+<details class="paper" id="weekly">
+  <summary>코스피 방송선과 재현선 비교</summary>
+  <p>2026년 11월 2일 기준 방송 그래프를 주별로 읽었습니다. 파란 선의 예측 구간은 <strong>1월 초에 가장 높고 1월 25일 주에 끝납니다.</strong> 인터뷰에서 말한 2월 중순까지는 그려져 있지 않습니다.</p>
+  <div class="ib-controls">
+    <label>과거 가격으로 만든 선<select id="wk-method">
+      <option value="B20">20년 계절 평균</option>
+      <option value="B15">15년 계절 평균</option>
+      <option value="B10">10년 계절 평균</option>
+      <option value="B5">5년 계절 평균</option>
+      <option value="C4">4년 간격 평균</option>
+      <option value="C5">5년 간격 평균</option>
+      <option value="C10">10년 간격 평균</option>
+      <option value="sine">주기 3개 합성</option>
+    </select></label>
+    <label>표시 범위<select id="wk-range"><option value="49">예측 12주</option><option value="0">전체 62주</option></select></label>
+  </div>
+  <div class="ib-legend"><span>방송 그림 측정값</span><span id="wk-name">20년 계절 평균</span></div>
+  <div id="wk-plot" role="img" aria-label="방송 그림과 재현선의 상대적인 높이"></div>
+  <label id="wk-track">주차 선택 <input type="range" min="49" max="61" value="50" id="wk-pos"></label>
+  <output id="wk-read" for="wk-pos"></output>
+  <div class="ib-comparison" aria-live="polite">
+    <div>12주 방향 일치<strong id="wk-hits"></strong><span id="wk-first"></span></div>
+    <div>재현선 최고점<strong id="wk-peak"></strong>방송선은 1월 초</div>
+  </div>
+  <p id="wk-desc"></p>
+  <details><summary>세로축과 재현 오차 해석</summary>
+    <p>방송선에서 1월 4일 주와 11일 주의 높이 차이는 약 0.5픽셀입니다. 주간 방향 일치 횟수에는 이런 작은 차이도 포함됩니다. 고점 날짜는 한 주 이상 달라질 수 있습니다.</p>
+    <p>각 선에서 11월 2일 값을 빼고, 그날까지 50개 값의 표준편차로 나눴습니다. 세로축은 상대적인 높이입니다. 실제 코스피 가격이나 수익률을 뜻하지 않습니다.</p>
+    <p id="wk-diagnostic"></p>
+    <p>방송사는 윌리엄스가 제공한 자료를 다시 그렸습니다. 이 비교는 같은 그림을 본 뒤 진행한 탐색입니다. 실제 투자 성과나 새로운 연도의 적중률을 측정하지 않았습니다.</p>
+  </details>
+  <a class="tr-link" href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=621s">방송 화면 보기 ↗</a>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/kospi_cycle/weekly.md">8개 후보 검증 결과 ↗</a>
+</details>
+<script src="weekly-audit-data.js"></script>
+<script src="weekly-audit.js"></script>
+<article class="paper" id="natural" aria-labelledby="nc-title">
+  <div class="fc-top">
+    <h2 id="nc-title">자연주기선 실험</h2>
+    <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/natural.md">계산과 검증 ↗</a>
+  </div>
+  <span id="drift"></span>
+  <span id="ripple"></span>
+  <span id="oak"></span>
+  <span id="ranked"></span>
+  <div id="nc-tabs" role="group" aria-label="자연주기선 작업">
+    <button type="button" data-nc="demo">제작사 예시</button>
+    <button type="button" data-nc="dow">윌리엄스 연간선</button>
+    <button type="button" data-nc="drift">추세와 굴곡</button>
+    <button type="button" data-nc="ripple">단기파와 등락 누적</button>
+    <button type="button" data-nc="oak">2024 공개선</button>
+    <button type="button" data-nc="ranked">닮은 해 찾기</button>
+    <button type="button" data-nc="make">종가로 만들기</button>
+  </div>
+  <p id="nc-grid" hidden>2024년 자연주기선 8번 그림 · 지수명 미표기<br>기사를 읽고 계산선을 고정한 뒤 처음 대조했습니다. 월 눈금은 2023년 평일 간격에 더 가까워 아래 날짜는 2024년 달력으로 환산한 추정치입니다.</p>
+  <div class="nc-pair" id="nc-compare">
+    <label><span id="nc-panel-title">공개 그림</span><select id="nc-panel"></select></label>
+    <label><span id="nc-rule-title">재현 방식</span><select id="nc-rule"></select></label>
+  </div>
+  <div id="nc-ranking" hidden>
+    <p id="nc-window"></p>
+    <div id="nc-groups" role="group" aria-label="계산에 쓸 이듬해 선택">
+      <button type="button" data-set="Top">상위 5개<span></span></button>
+      <button type="button" data-set="Bottom">하위 5개<span></span></button>
+      <button type="button" data-set="all">전체 55개<span></span></button>
+    </div>
+    <p id="nc-selected"></p>
+    <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/ceiling.md">36차 필터가 굴곡을 얼마나 지웠을까? ↗</a>
+  </div>
+  <div class="nc-pair" id="nc-input" hidden>
+    <label>시장<select id="nc-market"></select></label>
+    <label>그릴 연도<select id="nc-year"></select></label>
+    <label>과거 연도<select id="nc-period"></select></label>
+    <label>이동평균과 휴장일<select id="nc-span"><option value="182">182일 · 보간</option><option value="126">126일 · 제외</option></select></label>
+    <label>배음 개수<select id="nc-terms"><option>1</option><option>4</option><option selected>12</option><option>24</option></select></label>
+    <button type="button" id="nc-save">연간선 CSV 저장</button>
+  </div>
+  <p id="nc-summary" aria-live="polite"></p>
+  <div id="nc-switch" role="group" aria-label="선의 높이 또는 변화량" hidden>
+    <button type="button" data-diff="0" aria-pressed="true">연간 높이</button>
+    <button type="button" data-diff="5" aria-pressed="false">5칸 변화</button>
+  </div>
+  <div id="nc-key"><span id="nc-origin">그림 측정값</span><span id="nc-model">종가 계산선</span></div>
+  <div id="nc-chart" role="img" aria-label="월별 자연주기선"></div>
+  <label id="nc-track">날짜 확인 <input type="range" id="nc-pos" min="0" value="0"><output for="nc-pos" id="nc-val"></output></label>
+  <div id="nc-ripple" hidden>
+    <p id="nc-match" aria-live="polite"></p>
+    <div id="nc-points" role="group" aria-label="원본 고점과 저점으로 이동"></div>
+    <p id="nc-years"></p>
+    <details id="nc-order" hidden>
+      <summary>비슷한 해와 그 이듬해 55쌍 보기</summary>
+      <p id="nc-rho"></p>
+      <div tabindex="0" role="region" aria-label="과거 연도 유사도 순위">
+        <table>
+          <thead><tr><th scope="col">순위</th><th scope="col">비교한 해</th><th scope="col">유사도</th><th scope="col">이듬해</th><th scope="col">재현도</th></tr></thead>
+          <tbody id="nc-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <details id="nc-spacing">
+      <summary>날짜와 별개로 굴곡 간격이 비슷한가요?</summary>
+      <p>한 칸 변화가 1~12칸 뒤의 변화와 얼마나 비슷한지 비교합니다. 파란 선은 원본, 주황 점선은 과거 5개 해를 무작위로 골라 만든 500개 선의 중앙값입니다.</p>
+      <div id="nc-profile" role="img" aria-label="시차별 자기상관 비교"></div>
+      <p id="nc-distance"></p>
+    </details>
+    <a id="nc-paper" href="https://github.com/box3101/chip-note/blob/main/method/ripple.md">짧은 파동과 등락 누적 검증 ↗</a>
+  </div>
+  <p id="nc-note"></p>
+  <p id="nc-units">각 선의 최저·최고를 0과 100으로 표시합니다. 높이는 연중 상대 위치이며 수익률이나 목표 가격을 뜻하지 않습니다.</p>
+  <div id="nc-bound" hidden>
+    <strong id="nc-reversals"></strong>
+    <table>
+      <caption>원본 전체에 맞춰도 남는 최대 오차의 최솟값 · 달력 기준</caption>
+      <thead><tr><th scope="col">배음</th><th scope="col">높이 반올림</th><th scope="col">변화 반올림</th></tr></thead>
+      <tbody id="nc-limits"></tbody>
+    </table>
+    <p>반올림으로 모든 점을 맞추려면 오차가 0.5눈금 이하여야 합니다. 그림에서 복원한 정수 높이와 날짜가 정확하다고 가정했습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/drift.md">추세와 반올림 검증 보고서 ↗</a>
+  </div>
+  <a id="nc-source" target="_blank" rel="noopener">원본 그림 확인 ↗</a>
+</article>
+<script src="natural-engine.js"></script>
+<script src="natural-data.js"></script>
+<script src="drift-data.js"></script>
+<script src="ripple-data.js"></script>
+<script src="oak-data.js"></script>
+<script src="ranked-data.js"></script>
+<script src="natural.js"></script>
+<article class="paper" id="ibm" aria-labelledby="ib-title">
+  <div class="fc-top">
+    <h2 id="ib-title">IBM 계절성과 추세 전환</h2>
+    <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/october.md">인터뷰와 검증 ↗</a>
+  </div>
+  <p>10월 15일 이후 첫 거래일 시가부터 연말까지, 1994~2025년 배당 조정 기준</p>
+  <div class="ib-comparison">
+    <div>IBM 상승<strong>19 / 32년</strong>평균 +2.94%</div>
+    <div>같은 기간 SPY 상승<strong>27 / 32년</strong>평균 +4.61%</div>
+  </div>
+  <div class="ib-controls">
+    <label>비교 연도<select id="ib-year"></select></label>
+    <label>추세 전환 전에 볼 조건<select id="ib-rule">
+      <option value="both">두 조건 모두</option><option value="flow">Money Flow 추정</option>
+      <option value="turn">Pinch/Paunch 추정</option><option value="trend">추가 조건 없음</option>
+    </select></label>
+  </div>
+  <p id="ib-stats"></p>
+  <div class="ib-legend"><span>IBM 실제</span><span id="ib-prior"></span></div>
+  <div id="ib-plot" role="img" aria-label="10월 15일 이후 IBM 실제 누적 수익률과 이전 연도 평균"></div>
+  <label id="ib-track">날짜별 조건 <input type="range" id="ib-pos" min="0" value="0"><output id="ib-value" for="ib-pos"></output></label>
+  <p id="ib-flags"></p>
+  <div id="ib-trade" aria-live="polite"></div>
+  <p id="ib-sample"></p>
+  <details><summary>조건과 추세 전환을 어떻게 구분했나요?</summary>
+    <p>인터뷰에서 언급한 계절 구간에 칩노트의 가정을 적용했습니다. 주황 점선은 이전 연도의 같은 구간을 진행률별로 평균했습니다. 매년 길이가 달라 날짜가 정확히 일치하지 않습니다.</p>
+    <p>최근 20거래일 안에 Money Flow 추정치가 74를 넘었는지, 하락 추세에서 Pinch/Paunch 추정치가 40을 넘고 처음 꺾였는지 봅니다. 두 조건은 다른 날에 생길 수 있습니다. 실제 전문가 순매수는 확인할 수 없습니다.</p>
+    <p>조건을 충족한 날 종가가 직전 5거래일 최고 종가를 넘으면 다음 시가에 한 번 진입합니다. 직전 5거래일 최저 종가를 밑돌면 다음 시가에 종료하고, 그 전까지 유지하면 연말 종가로 마칩니다. 비용·세금과 대기 중 이자는 제외했습니다.</p>
+  </details>
+</article>
+<script src="october-data.js"></script>
+<script src="october.js"></script>
+<details class="paper" id="seasonflow">
+  <summary>국내 계절선과 기관 매수</summary>
+  <p>급락 후 기관이 순매수하고 주가가 반등했을 때, 계절선이 오르는 종목만 골랐다면 어땠을까요?</p>
+  <div class="ib-comparison">
+    <div>돌파 436건 모두 진입<strong>+3.62%</strong>205건 상승</div>
+    <div>계절선 상승 258건만 진입<strong>+1.89%</strong>미진입 178건 포함</div>
+  </div>
+  <p>기존 8종목을 제외한 168종목의 사건별 평균입니다. 미진입은 0%로 계산했습니다. 계절선 조건을 추가하면 평균이 낮아졌습니다.</p>
+  <details>
+    <summary>Pinch/Paunch 전환까지 겹친 131건은?</summary>
+    <p>계절선이 오른 74건 중 40건(54.1%), 나머지 57건 중 21건(36.8%)이 상승했습니다. 하지만 미진입을 포함하면 평균은 +2.76%로 131건 전부 진입한 +3.03%보다 낮았습니다.</p>
+    <p>무작위 날짜로 만든 대조군 1,000개 중 405개가 계절선 선별과 같거나 더 높은 평균을 냈습니다. 신호로 채택하지 않은 탐색 결과입니다.</p>
+  </details>
+  <div id="sf-status" role="status">사례를 불러오는 중입니다.</div>
+  <div id="sf-content" hidden>
+    <div class="sf-examples" role="group" aria-label="대표 급락 사례">
+      <button type="button" data-sf="miss">놓친 상승</button>
+      <button type="button" data-sf="loss">예상과 반대</button>
+      <button type="button" data-sf="hit">상승 일치</button>
+      <button type="button" data-sf="fail">세 조건 뒤 손실</button>
+    </div>
+    <div class="ib-controls">
+      <label>종목<select id="sf-stock"></select></label>
+      <label>첫 급락일<select id="sf-origin"></select></label>
+    </div>
+    <p id="sf-flow"></p>
+    <p id="sf-condition"></p>
+    <div class="ib-legend"><span>실제 종가</span><span id="sf-prior">과거 계절선</span></div>
+    <div id="sf-plot" role="img" aria-label="급락 11거래일 후 종가 대비 계절선과 실제 종가 변화율"></div>
+    <label id="sf-track">거래일 확인 <input id="sf-pos" type="range" min="0" max="63" value="0"></label>
+    <output id="sf-value" for="sf-pos"></output>
+    <div id="sf-outcome" aria-live="polite"></div>
+    <details><summary>판단 시점과 참조한 과거 날짜</summary>
+      <p>첫 급락 뒤 1~10거래일의 기관 순매매를 11일째 확인합니다. 그날 종가를 0%로 두고 과거 같은 월일에서 출발한 63거래일 경로를 평균했습니다. 이전 경로가 3개 미만이면 계절선을 그리지 않습니다.</p>
+      <p>11~20일째 직전 5일 최고 종가를 처음 넘으면 그날의 계절선과 마지막 예상값을 비교합니다. 회색 점선은 돌파일입니다. 수익률은 돌파 다음 시가부터 급락 후 74일째 종가까지입니다. 배당·비용은 제외했습니다.</p>
+      <p>Pinch/Paunch는 급락일부터 11일째까지 8봉 ADX로 추정한 보조 조건입니다. 기관 수급은 실제 순매매 수량입니다. 윌리엄스의 원래 공식은 확인되지 않았습니다.</p>
+      <p id="sf-anchors"></p>
+    </details>
+  </div>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/seasonflow.md">검증 결과와 실패 사례 ↗</a>
+</details>
+<script src="seasonflow.js"></script>
+<details class="paper" id="progo">
+  <summary>Pro-Go 교차는 기관 매수를 보여줄까?</summary>
+  <p>윌리엄스의 <a href="https://www.prorealcode.com/wp-content/uploads/2017/07/progo2.jpg">미국 30년물 국채선물 차트</a>에서 두 선의 간격을 읽었습니다. 위쪽 가격 막대로 계산한 간격과 비교해 보세요. 0선을 통과하면 두 선이 교차합니다.</p>
+  <div id="pg-status" role="status">차트를 불러오는 중입니다.</div>
+  <div id="pg-content" hidden>
+    <div class="sf-examples" role="group" aria-label="갭 방향 선택">
+      <button type="button" data-gap="reverse" aria-pressed="true">전일 종가 − 시가</button>
+      <button type="button" data-gap="direct" aria-pressed="false">시가 − 전일 종가</button>
+    </div>
+    <div class="ib-legend"><span>그림에서 측정</span><span>가격으로 재현</span></div>
+    <div id="pg-source" role="img" aria-label="공개 차트 85봉의 두 선 사이 간격과 가격으로 재현한 간격"></div>
+    <p id="pg-fit" aria-live="polite"></p>
+    <h3>국내 급락 뒤 10거래일</h3>
+    <p>아래는 전일 종가에서 시가를 뺀 방식으로 고정했습니다. 추가 191종목에서 교차 여부를 더해도 다음 10일의 기관 순매수 예측 오차가 줄지 않았습니다.</p>
+    <div class="ib-comparison">
+      <div>상향 교차 있음<strong>50.0%</strong>다음 10일 기관 순매수 392/784건</div>
+      <div>상향 교차 없음<strong>45.0%</strong>다음 10일 기관 순매수 428/952건</div>
+    </div>
+    <div class="sf-examples" role="group" aria-label="SK하이닉스 사례">
+      <button type="button" data-case="2026-08-07">교차에도 순매도</button>
+      <button type="button" data-case="2025-04-11">교차와 순매수</button>
+      <button type="button" data-case="2019-05-24">교차 없이 순매수</button>
+    </div>
+    <div class="ib-controls">
+      <label>종목<select id="pg-stock"></select></label>
+      <label>첫 급락일<select id="pg-origin"></select></label>
+    </div>
+    <div class="ib-legend"><span>장중선</span><span>역방향 갭선</span></div>
+    <div id="pg-lines" role="img" aria-label="급락일 종가 대비 장중 변화와 역방향 갭의 14일 이동평균"></div>
+    <p id="pg-hits"></p>
+    <p id="pg-flow"></p>
+    <div id="pg-outcome" aria-live="polite"></div>
+    <details><summary>계산 방식과 해석의 한계</summary>
+      <p>장중선은 종가에서 시가를 뺀 값의 14일 평균입니다. 역방향 갭선은 전일 종가에서 시가를 뺀 값의 14일 평균입니다. 두 선은 급락일 종가 대비 %로 표시합니다. 회색 세로선은 상향 교차일입니다.</p>
+      <p>급락 후 10일간의 수급을 11일째 확인하고, 12일째 시가부터 63거래일 수익을 비교합니다. 이후 수급은 사후 확인용입니다. 배당과 거래비용은 제외했습니다.</p>
+      <p>그림 한 장으로 추정한 보조 지표입니다. 한국 인터뷰에서 쓴 지표인지 확인되지 않았으며 연간 예상선과 별개입니다.</p>
+    </details>
+  </div>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/progo.md">수식과 연도별 검증 ↗</a>
+</details>
+<script src="progo.js"></script>
+<details class="paper" id="will">
+  <summary>WillTrend는 언제 방향을 바꿨을까?</summary>
+  <p id="wt-status" role="status"></p>
+  <div id="wt-content" hidden>
+  <p>공개 차트의 선과 과거 고가·저가·종가로 만든 추정선을 겹쳤습니다. 선이 바뀌는 날과 가상 매매일을 나눠 확인하세요.</p>
+  <div class="sf-examples" role="group" aria-label="추세 전환 사례">
+    <button type="button" data-will="2020-03-03">3월 반등 실패</button>
+    <button type="button" data-will="2020-03-26">3월 재진입</button>
+    <button type="button" data-will="2020-06-26">6월 종가 이탈</button>
+    <button type="button" data-will="2020-07-31">7월 추세 전환</button>
+    <button type="button" data-will="cc">코코아 두 선 비교</button>
+  </div>
+  <h3 id="wt-title"></h3>
+  <div class="ib-legend"><span>종가</span><span>공개 WillTrend</span><span>재현선</span><span id="wt-stop" hidden>공개 WillStop</span></div>
+  <div id="wt-plot" role="img" aria-labelledby="wt-title"></div>
+  <label id="wt-track">봉 선택 <input id="wt-pos" type="range" min="0" max="161" value="0"></label>
+  <output id="wt-read" for="wt-pos"></output>
+  <p id="wt-case" aria-live="polite"></p>
+  <p id="wt-note"></p>
+  <details><summary>수식과 측정 오차</summary>
+    <p>오늘 고가와 저가의 중간값이 직전 선을 넘으면 상승, 밑돌면 하락으로 봅니다. 상승 중에는 중간값의 최고치에서 최근 66일 실제 변동폭(TR) 단순평균의 2.236배를 빼고, 기존 선보다 낮아지지 않게 합니다. 하락 중에는 반대로 계산합니다.</p>
+    <p>알파벳은 완성된 162봉의 평균 절대오차가 0.75픽셀입니다. 9월 2일 장중 값은 별도로 검산했습니다. 2013년 코코아는 계산선을 한 봉 뒤로 표시했습니다. WillStop의 원래 계산법은 확인되지 않았습니다.</p>
+  </details>
+  <h3>국내에서도 도움이 됐을까?</h3>
+  <div class="ib-controls">
+    <label>대상<select id="wt-stock"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="KOSPI">코스피</option></select></label>
+    <label>비교 기간<select id="wt-era"><option value="2016">2016~2026</option><option value="2005">2005~2015</option></select></label>
+    <label>보유 조건<select id="wt-rule"><option value="mid">추정선 상승 상태</option><option value="close">종가가 추정선 위</option><option value="channel">11일 고저 돌파</option></select></label>
+    <label>가상 거래<select id="wt-trade"></select></label>
+  </div>
+  <div class="ib-comparison" id="wt-stats" aria-live="polite"></div>
+  <p id="wt-summary"></p>
+  <p id="wt-outcome"></p>
+  <p>국내 비교는 전날 확인하고 다음 거래일 시가에 매매합니다. 편도 비용 0.1%를 적용하고 배당과 현금 이자는 제외했습니다. 2026년은 12월 11일까지입니다. 모두 칩노트의 모의 실험입니다.</p>
+  <a class="tr-link" href="https://github.com/box3101/chip-note/blob/main/method/will.md">공개 자료와 검산 보고서 ↗</a>
+  </div>
+</details>
+<script src="will.js"></script>
+<div class="fc-top">
+  <h2>단기 주기선과 인터뷰 재현</h2>
+  <div class="fc-modes" role="group" aria-label="분석 기준일">
+    <button id="show-now" aria-pressed="true">12월 11일 · 단기 주기선</button>
+    <button id="show-replay" aria-pressed="false">10월 30일 · 인터뷰 재현</button>
+  </div>
+</div>
+<div id="fc-assets" role="group" aria-label="예상 차트 종목">
+  <button data-i="3">코스피</button><button data-i="1">삼성전자</button>
+  <button data-i="2">SK하이닉스</button><button data-i="0">미국 SOX</button>
+</div>
+<article class="paper" id="replay" hidden aria-labelledby="rp-title">
+  <div class="fc-top">
+    <div><h2 id="rp-title"></h2><p id="rp-caption"></p></div>
+    <select id="rp-model" aria-label="인터뷰 재현 방식"></select>
+  </div>
+  <div class="rp-key"><span>10월 30일에 계산한 선</span><span>이후 실제 등락률 · 12월 11일까지</span></div>
+  <div id="rp-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input id="rp-range" type="range" min="0" max="96" value="71" aria-label="재현 차트 날짜"><output id="rp-value" for="rp-range"></output></div>
+  <div id="rp-summary" aria-live="polite"></div>
+  <p id="rp-score"></p>
+  <details id="rp-more"><summary>8개 방식의 결과와 사용한 데이터</summary>
+    <div id="rp-table"></div><p id="rp-source"></p>
+    <p id="rp-dow"></p>
+    <p>윌리엄스는 한국 증시의 12월 초 반등과 이듬해 2월 중순까지의 상승 가능성을 언급했어요. 3월 중순 매수 기회는 반도체 관련 별도 발언이에요. 날짜 표시는 비교용이고 매매 신호가 아니에요.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/projection.md">원본 차트 대조와 재현 방법 ↗</a>　<a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s">인터뷰 ↗</a>
+  </details>
+</article>
+<article class="paper" id="forecast">
+  <div class="fc-top">
+    <div><h2 id="fc-title"></h2><p id="fc-scope"></p></div>
+    <div class="fc-tools"><label><input id="fc-overlay" type="checkbox" checked> 과거 주기선 겹치기</label>
+    <select aria-label="주기선 추정식" id="fc-model">
+      <option value="1">B식 · 21·42·63일 평균</option>
+      <option value="0">A식 · 21·63일 가중</option>
+    </select></div>
+  </div>
+  <div id="fc-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input id="fc-range" type="range" min="0" max="132" value="66" aria-label="차트 날짜"><output id="fc-value" for="fc-range"></output></div>
+  <div id="fc-turns" role="group" aria-label="주기선 전환점 후보로 이동"></div>
+  <p id="fc-check"></p>
+  <details><summary>윌리엄스 공개 차트와 어떻게 다른가요?</summary>
+    <p>칩노트가 공개 그림에서 추정한 주기선이에요. 기준일에서 132거래일 전부터 과거 등락률을 옮겨 그렸어요. 주기선의 높이는 가격이나 기대 수익률을 뜻하지 않아요. 고점과 저점은 양옆의 변동 폭이 큰 내부 전환점이라 전체 최고·최저와 다를 수 있어요.</p>
+    <p>국내 종가는 패닉 분석과 같은 네이버 자료예요. 아래의 과거 연구는 다른 시세 자료를 사용해 12월 11일 삼성전자와 SK하이닉스 종가가 달라요. 두 시세로 계산한 향후 66거래일 주기선은 반올림 오차 안에서 일치했어요. 미국 SOX의 과거 주기선은 기존 연구에 저장된 등락률로 복원한 근삿값이에요.</p>
+    <a href="#curve">공개 차트와 비교 ↓</a>　<a href="#audit">추정식 검증 ↓</a>
+  </details>
+</article>
+<div id="fc-state"></div>
+<article id="trace" class="paper" aria-labelledby="tr-title">
+  <div class="fc-top">
+    <h2 id="tr-title"><span id="transfer"></span><span id="yearpool"></span><span id="spectrum"></span><span id="timing"></span><span id="stages"></span><span id="amplitude"></span><span id="lags"></span><span id="rounding"></span><span id="axis"></span><span id="analog"></span><span id="mixture"></span>래리 윌리엄스의 자연주기선 복원</h2>
+    <a id="tr-original" target="_blank" rel="noopener">원본 그림 열기 ↗</a>
+  </div>
+  <p id="tr-source"></p>
+  <div class="tr-controls">
+    <label>공개 그림<select id="tr-year"><option value="0">2026 다우</option><option value="1">2023 다우 추정</option></select></label>
+    <label>그리는 방식<select id="tr-fit">
+      <option value="transfer">세 연도 선택 규칙 재검사</option>
+      <option value="autoc">Auto-C 유사 연도 비교</option>
+      <option value="spectrum">강한 주기 3개 연장</option>
+      <option value="timing">과거 5개 해의 시간축 비교</option>
+      <option value="stages">반올림 순서 비교</option>
+      <optgroup label="연도 비중과 변동 폭 검증"><option value="lagselected">앞 절반에서 연도와 비중 선택</option><option value="lagequal">동일 비중 · 배율과 높이 맞춤</option><option value="lagdirect">변동 폭 평균 · 높이 조정 없음</option><option value="lagtransfer">2023년 비중을 2026년에 적용</option></optgroup>
+      <optgroup label="공개 그림에서 복원"><option value="step" selected>한 칸씩 계단 높이</option><option value="week">다섯 칸마다 직선</option><option value="h4">연간 4차 합성파</option></optgroup>
+      <optgroup label="정수 눈금과 반올림"><option value="round5">그림에서 역산 · 5칸 평균</option><option value="round10">그림에서 역산 · 10칸 평균</option><option value="round20">그림에서 역산 · 20칸 평균</option><option value="five">종가로 생성 · 5개 연도</option><option value="ten">종가로 생성 · 10개 연도</option></optgroup>
+      <optgroup label="종가 생성기를 공개 그림의 날짜에 대조"><option value="axisE">날짜 맞춤 · 동일 비중</option><option value="axisW">날짜 맞춤 · 유사도 가중</option></optgroup>
+      <optgroup label="과거 다우 가격에서 생성"><option value="main">닮은 3개 해의 이듬해</option><option value="every">과거 전체 평균</option><option value="decade">끝자리가 같은 해 평균</option></optgroup>
+      <optgroup label="공개선에 과거 가격을 맞춘 실험"><option value="prefix">세 해 · 앞 절반만 맞춤</option><option value="whole">세 해 · 전체 맞춤</option><option value="partial">여러 해 · 앞 절반만 맞춤</option><option value="mix">여러 해 · 전체 맞춤</option></optgroup>
+    </select></label>
+    <label>확대 범위<select id="tr-zoom"><option value="0">연간 전체</option><option value="1">주변 40칸</option><option value="2">주변 12칸</option></select></label>
+  </div>
+  <div id="tr-pool" hidden>
+    <div id="tr-pool-options">
+      <div class="tr-jump" role="group" aria-label="선택할 과거 연도 후보">
+        <button type="button" data-pool="auto">전체 연도</button>
+        <button type="button" data-pool="decade">10년 간격</button>
+        <button type="button" data-pool="shifted">1년 이동</button>
+      </div>
+    </div>
+    <div id="tr-transfer-options" hidden>
+      <div class="tr-jump" role="group" aria-label="세 연도 선택 방법">
+        <button type="button" data-transfer="shift">시차 유지</button>
+        <button type="button" data-transfer="rank">순위 유지</button>
+        <button type="button" data-transfer="best">한 해 최적</button>
+        <button type="button" data-transfer="bothshift">공통 시차</button>
+        <button type="button" data-transfer="bothrank">공통 순위</button>
+      </div>
+    </div>
+    <p id="tr-pool-note"></p>
+    <strong id="tr-selected"></strong>
+  </div>
+  <div id="tr-waves" hidden>
+    <div class="tr-jump" role="group" aria-label="주기 선택 방식">
+      <button type="button" data-wave="peaks">진폭 상위</button>
+      <button type="button" data-wave="bands">장·중·단기</button>
+      <button type="button" data-wave="balanced">같은 진폭</button>
+      <button type="button" data-wave="oracle">원본 전체 맞춤</button>
+    </div>
+    <p id="tr-wave-note"></p>
+    <strong id="tr-periods"></strong>
+  </div>
+  <div id="tr-timing" hidden>
+    <div class="tr-jump" role="group" aria-label="시작일과 속도 선택 방식">
+      <button type="button" data-clock="plain">미조정</button>
+      <button type="button" data-clock="speed">흐름 맞춤</button>
+      <button type="button" data-clock="turn">고저점 맞춤</button>
+      <button type="button" data-clock="oracle">원본 앞쪽 맞춤</button>
+    </div>
+    <p id="tr-clock-note"></p>
+  </div>
+  <div id="tr-stages" hidden>
+    <label>연도별 비중<select id="tr-policy">
+      <option value="locked">앞 절반에서 고른 비중 유지</option>
+      <option value="refit">방식마다 앞 절반에서 다시 선택</option>
+      <option value="fixed">모든 해 동일 비중 · 원본 높이 미사용</option>
+    </select></label>
+    <div class="tr-jump" role="group" aria-label="반올림 위치">
+      <button type="button" data-stage="last">마지막만</button>
+      <button type="button" data-stage="change">연도별 변화량</button>
+      <button type="button" data-stage="height">연도별 높이</button>
+      <button type="button" data-stage="step">합성 후 변화량</button>
+    </div>
+    <p id="tr-stage-note"></p>
+  </div>
+  <div id="tr-kind" hidden>
+    <div class="tr-jump" role="group" aria-label="연도별 입력 방식">
+      <button type="button" data-kind="sign">등락 방향</button>
+      <button type="button" data-kind="price">가격 변동 폭</button>
+      <button type="button" data-kind="log">로그 수익률</button>
+    </div>
+    <p id="tr-kind-note"></p>
+  </div>
+  <div class="tr-key"><span>파란 선의 중앙값</span><span id="tr-legend">선택한 복원선</span></div>
+  <div id="tr-chart" role="img" aria-label="자연주기선 측정값과 선택한 복원선의 겹침"></div>
+  <div class="tr-scrub">
+    <button id="tr-prev" type="button" aria-label="이전 칸">‹</button>
+    <input id="tr-at" type="range" min="0" step="1" aria-label="그래프 가로 위치">
+    <button id="tr-next" type="button" aria-label="다음 칸">›</button>
+  </div>
+  <output id="tr-value" for="tr-at tr-fit tr-year"></output>
+  <div class="tr-jump" aria-label="계단식 복원선의 양 끝값 확대">
+    <button type="button" id="tr-low"></button>
+    <button type="button" id="tr-high"></button>
+    <button type="button" id="tr-half" hidden></button>
+    <button type="button" id="tr-toggle">과거 가격에서 생성</button>
+  </div>
+  <p id="tr-error"></p>
+  <div id="tr-pool-results" hidden>
+    <table>
+      <caption>공통 기간의 원본과 5칸 변화 비교</caption>
+      <thead><tr><th scope="col">선택 방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-pool-rows"></tbody>
+    </table>
+    <p id="tr-pool-test"></p>
+    <div id="tr-pool-links">
+      <div class="tr-jump"><button id="tr-pool-run" type="button">종가만으로 다시 계산</button><a href="#autoc">S&amp;P 500 시연 재현</a></div>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/autoc.md">제작사 영상과 검증 결과 ↗</a>
+    </div>
+    <a id="tr-transfer-report" hidden href="https://github.com/box3101/chip-note/blob/main/method/transfer.md">연도 선택 검증과 한계 ↗</a>
+  </div>
+  <div id="tr-wave-results" hidden>
+    <table>
+      <caption>연간 원본과 5칸씩 비교한 결과</caption>
+      <thead><tr><th scope="col">방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-wave-rows"></tbody>
+    </table>
+    <p id="tr-wave-test"></p>
+    <div class="tr-jump"><button id="tr-wave-run" type="button">종가만으로 다시 계산</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/spectrum.md">주기 선택과 다른 해 교차 적용 결과 ↗</a>
+  </div>
+  <div id="tr-clock-results" hidden>
+    <table>
+      <caption>뒤 절반에서 원본과 5칸 변화를 비교한 결과</caption>
+      <thead><tr><th scope="col">방식</th><th scope="col">변화 상관</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-clock-rows"></tbody>
+    </table>
+    <p id="tr-clock-test"></p>
+    <details><summary>참조 연도별 시작일 이동과 속도</summary><p id="tr-clock-inputs"></p></details>
+    <div class="tr-jump"><button id="tr-clock-run" type="button">원본 없이 다시 계산</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/clockfit.md">시간축 검증 방법과 실패 사례 ↗</a>
+  </div>
+  <div id="tr-stage-results" hidden>
+    <table>
+      <caption>뒤 절반의 정수 눈금 비교</caption>
+      <thead><tr><th scope="col">반올림 위치</th><th scope="col">평균 오차</th><th scope="col">방향 일치</th></tr></thead>
+      <tbody id="tr-stage-rows"></tbody>
+    </table>
+    <p>평균 오차는 표시된 높이와 복원 높이의 차이를 절댓값으로 평균했습니다. 방향은 겹치지 않는 5칸 단위로 비교했습니다.</p>
+    <div class="tr-jump"><button id="tr-stage-worst" type="button">가장 크게 어긋난 날 보기</button></div>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/stages.md">반올림 순서와 오차 하한 검증 ↗</a>
+  </div>
+  <div id="tr-lags" hidden>
+    <strong id="tr-lag-score"></strong>
+    <p id="tr-lag-base"></p>
+    <p id="tr-lag-compare"></p>
+    <div class="tr-jump">
+      <button id="tr-lag-jump" type="button">가린 구간 시작으로 이동</button>
+      <button id="tr-lag-swap" type="button">동일 비중과 비교</button>
+    </div>
+    <details><summary>참조 연도별 비중</summary><p id="tr-lag-years"></p></details>
+    <p>각 칸의 월일에 맞춰 과거 다우의 변화를 합산하고 5칸 평균을 누적했습니다. 주황색 선은 반올림한 결과입니다. 오차와 변화량은 반올림 전 값으로 계산했습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/amplitude.md">가격 변동 폭 검증 ↗</a> ·
+    <a href="https://github.com/box3101/chip-note/blob/main/method/lags.md">등락 방향 검증 ↗</a>
+  </div>
+  <div id="tr-round" hidden>
+    <strong id="tr-result"></strong>
+    <p id="tr-input"></p>
+    <div class="tr-jump"><button id="tr-switch" type="button">종가만으로 만든 선 보기</button></div>
+    <p>역산은 원본 높이를 보고 각 칸의 입력을 고릅니다. 종가 실험은 과거의 실제 등락으로 먼저 계산한 뒤 그림의 추정 날짜에 표시합니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/rounding.md">한 표의 크기와 반올림 검증 ↗</a>
+  </div>
+  <div id="tr-axis" hidden>
+    <strong id="tr-spacing"></strong>
+    <p id="tr-compare"></p>
+    <p id="tr-range"></p>
+    <div class="tr-jump"><button id="tr-replay" type="button">원본 없이 다시 계산</button></div>
+    <p>공개 그림의 날짜를 추정해 이미 만든 선과 대조했습니다. 첫 점을 0으로 맞추고 로그 변화 0.01을 한 눈금으로 놓았습니다. 이 배율은 칩노트의 가정입니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/axis.md">월 눈금과 검은 가격 막대 대조 결과 ↗</a>
+  </div>
+  <div id="tr-limits" hidden>
+    <strong id="tr-limit-title"></strong>
+    <p id="tr-limit-rule"></p>
+    <p id="tr-limit-test"></p>
+    <p>공개선을 보고 과거 연도와 비중을 고른 실험입니다. 미래를 미리 그리는 공식은 아직 확인되지 않았습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/triples.md">전체 조합과 최대 오차 검산 ↗</a>
+  </div>
+  <div id="tr-analog" hidden>
+    <p id="tr-years"></p>
+    <p id="tr-check"></p>
+    <p>변곡점 비교는 두 선을 252칸으로 맞춘 뒤 같은 종류의 고점·저점을 앞뒤 5칸까지 짝지었습니다. 세로 배율은 2023년에 정한 값을 유지했습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/analog.md">가격으로 그린 선과 원본의 차이 ↗</a>
+  </div>
+  <details><summary>어디까지 복원했나요?</summary>
+    <p>공개된 그림의 파란 선을 읽어 높이와 꺾이는 위치를 추정했습니다. 0은 첫 복원점이고 세로 한 눈금은 그림에서 반복되는 계단 하나입니다. 가로 한 칸은 그림의 봉 간격으로 추정한 값입니다.</p>
+    <p>오차는 짝수 열로 선을 맞춘 뒤 홀수 열에서 따로 쟀습니다. 화면에는 전체 열로 다시 맞춘 선을 표시합니다. 작은 오차는 그림이 비슷하다는 뜻입니다. 이 그림을 만드는 가격 입력과 계산식, 코스피 인터뷰에서 사용한 설정은 확인되지 않았습니다.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/trace.md">좌표 추정과 REA 검산 기록 ↗</a>
+  </details>
+</article>
+<details id="annual" class="paper research-panel">
+  <summary>연간 예상 차트 · 2023년과 2026년 공개선 비교 및 2027년 실험</summary>
+  <div id="yr-loading" role="status">연간 경로를 불러오고 있습니다.</div>
+  <div id="yr-body" hidden>
+    <div class="fc-top">
+      <h2 id="yr-title"></h2>
+      <div class="fc-tools">
+        <select id="yr-year" aria-label="연간 비교 시점"></select>
+        <select id="yr-market" aria-label="시장 또는 공개선"></select>
+        <select id="yr-model" aria-label="연간 예상선 계산 방식"></select>
+      </div>
+    </div>
+    <section id="yr-match" hidden>
+      <p id="ma-loading" role="status">과거 연도와 당시 발표 자료를 불러오고 있습니다.</p>
+      <div id="ma-body" hidden>
+        <div class="ma-controls">
+          <select id="ma-asset" aria-label="조건 비교 대상"></select>
+          <select id="ma-year" aria-label="조건 비교 연도"></select>
+          <button id="ma-feb" type="button">2월 중순 보기</button>
+        </div>
+        <p id="ma-cut"></p>
+        <div id="ma-key"><span>가격과 조건</span><span>가격만</span><span id="ma-real">실제 종가</span></div>
+        <div id="ma-plot" role="img" aria-label="연초 대비 과거 5개 연도 평균 등락률 비교"></div>
+        <input type="range" id="ma-week" min="0" max="51" aria-label="비교할 주 선택">
+        <output id="ma-point" for="ma-week"></output>
+        <p id="ma-caption">각 선은 첫 금요일 대비 변화율입니다. 과거 5개 연도의 평균은 목표 수익률이 아닙니다. 휴장일은 직전 종가를 씁니다.</p>
+        <h3>4주 방향 적중 · 2004~2026년</h3>
+        <div id="ma-score"></div>
+        <p id="ma-outcome"></p>
+        <div class="ma-controls">
+          <h3>참조한 다섯 해</h3>
+          <select id="ma-list" aria-label="참조 연도 선택 기준">
+            <option value="full">가격과 당시 조건</option>
+            <option value="price">가격만</option>
+            <option value="revised">개정치 사용 시 · 사후 비교</option>
+          </select>
+        </div>
+        <p id="ma-input"></p>
+        <table id="ma-years" aria-label="과거 연도별 가격 상관과 시장 조건 일치 여부">
+          <thead><tr><th>연도</th><th>가격<br>상관</th><th>금리</th><th>유가</th><th>산업<br>생산</th><th>임기</th><th id="ma-date"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="ma-note"></p>
+        <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/match.md">선정 기준과 실패 사례 ↗</a>
+          <a href="#annual">2026년 공개선 보기</a></div>
+      </div>
+    </section>
+    <section id="yr-steps" hidden>
+      <p id="st-loading" role="status">두 해의 계산 결과를 불러오고 있습니다.</p>
+      <div id="st-body" hidden>
+        <p>2023년 공개선과 주간 변화가 가장 비슷했던 조합을 2026년에 그대로 적용했습니다. 원본 공식은 미확인입니다.</p>
+        <div id="st-controls">
+          <label>참조 연도<select id="st-group">
+            <option value="all">전체</option><option value="fast">최근 3년</option><option value="mid">최근 12년</option>
+            <option value="4">4년 간격</option><option value="5">5년 간격</option><option value="10">10년 간격</option>
+            <option value="near3">유사한 3년</option><option value="near5">유사한 5년</option><option value="rank">유사한 5년 가중</option>
+          </select></label>
+          <label>계산 방식<select id="st-type">
+            <option value="price">등락률 평균</option><option value="day">일별 등락 누계</option><option value="week">주별 등락 누계</option>
+          </select></label>
+          <label>남긴 파동<select id="st-h">
+            <option value="0">원래 경로</option><option value="1">1차</option><option value="4">4차까지</option><option value="24">24차까지</option>
+          </select></label>
+          <label>비교 기준<select id="st-view">
+            <option value="0">선 높이</option><option value="1">직선 추세 제거</option><option value="2">주간 변화량</option>
+          </select></label>
+        </div>
+        <div id="st-key"><span>공개선 측정값</span><span>칩노트 계산</span><button type="button" id="st-default">2023년 1위로 복원</button></div>
+        <div id="st-charts" aria-live="polite"></div>
+        <p id="st-info"></p>
+        <p>전년 12월 11일까지의 자료로 계산했습니다. 각 선의 평균을 0, 표준편차를 1로 맞췄습니다. 상관은 그림을 얼마나 닮았는지 나타냅니다.</p>
+        <p id="st-check"></p>
+        <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/steps.md">계단 측정과 108개 조합 검증 ↗</a>
+          <a href="#natural23">2023년 실제 종가와 비교</a><a href="#annual">2026년 공개선 보기</a></div>
+      </div>
+    </section>
+    <div id="yr-standard">
+    <p id="yr-intro"></p>
+    <div id="yr-feb" hidden></div>
+    <p id="yr-archive" hidden></p>
+    <div id="yr-key"><span id="yr-reference">공개선 측정값</span><span id="yr-calc"></span><span id="yr-actual">실제 주간 종가</span></div>
+    <div id="yr-plot" role="img" aria-label="주별 예상선과 관측된 종가의 표준화 경로"></div>
+    <input type="range" id="yr-week" aria-label="연간 차트에서 주 선택" min="0" max="51" value="0">
+    <output id="yr-point" for="yr-week"></output>
+    <section id="yr-compare" hidden>
+      <h3>4주씩 비교 · 두 선의 방향</h3>
+      <div id="yr-blocks"></div>
+      <p id="yr-focus" aria-live="polite"></p>
+    </section>
+    <p>각 선의 평균을 0, 표준편차를 1로 맞춰 모양을 비교합니다. 높이는 목표가나 수익률을 뜻하지 않습니다. 금요일이 휴장이면 직전 종가를 씁니다.</p>
+    <div id="yr-scores"></div>
+    <p id="yr-result"></p>
+    <p id="yr-method"></p>
+    <button type="button" id="yr-winner" hidden></button>
+    </div>
+    <div class="fc-links" id="yr-links"><a href="https://github.com/box3101/chip-note/blob/main/method/annual.md">측정·검증 보고서 ↗</a>
+      <a href="#match">가격과 시장 조건으로 연도 선택</a>
+      <a href="#steps">다우 2023년·2026년 비교</a>
+      <a href="#annual-vote">연초~2월 중순 비교</a>
+      <a href="#natural23">2023년 자연주기선</a>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/committee.md">두 선과 4주 검증 ↗</a>
+      <a id="yr-source" href="https://ireallytrade.com/forecasts/">공개 원본 ↗</a>
+      <a href="#phase">단기 주기선 비교 ↓</a>
+    </div>
+  </div>
+</details>
+<details id="phase" class="paper research-panel">
+  <summary>예상선 비교 · 과거 성적과 시장 여건으로 선 고르기</summary>
+  <p id="ph-loading" role="status">주기선과 과거 비교 자료를 불러오고 있습니다.</p>
+  <div id="ph-body" hidden>
+    <div class="fc-top">
+      <h2>같은 날 계산한 두 예상선</h2>
+      <div class="fc-tools">
+        <select id="ph-asset" aria-label="주기 분석 대상"></select>
+        <select id="ph-date" aria-label="기준일과 과거 재현"></select>
+        <select id="ph-model" aria-label="132일 고정식과 비교할 방식">
+          <option value="phase">종목별 합성파</option><option value="lag">과거 성적으로 이동일 선택</option>
+          <option value="calendar">계절·4·5·10년 평균</option><option value="blend">합성파와 달력 평균 혼합</option>
+        </select>
+      </div>
+    </div>
+    <section id="selection" aria-labelledby="sl-heading">
+      <div class="fc-top">
+        <h3 id="sl-heading">당시 어떤 선이 기준을 통과했을까?</h3>
+        <select id="sl-horizon" aria-label="선택 성적 평가 기간">
+          <option value="short">2월 중순과 같은 기간</option><option value="full">63거래일</option>
+        </select>
+      </div>
+      <p id="sl-context"></p>
+      <p id="sl-result" role="status">선택 이력을 불러오고 있습니다.</p>
+      <div id="sl-table"></div>
+      <p id="sl-test"></p>
+      <details><summary>통과 기준과 검증 범위</summary>
+        <p>직전 16구간에서 예상선과 실제 종가 흐름의 상관이 양수인 구간이 9개 이상이고, 평균 상관도 양수이며 최근 3구간 중 2개 이상이 양수여야 합니다. 양의 상관은 상승 적중을 뜻하지 않습니다.</p>
+        <p>63일 주가 상승, 5일 VIX 하락, 21일 미국 10년물 금리 하락 중 2개 이상인지로 여건을 구분합니다. 같은 여건이 4회 이상이면 통과선 중 해당 평균 상관이 가장 높은 양수인 선을 고릅니다. 없으면 보류합니다.</p>
+        <p>처음 16구간은 이력을 쌓는 데 썼습니다. 아래 적중 수는 전체 검증 기간의 사후 집계이며 그날의 선택에 쓰지 않았습니다. 이 규칙은 칩노트의 연구 가설입니다.</p>
+        <a href="https://github.com/box3101/chip-note/blob/main/method/selection.md">가설과 실패 사례 ↗</a>
+      </details>
+    </section>
+    <p id="ph-caption"></p>
+    <div id="ph-key"><span id="ph-name"></span><span>132일 고정 B식</span><span id="ph-real">실제 종가 흐름</span></div>
+    <div id="ph-chart" role="img" aria-label="기준일 이후 두 예상선과 관측된 실제 가격의 상대적인 모양"></div>
+    <input id="ph-cursor" type="range" min="0" max="63" aria-label="예상선 날짜 탐색">
+    <output id="ph-point" for="ph-cursor"></output>
+    <p>각 선의 출발점을 0으로 맞추고 크기를 조정했습니다. 세로축은 모양 비교용이며 예상 수익률을 뜻하지 않습니다. 실제 종가는 관측된 구간만 그립니다. 날짜 사이의 상승은 끝값이 더 높다는 뜻이며, 중간에 하락할 수 있습니다.</p>
+    <p id="ph-method"></p>
+    <div id="ph-scores"></div>
+    <p id="ph-verdict"></p>
+    <h2>공개 그림에서 찾은 이동 일수</h2>
+    <div id="ph-public"></div>
+    <p>66~198거래일을 하루씩 옮기며 A·B식과 원본 선의 하루 변화량 상관을 비교했습니다. MS는 과거 구간이며, 애플 두 그림은 일부 겹칩니다. 이 일치도는 주가 예측 정확도를 나타내지 않습니다.</p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/phase.md">검증 결과와 계산 방법 ↗</a><a href="#continuation">급락 후 상승 지속 ↓</a></div>
+  </div>
+</details>
+<details id="continuation" class="paper research-panel">
+  <summary>2월 중순 전망과 급락 후 상승 지속 · 조건별 검증</summary>
+  <p id="ct-loading" role="status">비교 자료를 불러오고 있습니다.</p>
+  <div id="ct-body" hidden>
+    <div class="fc-top"><h2>코스피는 2월 중순까지 올랐을까?</h2>
+      <select id="ct-year" aria-label="비교할 겨울"></select>
+    </div>
+    <p>12월 11일 기준으로 다시 계산한 칩노트 가설입니다. 인터뷰의 12월 7일 전후 반등 전망과 시작일이 달라요.</p>
+    <div id="ct-winter"></div>
+    <p id="ct-result" aria-live="polite"></p>
+    <p id="ct-check"></p>
+    <div class="fc-top"><h2>급락 후 63일째 수익이 났다면</h2>
+      <select id="ct-group" aria-label="반등 종목군"><option value="all">전체 종목</option>
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="others">기존 6종목</option><option value="extra">추가 191종목</option></select>
+    </div>
+    <p>첫 10거래일 기관 순매수 후 12일째 시가에 샀다고 가정했어요. 주기선·SOX·거시 여건에 수급 지속을 더해, 64일 시가부터 126일 종가까지 추가로 오른 비율과 수익률 중앙값을 비교합니다.</p>
+    <div id="ct-bars"></div>
+    <p id="ct-bias"></p>
+    <label for="ct-case">급락일별 사례</label>
+    <select id="ct-case"></select>
+    <div id="ct-signs"></div>
+    <p id="ct-detail" aria-live="polite"></p>
+    <p id="ct-ref"></p>
+    <p>세금·비용·배당을 반영하지 않은 과거 모의 결과입니다. 윌리엄스의 원본 계산식과 일치하는지는 확인되지 않았습니다.</p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/continuation.md">검증 결과와 실패 사례 ↗</a><a href="#exits">매도일별 비교 ↓</a></div>
+  </div>
+</details>
+<details id="exits" class="paper research-panel">
+  <summary>언제 팔았어야 할까? · 63일, 70일, 조건별 매도 비교</summary>
+  <div class="fc-top"><h2>기관 매수 뒤 보유 기간별 성과</h2>
+    <div class="fc-tools">
+      <select id="ex-stock" aria-label="매도 검증 대상">
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="others">기존 6종목</option><option value="extra">추가 191종목</option>
+      </select>
+      <select id="ex-rule" aria-label="차트의 매도 조건">
+        <option value="both">수급과 가격 동반 약세</option><option value="flow">기관 순매수 중단</option>
+        <option value="price">20일 최저 종가 이탈</option><option value="either">둘 중 하나 약세</option>
+        <option value="extend">63일 이후 조건부 연장</option>
+      </select>
+    </div>
+  </div>
+  <p id="ex-note" role="status"></p>
+  <div id="ex-table"></div>
+  <p id="ex-result"></p>
+  <p id="ex-after"></p>
+  <div class="fc-top"><h2>매도 뒤 주가 흐름</h2>
+    <div class="fc-tools">
+      <select id="ex-company" aria-label="매도 사례 종목" hidden></select>
+      <select id="ex-event" aria-label="매도 사례의 급락일"></select>
+    </div>
+  </div>
+  <div id="ex-legend"><span>보유 중</span><span>매도 이후</span><span id="ex-line">직전 20일 최저</span></div>
+  <div id="ex-chart" role="img" aria-label="진입가 대비 종가 등락률과 매도 지점, 전일까지 기관 10일 순매매 방향"></div>
+  <input type="range" id="ex-day" aria-label="진입일부터 주가 확인" min="1" max="126" value="63">
+  <output id="ex-label" for="ex-day"></output>
+  <p id="ex-detail"></p>
+  <p>첫 10일 동안 기관이 순매수한 급락 사례에서 12일째 시가에 진입했어요. 보유 일수는 진입일을 1일로 셉니다. 모든 비교는 거래비용과 배당을 제외한 과거 모의 결과입니다.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/exit.md">청산 조건과 실패 사례 ↗</a><a href="#absorb">진입 시점 비교 ↓</a></div>
+</details>
+<details id="absorb" class="paper research-panel">
+  <summary>급락 직후 매집 신호 · 10일을 기다릴까?</summary>
+  <div class="fc-top"><h2>첫 8거래일의 기관 매수</h2>
+    <div class="fc-tools">
+      <select id="ab-stock" aria-label="매집 연구 종목">
+        <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option>
+        <option value="other">기존 6종목</option><option value="extra">추가 191종목</option>
+      </select>
+      <select id="ab-rule" aria-label="조기 매집 조건">
+        <option value="two">이틀 연속 순매수</option><option value="first">첫 누적 순매수</option>
+        <option value="turn">순매수 전환</option><option value="cross">외국인 매도 동반</option>
+        <option value="speed">매수 강도 증가</option><option value="absorb">거래량 급증과 회복</option>
+      </select>
+    </div>
+  </div>
+  <p id="ab-note" role="status"></p>
+  <div class="fc-top"><label for="ab-event">급락일별 수급 다시 보기</label>
+    <div class="fc-tools"><select id="ab-company" aria-label="사례 차트 종목" hidden></select><select id="ab-event"></select></div>
+  </div>
+  <div id="ab-legend"><span>종가 등락률</span><span>기관 누적</span><span>외국인 누적</span></div>
+  <div id="ab-chart" role="img" aria-label="급락일 이후 종가 변화와 기관 및 외국인 누적 순매매"></div>
+  <input type="range" id="ab-day" min="1" max="11" value="11" aria-label="급락 후 판단 거래일">
+  <output id="ab-label" for="ab-day"></output>
+  <p id="ab-case"></p>
+  <h2>조기 진입과 10일 대기 비교</h2>
+  <p id="ab-paired"></p>
+  <div id="ab-table"></div>
+  <p id="ab-result"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/absorb.md">조건·실패 사례·검증 기록 ↗</a><a href="#memory">10일 수급과 업황 ↓</a></div>
+</details>
+<details id="memory" class="paper research-panel">
+  <summary>반도체 급락과 매집 · 첫 10일에 알 수 있었던 것</summary>
+  <div class="fc-top"><h2>기관 매수를 얼마나 기다려야 했을까?</h2>
+    <select id="mem-stock" aria-label="첫 급락 연구 대상">
+      <option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="extra">추가 191종목</option>
+    </select>
+  </div>
+  <p>13주간 10% 이상 처음 하락한 주의 마지막 거래일이 기준이에요. 이후 기관 순매매 수량을 모아 하루 더 기다리고 다음 시가에 진입했어요. 각 칸은 63거래일 동안 상승한 횟수와 수익률 중앙값입니다.</p>
+  <div id="mem-table"></div>
+  <p id="mem-risk"></p>
+  <h2>첫 10일 순매수 후 청산일을 바꾸면</h2>
+  <div id="mem-exit"></div>
+  <p id="mem-caution"></p>
+  <section id="mem-sector">
+    <div class="fc-top"><h2>급락일에 보였던 업황</h2>
+      <select id="mem-filter" aria-label="메모리 업황 비교">
+        <option value="strong">마이크론이 SOX보다 강세</option><option value="stock">마이크론 재고 감소</option>
+        <option value="lighter">매출 대비 재고 감소</option><option value="dram">D램 가격 하락 폭 축소</option>
+        <option value="nand">낸드 가격 상승</option>
+      </select>
+    </div>
+    <p id="mem-note"></p>
+    <div id="mem-summary"></div>
+    <div class="fc-top"><label for="mem-event">급락일별 기록</label><select id="mem-event"></select></div>
+    <div id="mem-path" aria-live="polite"></div>
+  </section>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/memory.md">공시와 검증 결과 ↗</a><a href="#four">4주 뒤 매집 비교 ↓</a></div>
+</details>
+<details id="four" class="paper research-panel">
+  <summary>급락 4주 뒤 기관 순매수 · 하이닉스와 191종목</summary>
+  <div class="fc-top"><h2>하이닉스에서 보인 차이가 다른 종목에도 있을까?</h2>
+    <div class="fc-tools">
+      <select id="fw-stock" aria-label="4주 검증 종목">
+        <option value="000660">SK하이닉스</option><option value="extra">추가 191종목</option>
+        <option value="005930">삼성전자</option><option value="other">하이닉스 외 기존 7종목</option>
+      </select>
+      <select id="fw-era" aria-label="4주 검증 기간">
+        <option value="all">전체 기간</option><option value="shared">공통 기간 · 2017~2026.08</option>
+        <option value="early">2022년 전 청산</option><option value="late">2022년 이후 판단</option>
+      </select>
+    </div>
+  </div>
+  <p>13주 동안 처음 10% 이상 하락한 주에서 4주 뒤에 판단했어요. 전일까지 기관 순매매를 집계하고 다음 거래일 시가부터 63거래일간 보유한 결과예요.</p>
+  <div class="fc-top"><label for="fw-filter">비교 조건</label>
+    <select id="fw-filter">
+      <option value="buy">기관 20일 순매수</option><option value="post">급락 다음 날부터 기관 순매수</option>
+      <option value="persist">앞뒤 10일 모두 기관 순매수</option><option value="both">연기금 등과 투신 동반 순매수</option>
+      <option value="pinch">기관 + Pinch/Paunch 전환</option><option value="good">기관 + 계절성</option>
+      <option value="turn">기관 + 2주 종가 돌파</option><option value="all">기관 + 전환 + 계절성 + 돌파</option>
+    </select>
+  </div>
+  <p id="fw-info" aria-live="polite"></p>
+  <div id="fw-table"></div>
+  <div id="fw-bars"></div>
+  <p id="fw-risk"></p>
+  <div class="fc-top"><label for="fw-event">조건 충족 사례 · 수익률 낮은 순</label>
+    <select id="fw-event"></select>
+  </div>
+  <div id="fw-path" aria-live="polite"></div>
+  <p>하이닉스에서 처음 찾은 규칙이에요. 공통 기간은 2017년 이후 급락하고 2026년 8월 21일까지 청산한 사례로 한정합니다. 종목 선정과 작은 표본의 영향이 있어 매수 신호로 쓰지 않습니다.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/four.md">비교 방법과 실패 사례 ↗</a><a href="#peers">8종목 비교 ↓</a></div>
+</details>
+<details id="money" class="paper research-panel">
+  <summary>윌리엄스 자금 흐름·매집 지표와 실제 기관 수급</summary>
+  <div class="fc-top">
+    <h2>가격으로 매집을 읽을 수 있을까?</h2>
+    <div class="fc-tools">
+      <select id="mf-stock" aria-label="자금 흐름 차트 선택">
+        <optgroup label="공개 차트 대조">
+          <option value="EXPE">Expedia · 주봉</option><option value="WMT">Walmart · 주봉</option>
+          <option value="IBM">IBM · 주봉</option><option value="SOY">대두 선물 · 일봉</option><option value="AAPL">Apple · 일봉</option>
+        </optgroup>
+        <optgroup label="국내 추정선" id="mf-local"></optgroup>
+      </select>
+      <select id="mf-kind" aria-label="국내 추정선 선택"></select>
+    </div>
+  </div>
+  <p id="mf-desc"></p>
+  <div id="mf-legend"></div>
+  <div class="plot" id="mf-chart" role="img"></div>
+  <input id="mf-range" type="range" aria-label="자금 흐름 차트 날짜" min="0" max="119" value="119">
+  <output id="mf-label" for="mf-range"></output>
+  <p id="mf-note"></p>
+  <div class="fc-top"><h2>실제 기관 순매수와 비교</h2>
+    <select id="mf-test" aria-label="급락 후 가격 지표 조건">
+      <option value="money">일봉 자금 흐름 74 초과</option><option value="cross">일봉 74 상향 돌파</option>
+      <option value="week">완료 주봉 74 초과</option><option value="insider">일봉 매집 지표 상승</option>
+    </select>
+  </div>
+  <p>국내 191종목에서 급락 후 6거래일 내내 급락일 종가를 넘지 못한 422건을 골랐어요. 첫 5일 기준 지표와 같은 기간의 실제 수급, 7일째 시가부터 63거래일 수익을 비교합니다.</p>
+  <div id="mf-table"></div>
+  <p id="mf-result" aria-live="polite"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/money.md">원본 5건과 검증 기록 ↗</a><a href="#desks">실제 기관별 수급 ↓</a></div>
+</details>
+<details id="paunch" class="paper research-panel">
+  <summary>Williams Pinch/Paunch · 공개 주봉과 8봉 ADX 비교</summary>
+  <div class="fc-top">
+    <h2>하락세가 꺾이는 시점 찾기</h2>
+    <div class="fc-tools">
+      <select id="pp-stock" aria-label="핀치·폰치 비교 대상"><option value="SPY">SPY · 원본 대조</option></select>
+      <select id="pp-frame" aria-label="봉 주기"><option value="week">주봉</option><option value="day">일봉</option></select>
+    </div>
+  </div>
+  <p>윌리엄스의 공개 설명은 하락 추세에서 지표가 40을 넘으면 반등을 준비하고, 지표가 꺾이는지 살피는 방식이에요. 8봉 ADX는 공개 그림으로 추정한 식입니다.</p>
+  <div id="pp-legend"></div>
+  <div id="pp-chart" class="plot" role="img"></div>
+  <input id="pp-range" type="range" aria-label="지표 날짜 선택" min="0" max="122" value="122">
+  <output id="pp-label" for="pp-range"></output>
+  <p id="pp-note"></p>
+  <div class="fc-top">
+    <h2>급락 후 반등을 더 잘 가려냈을까?</h2>
+    <select id="pp-test" aria-label="국내 급락 후 조건"><option value="day">일봉 ADX 하락 전환</option><option value="week">주봉 ADX 하락 전환</option><option value="fear">일봉 VIX Fix 상위 5%</option></select>
+  </div>
+  <p>아래는 국내 191종목 중 급락 후 6거래일 동안 종가가 한 번도 급락일 종가를 넘지 않은 422건입니다. 첫 5일 기관 순매수 여부와 지표를 살피고 7일째 시가부터 63거래일을 비교했어요.</p>
+  <div id="pp-table"></div>
+  <p id="pp-result" aria-live="polite"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/paunch.md">공개 자료·계산 방법·실패 사례 ↗</a><a href="#desks">기관 수급별 비교 ↓</a></div>
+</details>
+<details id="desks" class="paper research-panel">
+  <summary>급락 후 5일·10일 · 연기금·투신·사모 수급 비교</summary>
+  <div class="fc-top"><h2>종가가 회복되기 전에 누가 샀을까?</h2></div>
+  <p id="dk-status" role="status">사례를 불러오는 중입니다.</p>
+  <div id="dk-body" hidden>
+    <div class="fc-tools">
+      <select id="dk-stock" aria-label="세부 수급 비교 대상"><option value="new">추가 191종목</option><option value="core">기존 8종목</option><option value="all">전체 199종목</option></select>
+      <select id="dk-days" aria-label="급락 직후 수급 기간"><option value="5">첫 5거래일</option><option value="10">첫 10거래일</option></select>
+      <select id="dk-view" aria-label="종가 회복 기준"><option value="strict">계속 급락일 이하</option><option value="last">판단일 종가만 이하</option><option value="all">회복 여부 무관</option></select>
+      <select id="dk-seller" aria-label="순매도 조건"><option value="all">매도 조건 없음</option><option value="5">개인 순매도</option><option value="6">외국인 순매도</option></select>
+      <select id="dk-actor" aria-label="순매수 주체"></select>
+    </div>
+    <p id="dk-cohort" aria-live="polite"></p>
+    <div id="dk-table"></div>
+    <p id="dk-check"></p>
+    <div class="fc-top"><label for="dk-case">급락일별 사례 · 수익률 낮은 순</label>
+      <select id="dk-side" aria-label="사례 구분"><option value="yes">순매수</option><option value="no">0 이하</option></select>
+      <select id="dk-case"></select>
+    </div>
+    <p id="dk-detail" aria-live="polite"></p>
+    <div id="dk-chart" class="plot" role="img"></div>
+    <p id="dk-risk"></p>
+    <p>2017년부터 2026년 8월 21일까지의 과거 사례입니다. 당시 상장 종목 전체를 대표하지 않으며, 순매매 합계만으로 실제 거래 상대나 매수 목적은 알 수 없어요.</p>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/desks.md">검증 결과와 자료 출처 ↗</a><a href="#fundamentals">실적·업황과 비교 ↓</a></div>
+  </div>
+</details>
+<details id="fundamentals" class="paper research-panel">
+  <summary>하이닉스와 삼성전자 · 급락 당시 실적과 기관 순매수</summary>
+  <div class="fc-top">
+    <h2>업황이 비슷해도 기관이 산 뒤 더 자주 올랐을까?</h2>
+    <select id="cx-stock" aria-label="실적 분석 종목"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option></select>
+  </div>
+  <p id="cx-result"></p>
+  <p>13주간 10% 이상 처음 급락한 뒤 10거래일간 기관 수급을 합산했어요. 11일째 판단하고 다음 날 시가부터 63거래일 수익률을 비교했어요.</p>
+  <div class="fc-top">
+    <strong>당시 조건별로 보기</strong>
+    <div class="fc-tools">
+      <select id="cx-earn" aria-label="직전 분기 대비 변화"><option value="all">실적 전체</option><option value="up">영업이익 개선</option><option value="down">영업이익 악화</option><option value="dram">D램 판매가 하락</option></select>
+      <select id="cx-sox" aria-label="미국 반도체지수 방향"><option value="all">SOX 전체</option><option value="up63">63일 상승</option><option value="down63">63일 하락</option><option value="up21">21일 상승</option><option value="down21">21일 하락</option></select>
+    </div>
+  </div>
+  <div id="cx-table" aria-live="polite"></div>
+  <p id="cx-note"></p>
+  <div id="cx-plot" class="plot" role="img" aria-label="급락일 순으로 본 63거래일 수익률"></div>
+  <div class="fc-top"><label for="cx-case">급락일별 사례</label><select id="cx-case"></select></div>
+  <p id="cx-report"></p>
+  <p id="cx-detail" aria-live="polite"></p>
+  <p id="cx-later"></p>
+  <p id="cx-walk"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/context.md">실패 사례와 연도별 검증 ↗</a><a href="#pressure">8종목 수급 비교 ↓</a></div>
+</details>
+<details id="pressure" class="paper research-panel">
+  <summary>급락 후 10일 · 순매수 전환과 매도세 둔화</summary>
+  <div class="fc-top">
+    <h2>주가가 회복되기 전에 샀을까?</h2>
+    <div class="fc-tools">
+      <select id="ps-who" aria-label="수급 주체"><option value="institution">기관</option><option value="foreign">외국인</option></select>
+      <select id="ps-stock" aria-label="수급 분석 종목"><option value="all">8종목 전체</option></select>
+      <select id="ps-price" aria-label="판단일 가격 조건"><option value="below">급락일 종가 이하</option><option value="all">모든 가격</option></select>
+    </div>
+  </div>
+  <p>13주간 10% 이상 처음 급락한 뒤 10거래일의 수급을 합쳤어요. 11일째 종가로 회복 여부를 판단하고 다음 날 시가부터 63거래일간 비교했어요.</p>
+  <div id="ps-summary" aria-live="polite"></div>
+  <p id="ps-context"></p>
+  <div id="ps-table"></div>
+  <p>급락 후 앞 5일과 뒤 5일을 비교했어요. 매도세 둔화는 뒤 5일에도 순매수로 돌아서지 못했지만 거래량 대비 순매도 비중이 줄어든 경우예요.</p>
+  <div class="fc-top"><label for="ps-event">급락일별 사례 · 수익률 낮은 순</label>
+    <select id="ps-type" aria-label="사례의 수급 조건"></select><select id="ps-event"></select>
+  </div>
+  <p id="ps-case" aria-live="polite"></p>
+  <div id="ps-plot" class="plot" role="img"></div>
+  <p id="ps-strength"></p>
+  <p id="ps-outcome"></p>
+  <p id="ps-ind"></p>
+  <p>가격 흡수 후보는 뒤 5일 순매도 수량이 거래량의 5% 이상인데도 종가가 유지되거나 오른 사례예요. 2005년부터 2026년 12월 11일까지 관측했고, 소수 사례의 결과는 크게 달라질 수 있어요.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/pressure.md">계산 방법과 실패 사례 ↗</a><a href="#early">첫 20거래일 분석 ↓</a></div>
+</details>
+<details id="early" class="paper research-panel">
+  <summary>급락 후 첫 20거래일 · 세 조건이 겹친 날</summary>
+  <div class="fc-top"><h2>첫 충족과 4주 대기 비교</h2>
+    <select id="ea-group" aria-label="비교할 급락 사례"></select>
+  </div>
+  <p>국내 8종목에서 13주간 10% 이상 처음 급락한 뒤, 기관 순매수·VIX 하락·코스피 상승 종목 우세가 함께 나타난 날을 찾았어요.</p>
+  <div id="ea-summary" aria-live="polite"></div>
+  <p id="ea-note"></p>
+  <p id="ea-match"></p>
+  <div class="fc-top"><label for="ea-event">급락일별 사례 · 수익률 낮은 순</label><select id="ea-event"></select></div>
+  <p id="ea-case" aria-live="polite"></p>
+  <div id="ea-plot" class="plot" role="img"></div>
+  <div class="tracktime"><input type="range" id="ea-range" min="1" max="20" value="1" aria-label="급락 후 거래일"></div>
+  <output id="ea-read" for="ea-range"></output>
+  <p>파란 선은 급락일 종가 대비 등락률, 초록 칸은 각 조건이 맞은 날이에요. 주황색 점은 첫 충족일이에요. 날짜 막대를 움직여 계산에 사용한 전일 수급과 시장 자료를 확인하세요.</p>
+  <p>저점 근접은 다음 거래일부터 63거래일 중 첫 5일 안에 최저 종가가 나온 경우예요. 기존 4주 성적을 알기 전에 매수 여부를 결정해야 하므로 두 방식이 겹친 사례는 사후 비교용이에요.</p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/early.md">실패 사례와 계산 방법 ↗</a><a href="#confirmation">4주 검증 보기 ↓</a></div>
+</details>
+<details id="confirmation" class="paper research-panel">
+  <summary>급락 후 저점 검증 · 기관 매집과 시장 회복</summary>
+  <div class="fc-top"><h2>첫 급락 4주 뒤, 저점이 가까웠을까?</h2>
+    <select id="cf-group" aria-label="추가 조건"></select>
+  </div>
+  <p>2017년 이후 국내 8종목을 비교했어요. 판단 다음 날부터 63거래일 중 최저 종가가 첫 5거래일에 나오면 저점 근접으로 셌어요.</p>
+  <div id="cf-summary" aria-live="polite"></div>
+  <p id="cf-risk"></p>
+  <p id="cf-delay"></p>
+  <div class="fc-top"><label for="cf-event">사례별 결과 · 수익률 낮은 순</label><select id="cf-event"></select></div>
+  <div id="cf-case" aria-live="polite"></div>
+  <div class="fc-top"><h2>주기 확인 방식에 따른 예상선</h2>
+    <div class="fc-tools">
+      <select id="cf-asset" aria-label="주기 대조 대상"><option value="KOSPI">코스피</option><option value="005930">삼성전자</option><option value="000660">SK하이닉스</option></select>
+      <select id="cf-model" aria-label="주기 선택과 가중치"></select>
+    </div>
+  </div>
+  <p>2026년 10월 30일 종가까지만 사용한 역설계 실험이에요. 2배·3배 길이에서도 강한 주기가 보이는지 확인했어요.</p>
+  <div class="rp-key"><span>선택한 추정식</span><span>기존 주파수 순차 검증</span></div>
+  <div id="cf-plot" class="plot" role="img"></div>
+  <p id="cf-picks" aria-live="polite"></p>
+  <p id="cf-test"></p>
+  <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/confirmation.md">검증 방법과 실패 사례 ↗</a><a href="https://timingsolution.com/TI/16/index.htm">Q-Spectrum 공개 설명 ↗</a></div>
+</details>
+<details id="harmonics" class="paper research-panel">
+  <summary>윌리엄스의 VIX 예상선과 실제 변동성 비교</summary>
+  <div class="fc-top">
+    <h2>2019년 CMT 발표 차트</h2>
+    <select id="hm-date" aria-label="원본 차트의 마지막 종가 날짜"></select>
+  </div>
+  <p id="hm-note"></p>
+  <div class="hm-key" role="group" aria-label="표시할 선">
+    <label><input type="checkbox" checked> 발표 예상선</label>
+    <label><input type="checkbox" checked> 칩노트 추정선</label>
+    <label><input type="checkbox" checked> 실제 VIX</label>
+  </div>
+  <div id="hm-plot" class="plot" role="img"></div>
+  <p>각 선을 평균 0, 표준편차 1로 맞췄어요. 세로축은 선의 상대적 높이예요.</p>
+  <div id="hm-scores" aria-live="polite"></div>
+  <p id="hm-result"></p>
+  <div class="fc-top">
+    <h2>국내 주기 선택과 배음 검증</h2>
+    <select id="hm-asset" aria-label="주기 검증 종목">
+      <option value="KOSPI">코스피</option><option value="005930">삼성전자</option><option value="000660">SK하이닉스</option>
+    </select>
+  </div>
+  <p>2011~2026년을 63거래일씩 나눠 매번 과거 자료로 주기 3개를 골랐어요. 변곡점은 실제 고점·저점을 같은 종류로 ±5거래일 안에 맞힌 수예요.</p>
+  <div id="hm-table"></div>
+  <p id="hm-feb" aria-live="polite"></p>
+  <p id="hm-robust"></p>
+  <div class="fc-links"><a href="https://cmtassociation.org/wp-content/uploads/2024/01/2019_0821-williams-1.pdf#page=16">발표 자료 ↗</a><a href="https://github.com/box3101/chip-note/blob/main/method/harmonics.md">계산식과 실패 사례 ↗</a></div>
+</details>
+<section id="panic" class="study" aria-labelledby="panic-title">
+  <div class="row section-title"><h2 id="panic-title">패닉과 매집</h2><a href="#how">계산 기준</a></div>
+  <div role="group" id="panic-assets" aria-label="시장과 종목"></div>
+  <noscript>이 화면의 계산 결과를 보려면 자바스크립트를 켜 주세요.</noscript>
+  <section class="box" id="conditions" aria-label="현재 가격과 수급"></section>
+  <section id="compare" aria-labelledby="question">
+    <div class="row section-title"><h2 id="question">수급에 따라 달라진 63거래일</h2><span id="scope"></span></div>
+    <div class="columns">
+      <div class="box comparison">
+        <div class="controls">
+          <label>판단 시점<select id="panic-when"></select></label>
+          <label>수급 기준<select id="who"></select></label>
+          <label id="period-label">급락 발생 연도<select id="panic-period"></select></label>
+        </div>
+        <p id="rule"></p>
+        <div id="results" aria-live="polite"></div>
+        <div id="finding"></div>
+        <details id="robust"><summary>급락 폭과 대기 기간을 바꾸면?</summary><div id="grid"></div></details>
+      </div>
+      <article class="box" id="example" aria-labelledby="example-h">
+        <div class="row"><h3 id="example-h">한 건씩 살펴보기</h3><span id="case-no"></span></div>
+        <div class="row picker">
+          <button type="button" id="prev" aria-label="이전 사례">‹</button>
+          <select id="panic-pick" aria-label="사례 날짜"></select>
+          <button type="button" id="next" aria-label="다음 사례">›</button>
+        </div>
+        <div id="case-detail" aria-live="polite"></div>
+      </article>
+    </div>
+    <details class="box" id="all"><summary>모든 사례와 수급 확인하기</summary><p>판단일을 누르면 위 그래프에 해당 사례가 표시돼요.</p><div id="records"></div></details>
+  </section>
+  <section id="peers" class="box macro" aria-labelledby="peers-h">
+    <h2 id="peers-h">기관 순매수 효과가 다른 종목에서도 나타났을까?</h2>
+    <p>첫 급락 후 판단일 전 거래일까지의 기관 수급을 비교했어요. 이 표는 위 조건과 별도로 <strong>다음 거래일 시가</strong>에 진입해 63번째 거래일 종가까지 측정해요.</p>
+    <div class="controls">
+      <label>대기 기간과 수급<select id="lag"><option value="rows">4주 뒤 · 기관 20일</option><option value="fast">2주 뒤 · 기관 10일 (추가 탐색)</option></select></label>
+      <label>판단 연도<select id="era"><option value="all">2005~2026</option><option>2005~2010</option><option>2011~2018</option><option>2019~2026</option></select></label>
+    </div>
+    <div class="columns">
+      <div>
+        <p>종목을 눌러 위험과 실패 사례를 확인하세요. 각 칸은 상승 건수와 수익률 중앙값이에요.</p>
+        <div id="peer-list"></div>
+      </div>
+      <div id="peer-detail" aria-live="polite"></div>
+    </div>
+    <p>전체 기간 하이닉스는 2주와 4주 뒤의 수급 분류가 25건 모두 같았어요. 2주 뒤 순매수 10건 중 9건은 이미 첫 급락일보다 올랐고, 2주 차 진입 시가에서 4주 차 진입 시가까지 오른 건 6건이에요. 두 결과는 같은 급락을 사용해요.</p>
+    <a href="https://github.com/box3101/chip-note/blob/main/method/flow.md">시기별 검증과 데이터 한계 ↗</a>
+  </section>
+  <section id="oil-flow" class="box macro" aria-labelledby="of-title">
+    <h2 id="of-title">첫 급락 뒤 기관이 살 때, 유가도 돌아섰을까?</h2>
+    <p>13주간 10% 이상 처음 하락한 뒤 4주를 기다렸습니다. 전날까지 20거래일 기관 수급을 보고 다음 거래일 시가부터 63번째 거래일 종가까지 비교했습니다.</p>
+    <p id="of-load" role="status">시장 조건과 수급을 대조하고 있습니다.</p>
+    <div id="of-body" hidden>
+      <div class="of-controls">
+        <label>대상<select id="of-stock"></select></label>
+        <label>기관 수급<select id="of-buy"><option value="0">순매수</option><option value="1">순매수 아님</option></select></label>
+        <label>추가 조건<select id="of-filter"><option value="oil">WTI 저점</option><option value="macro">거시 변수 하락</option><option value="turn">주가 돌파</option><option value="combo">세 조건 모두</option></select></label>
+        <label>미국 자료 시차<select id="of-lag"><option value="0">7일</option><option value="1">14일</option></select></label>
+      </div>
+      <p id="of-rule"></p>
+      <div aria-live="polite">
+        <div id="of-rows"></div>
+        <p id="of-note"></p>
+      </div>
+      <details id="of-cases">
+        <summary>판단일별 조건과 손익 보기</summary>
+        <p>유가·금리·금은 당시 확인 가능한 4주 변화입니다. ↓는 하락, –는 보합 또는 상승입니다. 저점은 2주 뒤 확인한 최근 WTI 저점 후보일입니다.</p>
+        <table><thead><tr><th>판단일<br>WTI 저점</th><th>유가·금리·금<br>주가 돌파</th><th>63일 수익률<br>추가 하락</th><th>추가<br>조건</th></tr></thead><tbody id="of-events"></tbody></table>
+      </details>
+      <details><summary>추가 하락과 회복 기간</summary><div id="of-risk"></div></details>
+      <details><summary>매년 다시 예측한 방향 적중 수</summary><p id="of-walk"></p></details>
+      <p>기관과 WTI 저점이 겹친 하이닉스 6건은 모두 올랐습니다. 하지만 유가 조건으로 걸러진 4건에도 상승이 3건 있었습니다. 표본이 작고 같은 급락이 여러 종목에 겹칩니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-flow.md">191종목 대조와 실패 사례 ↗</a><a href="#watch">월별 관심종목 ↓</a><a href="#conviction">기관 매수 강도와 실적 ↓</a><a href="#oil-lead">WTI 변곡점 차트 ↓</a></div>
+    </div>
+  </section>
+  <section id="watch" class="box macro" aria-labelledby="wl-heading">
+    <h2 id="wl-heading">실적이 좋은 주식을 미리 골랐다면?</h2>
+    <p>매월 191종목 중 최대 20개를 골랐습니다. 13주 동안 처음 10% 이상 하락한 종목이 직전 달 명단에 있었는지 확인하고 4주 뒤 수급을 봤습니다.</p>
+    <p id="wl-load" role="status">월별 명단과 급락 사례를 불러오고 있습니다.</p>
+    <div id="wl-body" hidden>
+      <div class="cv-controls">
+        <label>비교 기준<select id="wl-field">
+          <option value="pick">직전 달 명단 편입</option>
+          <option value="deep">편입 후 고점 대비 20% 하락</option>
+          <option value="trend">편입 후 200일선 상승</option>
+          <option value="cool">편입 당시 주가와 매출 성장</option>
+          <option value="turn">편입 후 2주 종가 돌파</option>
+        </select></label>
+        <label>판단 4주 차<select id="wl-flow"><option value="buy">기관 순매수</option><option value="all">전체 급락</option><option value="other">순매수 아님</option></select></label>
+        <label>판단 시기<select id="wl-period"><option value="all">전체 기간</option><option value="early">2017~2021</option><option value="late">2022년 이후</option></select></label>
+      </div>
+      <p id="wl-rule"></p>
+      <div id="wl-results" aria-live="polite"></div>
+      <p id="wl-base"></p>
+      <details><summary>10% 하락 후 다음 시가에 팔았다면?</summary><div id="wl-stop"></div></details>
+      <details><summary>추가 하락과 회복 기간</summary><div id="wl-risk"></div></details>
+      <p>별도로 대조한 기존 8종목에서 기관 순매수 후 20% 이상 상승한 비율은 편입 기준 충족 4/10, 미충족 7/18로 차이가 작았습니다.</p>
+      <h3>조건 충족 사례 · 손실이 큰 순서</h3>
+      <select id="wl-case" aria-label="조건을 충족한 급락 사례"></select>
+      <div id="wl-detail" aria-live="polite"></div>
+      <h3>과거 월말 관심종목</h3>
+      <p>두 분기 연속 전년 동기보다 매출과 영업이익이 늘고 흑자였으며 최신 영업이익률이 개선된 회사입니다. 두 매출 성장률 중 낮은 값이 높은 순으로 최대 20곳을 남겼습니다.</p>
+      <label>명단 기준일 · 위 사례 선택과 별도로 조회<select id="wl-month"></select></label>
+      <p id="wl-count"></p>
+      <div id="wl-list"></div>
+      <p>회사명을 누르면 선별에 쓴 최신 공시를 볼 수 있습니다. 4분기는 연간에서 3분기 누적을 뺀 추정값입니다. 관측 자료는 2026년 8월 21일까지이며 현재 추천 목록으로 사용할 수 없습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/watch.md">월말 선별과 실패 사례 ↗</a><a href="#entry">급락 후 진입 시점 비교 ↓</a><a href="#conviction">기관 매수 강도와 실적 ↓</a></div>
+    </div>
+  </section>
+  <section id="entry" class="box macro" aria-labelledby="en-heading">
+    <h2 id="en-heading">첫 급락 뒤 몇 주를 기다릴까?</h2>
+    <p>직전 달 관심종목에서 급락한 237건 중 9개 시점을 모두 비교할 수 있는 213건을 추렸습니다. 주간 마감 후 판단하고 다음 종목 거래일 시가에 진입합니다.</p>
+    <p id="en-load" role="status">진입 시점별 결과를 불러오고 있습니다.</p>
+    <div id="en-body" hidden>
+      <div class="cv-controls">
+        <label>진입 기준<select id="en-rule"></select></label>
+        <label>첫 급락 시기<select id="en-era"><option value="all">2017~2026</option><option value="early">2017~2021</option><option value="late">2022년 이후</option><option value="omit">2020년 제외</option></select></label>
+        <label>청산 기준<select id="en-hold"><option value="r63">각각 63일 보유</option><option value="common">같은 날 청산</option></select></label>
+      </div>
+      <h3>대기 기간별 평균 수익률</h3>
+      <p id="en-hint"></p>
+      <div id="en-bars" role="group" aria-label="해당 주에 조건 없이 진입한 평균 수익률"></div>
+      <div aria-live="polite">
+        <h3 id="en-title"></h3>
+        <div id="en-result"></div>
+        <p id="en-cash"></p>
+        <p id="en-compare"></p>
+      </div>
+      <details id="en-exits"><summary>63일 보유와 조기 청산 비교</summary><div id="en-exit-table"></div><p id="en-risk"></p></details>
+      <details><summary>공포·기관·돌파·주기선 판정법</summary>
+        <p>공포는 급락일부터 판단일까지 Williams VIX Fix가 직전 252거래일의 상위 5%에 한 번이라도 도달한 경우입니다. 최근 22거래일 최고 종가에서 오늘 저가까지 하락률을 씁니다.</p>
+        <p>기관은 전날까지 20거래일 순매수 수량이 양수, 돌파는 이번 주 종가가 직전 두 주 종가보다 높은 상태입니다. 주기선은 칩노트 B식의 63거래일 뒤 값이 판단일보다 높을 때입니다. 미확인은 충족으로 세지 않습니다.</p>
+      </details>
+      <h3>진입한 사례 · 손실이 큰 순서</h3>
+      <select id="en-case" aria-label="첫 급락일과 종목별 수익률"></select>
+      <div id="en-detail" aria-live="polite"></div>
+      <details id="en-history">
+        <summary>이 사례의 9개 진입 시점 비교</summary>
+        <p>공포·기관·돌파·주기선 순으로 표시합니다. ○ 충족, × 미충족, ? 자료 부족입니다. 가격은 다음 거래일 시가이며 위에서 고른 청산 기준을 적용합니다.</p>
+        <table><thead><tr><th>판단일</th><th>네 조건</th><th>시가(원)</th><th>수익률</th></tr></thead><tbody id="en-days"></tbody></table>
+      </details>
+      <p>2026년 8월 21일까지의 과거 자료입니다. 사례별 기간이 겹치며 비용과 배당은 제외했습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/entry.md">시점별 검증과 실패 사례 ↗</a><a href="#capital">같은 자금으로 비교 ↓</a><a href="#watch">월말 관심종목 ↑</a></div>
+    </div>
+  </section>
+  <section id="capital" class="box macro" aria-labelledby="ac-heading">
+    <h2 id="ac-heading">1천만 원으로 급락 신호를 따라갔다면?</h2>
+    <p>2017년 1월 2일~2026년 8월 21일 · 최대 10종목을 보유하는 가상 계좌입니다. 매수와 매도 때 각각 0.15% 비용을 가정했습니다.</p>
+    <p id="ac-load" role="status">일별 계좌와 거래 내역을 불러오고 있습니다.</p>
+    <div id="ac-body" hidden>
+      <div class="ac-controls">
+        <label>분석할 계좌<select id="ac-plan"></select></label>
+        <label>비교 대상<select id="ac-base"></select></label>
+      </div>
+      <p id="ac-rule"></p>
+      <div id="ac-totals" aria-live="polite"></div>
+      <div id="ac-chart" role="img" aria-label="가상 계좌와 비교 대상의 일별 평가액"></div>
+      <input type="range" id="ac-time" min="0" step="1" aria-label="계좌 평가일 선택">
+      <div id="ac-point" aria-live="polite"></div>
+      <p id="ac-summary"></p>
+      <p id="ac-match" hidden></p>
+      <details><summary>연도별 수익률과 최대 낙폭 회복</summary><div id="ac-years"></div></details>
+      <details><summary>비용·수급 시차와 특정 종목의 영향</summary><p id="ac-cost"></p></details>
+      <details><summary>매수와 청산 기준</summary>
+        <p>직전 달 관심종목이 처음 급락한 주부터 8주 뒤까지 관찰합니다. 공포는 22일 최고 종가 대비 저가 하락률이 직전 252거래일의 95백분위 이상일 때입니다. 기관은 전날까지 20거래일 누적 순매수, 돌파는 직전 10거래일 최고 종가를 넘어선 경우입니다.</p>
+        <p>신호 다음 시장 거래일 시가에 계좌의 10%까지 정수 주로 삽니다. 분할은 첫 신호에 절반, 돌파까지 확인하면 남은 절반을 삽니다. 첫날부터 모두 충족하면 한 번에 삽니다. 추가 매수는 보유 기한을 늘리지 않습니다.</p>
+        <p>기본 청산은 첫 매수일 포함 63번째 종목 거래일 종가입니다. 손절은 평균 매입가보다 10% 이상 낮은 종가, 이익 보호는 20% 오른 뒤 최고 종가에서 10% 이상 내린 종가를 확인하고 다음 거래 가능 시가에 팝니다. 정지 중에는 직전 종가로 평가합니다.</p>
+      </details>
+      <h3>거래별 확인 · 손실이 큰 순서</h3>
+      <p>관찰 기간 전체를 돌아본 기록입니다. 매수 뒤에 확인된 조건도 표시합니다.</p>
+      <select id="ac-trade" aria-label="종목별 매수일과 최종 수익률"></select>
+      <div id="ac-detail" aria-live="polite"></div>
+      <p>현재 생존 기업 중심의 자료로 계산했고 배당과 현금 이자는 제외했습니다. 마지막 날 보유 종목은 종가로 평가합니다. 지수 비교는 비용을 빼지 않습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/capital.md">계좌 계산과 실패 사례 ↗</a><a href="#entry">주차별 진입 시점 ↑</a></div>
+    </div>
+  </section>
+  <section id="conviction" class="box macro" aria-labelledby="cv-heading">
+    <h2 id="cv-heading">기관이 더 많이 살수록 크게 올랐을까?</h2>
+    <p>2017년~2026년 8월 · 추가 191종목의 급락 1,712건 중 4주 뒤 기관이 순매수한 666건을 살폈습니다. 다음 거래일 시가부터 63번째 거래일 종가까지 20% 이상 오른 경우를 셉니다.</p>
+    <p id="cv-load" role="status">기관 수급과 실적을 불러오고 있습니다.</p>
+    <div id="cv-body" hidden>
+      <div class="cv-controls">
+        <label>비교 조건<select id="cv-key"></select></label>
+        <label>판단 시기<select id="cv-period"><option value="all">전체 기간</option><option value="early">2017~2021</option><option value="late">2022년 이후</option></select></label>
+        <label>WTI 저점<select id="cv-oil"><option value="all">전체</option><option value="yes">확인</option><option value="no">미확인</option></select></label>
+      </div>
+      <p id="cv-rule"></p>
+      <div id="cv-table" aria-live="polite"></div>
+      <p id="cv-sample"></p>
+      <details><summary>평균 수익률과 하락·회복 위험</summary><div id="cv-risk"></div></details>
+      <details><summary>전체 기간의 같은 날 비교와 연도별 예측 오차</summary><p id="cv-walk"></p></details>
+      <h3>조건을 충족한 사례</h3>
+      <label>판단일과 63일 수익률 · 손실이 큰 순서<select id="cv-case"></select></label>
+      <div id="cv-detail" aria-live="polite"></div>
+      <p>공시 이력과 종목 선정에 한계가 있습니다. 기관 매수의 지속·가속만으로 큰 상승을 선별하지 못했습니다.</p>
+      <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/conviction.md">11개 조건 검증과 실패 사례 ↗</a><a href="#oil-flow">WTI 저점 판정법 ↑</a></div>
+    </div>
+  </section>
+  <section aria-labelledby="macro-h" class="box macro">
+    <h2 id="macro-h">코스피와 함께 볼 세 변수</h2>
+    <p>각각 마지막 관측일과 4주 전을 비교했어요. 위 수급 분류에는 반영하지 않았어요.</p>
+    <div id="macro"></div>
+    <p>금은 환헤지한 금선물 ETF로 측정해 현물 금값과 다를 수 있어요. 유가와 코스피 사이의 시차는 별도로 검증해야 해요.</p>
+  </section>
+  <section id="how" class="box">
+    <h2>신호를 읽는 순서</h2>
+    <ol>
+      <li><strong>수요와 이익</strong>　<a href="#demand">수요·이익</a>에서 주문과 실적 전망이 유지되는지 먼저 살펴보세요. 이 분석은 기업의 질을 평가하지 않아요.</li>
+      <li><strong>첫 급락</strong>　주 마지막 종가가 13주 전보다 10% 이상 낮고 직전 13주에는 이런 하락이 없었던 주예요. 방송 차트에 근접한 대용 지표를 사용했어요. 윌리엄스의 원식은 확인하지 못했어요.</li>
+      <li><strong>수급 확인</strong>　국내는 판단일 전 거래일까지의 순매수 수량을 봐요. 코스피는 삼성전자와 SK하이닉스 모두 같은 조건을 충족해야 해요. 미국은 해당 지수선물에서 자산운용사의 매수 계약 수와 순포지션이 4주간 함께 늘었는지 봐요. 기준 주 금요일보다 10일 이상 앞선 자료만 쓰고 공표가 지연된 기간은 제외했어요.</li>
+      <li><strong>가격 전환</strong>　이번 주 종가가 직전 두 주의 종가를 모두 넘었는지 별도로 표시해요. 매집 주체의 의도나 추세 지속 여부는 확인할 수 없어요.</li>
+      <li><strong>이후 경로</strong>　판단일 종가에서 63거래일 뒤까지 배당·비용을 제외한 가격 변화를 봐요. 추가 하락은 판단일을 포함한 최저 종가 기준이에요. 7일 내 저점은 그 최저점까지 달력으로 7일 이내였다는 뜻이에요. 실제 체결 성과와는 달라요.</li>
+    </ol>
+    <p>가격과 수급은 고정된 과거 자료예요. 여러 조건을 살피다 발견한 결과에는 우연이 섞일 수 있어요.</p>
+    <div class="sources">
+      <a href="https://github.com/box3101/chip-note/blob/main/method/panic.md">검증 기록과 출처 ↗</a>
+      <a href="https://github.com/box3101/chip-note/blob/main/method/panic.py">계산 코드 ↗</a>
+      <a href="#oil">유가 비교로 이동 →</a>
+    </div>
+  </section>
+</section>
+<details id="cycles" class="cycle-section">
+<summary>주기 검증과 과거 전망</summary>
+<div class="fc-links"><a href="#chips">2월 반도체 비교</a><a href="#interview">코스피 인터뷰</a><a href="#curve">공개선 복원</a><a href="#chipForecast">전환점 분석</a></div>
+<section id="chips" class="paper feb" aria-labelledby="chip3Title">
+<div class="feb-head"><div><span class="feb-kicker">주기 · 유가 · 계절성　/　2026. 12. 11. 종가 기준</span><h2 id="chip3Title">2월에 올라 있어도 지금이 바닥일까?</h2></div><span class="ui-badge variant-warning size-md">바닥 확인 전</span></div>
+<p class="feb-text">세 곳 모두 중간에 더 내려간 사례가 많았어요. <b>2월 중순에 오른 사례는 SK하이닉스가 가장 많았고, 삼성전자는 반반</b>이었어요. 각 8건 기준이에요.</p>
+<div id="chip3Cards" role="group" aria-label="대상 선택"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button></div>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="c3Keys"><span>과거 사례</span><b>중앙값</b></div>
+<div class="selector"><select id="chip3Count" aria-label="비슷한 과거 사례 수"><option value="6">6건 비교</option><option value="8" selected>8건 비교</option><option value="10">10건 비교</option><option value="12">12건 비교</option></select></div></div>
+<div id="chip3Graph" class="plot" role="img"></div>
+<div class="tracktime"><input type="range" id="chip3Range" min="0" max="45" value="41" aria-label="과거 사례의 비교 날짜"><output for="chip3Range" id="chip3Date"></output></div>
+<p class="feb-meta" id="chip3Caption"></p>
+</div>
+<aside class="feb-aside" id="chip3Info" aria-live="polite"></aside>
+</div>
+<div class="feb-close" id="chip3Proof"></div>
+<details id="chip3Details"><summary>맞힌 구간과 틀린 구간, 유가와 급락 조건까지 보기</summary>
+<div class="feb-evidence"><div id="chip3Audit"></div><div id="chip3Cases"></div></div>
+<p class="feb-meta">윌리엄스의 한국 증시 인터뷰를 바탕으로 칩노트가 구성한 모형입니다. 실적, 수급, 환율과 배당은 반영하지 않았어요. 국내는 2027년 2월 15일, 미국은 15일 휴장으로 16일을 기준으로 잡았어요. 거래 일정은 달라질 수 있어요.</p>
+<p class="feb-meta"><a class="feb-link" href="method/chips.md">계산법과 출처 ↗</a>　<a class="feb-link" href="#interview">코스피 인터뷰 분석 ↓</a></p>
+</details>
+</section>
+<section class="paper feb" id="audit" aria-labelledby="auTitle">
+<div class="feb-head"><div><span class="feb-kicker">윌리엄스 공개 차트 검증　·　2026. 12. 11.</span><h2 id="auTitle">2월의 급반등은 어디에서 왔을까?</h2></div><span class="ui-badge variant-warning size-md">독립 추정식</span></div>
+<p class="feb-text" id="auDesc"></p>
+<div class="feb-grid"><div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" id="auModes" role="group" aria-label="주기선 검증 종류"><div class="ui-tab-inner"><button data-i="0" class="ui-tab-item">7월 급등 효과</button><button data-i="1" class="ui-tab-item">같은 38일</button><button data-i="2" class="ui-tab-item">애플 검산</button></div></div>
+<div class="selector"><select id="auPick" aria-label="주기선 검증 대상"></select></div></div>
+<div id="auLabels" class="c3Keys"></div>
+<div class="plot" id="auPlot" role="img"></div>
+<div class="tracktime"><input type="range" min="0" max="66" value="42" id="auRange" aria-label="검증할 차트 날짜"><output for="auRange" id="auDate"></output></div>
+<p class="feb-meta" id="auCaption"></p>
+</div><aside class="feb-aside" id="auInfo" aria-live="polite"></aside></div>
+<div class="feb-close"><b>66거래일 뒤 방향 적중 · 세 기간 평균식</b><span>미국 SOX <b>27/57</b></span><span>삼성전자 <b>27/55</b></span><span>SK하이닉스 <b>27/55</b></span><span>모두 매번 상승 예상보다 낮았어요.</span></div>
+<details id="auDetails"><summary>최근까지 차트가 잘 맞을 때만 쓰면 나아질까?</summary>
+<div class="feb-evidence"><div><h3>직전 66일간 주기선과 종가가 비슷했다면</h3>
+<p>둘의 상관계수가 0.5 이상일 때만 다음 66거래일을 계산했어요. 같은 구간에 매번 상승을 예상한 결과와 비교했어요. 두 방식 모두 지표가 높아지면 상승으로 판단했어요.</p><div id="auTest"></div>
+<p>삼성전자는 세 기간 평균으로 두 번 더 맞혔어요. 하지만 시작일을 한 거래일씩 바꾼 66가지 일정 중 앞선 건 18개뿐이에요.</p></div>
+<div><h3>급등이 132거래일 뒤에 되풀이됐을까?</h3>
+<p>2011년 12월 이후 132거래일 전 종가가 5% 이상 급등한 경우만 따로 봤어요. 해당일 실제 주가가 전날보다 올랐는지 센 결과예요.</p>
+<div id="auReplay"></div>
+<p>삼성전자와 SK하이닉스가 각각 하루 20% 넘게 오른 뒤 132거래일이 지난 사례는 이 표본에 없어요. 7월 급등은 아직 결과를 기다려야 해요.</p></div></div>
+<p class="feb-meta">공개 차트에서 유추한 계산입니다. 윌리엄스가 실제로 한국 시장에 사용한 공식은 확인되지 않았어요. 2027년 날짜는 예정 거래일 기준이에요.</p>
+<p class="feb-meta"><a class="feb-link" href="method/audit.md">원자료와 검사 기준 ↗</a>　<a class="feb-link" href="#curve">앞선 5개 차트 검증 ↓</a></p>
+</details></section>
+<section id="interview" class="paper feb" aria-labelledby="ivTitle">
+<div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰　·　코스피</span><h2 id="ivTitle">왜 2월 중순까지 오른다고 봤을까?</h2></div><span class="ui-badge variant-warning size-md">2027년 2월 결과 대기</span></div>
+<p class="feb-text">윌리엄스는 반등 시점을 묻자 시장 주기를 근거로 들었어요. 칩노트가 다시 계산해 보니 <b>12월 초 반등은 주기선</b>에서, <b>2월 중순까지의 상승은 과거 겨울 흐름</b>에서 단서를 찾을 수 있었어요. 실제로 두 방법을 함께 썼는지는 확인되지 않았어요.</p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div id="ivTabs" class="ui-tab variant-switch size-md" role="group" aria-label="인터뷰 근거 선택"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">겨울 흐름</button><button class="ui-tab-item" data-i="1">주기선</button><button class="ui-tab-item" data-i="2">31개 조합</button><button class="ui-tab-item" data-i="3">실제 결과</button></div></div>
+<div class="selector" id="ivChoice"><select id="ivPeriod" aria-label="계절성 비교 기간"><option value="20">과거 20년</option><option value="10">과거 10년</option><option value="5">과거 5년</option><option value="15">과거 15년</option><option value="30">과거 30년</option></select><select id="ivEquation" aria-label="주기식 선택" hidden><option>21·42·63일 평균</option><option>21·63일 가중</option></select><svg><use href="#arrow"/></svg></div>
+</div>
+<div id="ivFilters" hidden><div id="ivBits" role="group" aria-label="과거 유사 사례를 고르는 조건"><button data-v="1">주기</button><button data-v="2">유가</button><button data-v="4">공포</button><button data-v="8">수급</button><button data-v="16">계절성</button></div><p class="feb-meta">조건을 켜고 꺼 보세요. 마지막 한 개는 남겨 둬요.</p></div>
+<div id="ivLegend"></div>
+<div id="ivGraph" class="plot" role="img"></div>
+<div class="tracktime"><input type="range" id="ivPicker" min="0" max="75" value="71" aria-label="인터뷰 분석 날짜"><output id="ivPosition" for="ivPicker"></output></div>
+<p class="feb-meta" id="ivFoot"></p>
+</div>
+<aside class="feb-aside" aria-live="polite"><h3 id="ivVerdict"></h3><p id="ivExplain"></p><div id="ivNums"></div><p id="ivCaution" class="feb-meta"></p></aside></div>
+<div class="feb-close"><b>다섯 요소를 섞어 본 결과</b><span>31개 중 <b>1개</b>만 발언과 일치</span><span>검증 조건을 바꿔도 일치한 조합 <b>0개</b></span></div>
+<details id="ivDetails"><summary>윌리엄스가 말한 내용과 칩노트의 추정을 구분해 보기</summary>
+<div class="feb-evidence"><div><h3>어떤 근거로 날짜를 짚었을까?</h3>
+<p><b>주기</b>　인터뷰에서는 차트를 보며 주기를 언급했어요. 추정한 세 기간 평균선은 12월 2일에 꺾여 올라가지만 2월 중순은 12월 7일보다 낮아요.</p>
+<p><b>계절성</b>　윌리엄스가 공개 분석에 쓰는 방법이에요. 20년 겨울 흐름의 중앙값은 11월 30일이 낮고 2월 15일이 높아요. 시작일을 촬영 당일로 옮기면 12월 21일과 2월 19일로 바뀌어요. 이 날짜들은 같은 계산으로 잡은 연말 최저와 1월~3월 중순 최고예요.</p>
+<p><b>유가</b>　그가 든 사례는 유가 고점 뒤 코스피 고점이에요. 2월 15일을 6~10주 앞당기면 12월 7일~1월 4일이에요. 11월 2일 촬영 때는 그 유가를 알 수 없었어요.</p>
+<p><b>공포</b>　10월 30일 코스피로 계산한 윌리엄스 VIX Fix는 20.05로 직전 1,260거래일 중 상위 약 2%였어요. 급락이 컸다는 의미예요. 그가 말한 패닉 지표와 같은지는 몰라요.</p>
+<p><b>수급</b>　10월 30일 외국인은 코스피 현물을 약 1.6조 원 순매도했어요. 가격으로 추정한 매집·분산 지표도 약세였어요. 강한 매수 전환을 확인하기 어려웠어요.</p>
+</div><div><h3>한 조합만 맞았는데 왜 믿기 어려울까?</h3>
+<p>촬영 직전 10월 30일까지만 보고, 선택한 조건과 가까운 과거 8개 구간을 골랐어요. 매일의 누적 등락률 중앙값을 이은 선에서 12월 7일 전후 3거래일 안에 주요 저점이 있고 2월 15일이 12월 7일보다 높은지 봤어요. 2월 15일을 고점으로 가정하지 않았어요.</p>
+<p>주기·유가·계절성 조합은 12월 4일 저점과 소폭 상승을 그렸어요. 그런데 매일 가운데에 오는 사례가 달라져요. 같은 사례 안에서 처음과 끝을 비교하면 8번 중 6번 하락했어요. 6개, 10개, 12개로 바꾸면 저점 시기도 달라져요.</p>
+<p>2011년 12월 이후 75거래일씩 나눈 48개 구간에서는 같은 조합이 방향을 29번 맞혔어요. 무조건 상승은 26번이에요. 31개를 살펴본 뒤 고른 조합이라 이 차이를 매매 근거로 쓰기 어려워요.</p>
+<p>수급 비교는 실제 투자 주체별 매매 이력이 아닌 주가 기반의 윌리엄스 매집·분산 지표를 썼어요. 실제 투자자별 순매매는 별도 대조했어요. 칩노트가 만든 유사 사례 분석과 윌리엄스의 인터뷰는 구분해서 읽어 주세요.</p>
+</div></div>
+<div class="cy-links"><a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s" target="_blank" rel="noopener">인터뷰 5분 10초 ↗</a><a href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962" target="_blank" rel="noopener">인터뷰 보도 ↗</a><a href="https://articles.stockcharts.com/article/members-articles-larry-williams-2024-05-35-years-of-crude-oil-forecast-885/" target="_blank" rel="noopener">윌리엄스의 분석 사례 ↗</a><a href="https://github.com/box3101/chip-note/blob/main/method/interview.md" target="_blank" rel="noopener">가설·근거·검산 ↗</a></div>
+</details>
+</section>
+<section id="curve" class="paper feb" aria-labelledby="curveTitle">
+<div class="feb-head"><div><span class="feb-kicker">윌리엄스 주기선　·　공개 차트 5장 비교</span><h2 id="curveTitle">예측선을 닮으면 주가도 맞힐까?</h2></div><span class="ui-badge variant-primary size-md">독립 추정</span></div>
+<p class="feb-text">아마존 차트에서 두 선은 거의 겹쳤어요. 같은 기간 실제 주가는 10.6% 내렸어요. <b>‘실제 주가’</b>를 눌러 차이를 확인해 보세요.</p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" role="group" aria-label="비교할 선" id="curveMode"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">공개선 비교</button><button class="ui-tab-item" data-i="1">실제 주가</button><button class="ui-tab-item" data-i="2">한국·미국 전망</button></div></div>
+<div class="selector"><select id="curveExample" aria-label="공개 차트 선택"><option value="4">아마존 · 2020</option><option value="3">MS · 2021</option><option value="1">애플 · 2013.03</option><option value="0">애플 · 2013.02</option><option value="2">IBM · 2013</option></select><select id="curveMarket" aria-label="시장과 기준일" hidden><option>코스피 · 12/11</option><option>미국 SOX · 12/11</option><option>코스피 · 10/30</option></select><svg><use href="#arrow"/></svg></div></div>
+<div id="curveLegend"></div>
+<div class="plot" id="curvePlot" role="img"></div>
+<div class="tracktime"><input id="curveSlider" type="range" min="0" max="65" value="65" aria-label="차트 날짜 이동"><output for="curveSlider" id="curvePosition"></output></div>
+<p class="feb-meta" id="curveFoot"></p>
+</div>
+<aside class="feb-aside" aria-live="polite">
+<div id="curveChoice"><button type="button" data-i="1">21·42·63일 평균</button><button type="button" data-i="0">21·63일 가중</button></div>
+<h3 id="curveFinding"></h3><div id="curveStats"></div><p id="curveNote"></p>
+</aside>
+</div>
+<div class="feb-close"><b>66거래일 뒤 방향 적중</b><span>세 기간 평균 기준</span><span>코스피 <b>30/55</b>　늘 상승 30/55</span><span>미국 SOX <b>27/57</b>　늘 상승 41/57</span></div>
+<details id="curveStudy"><summary>무슨 공식을 썼고, 어디까지 믿을 수 있나요?</summary>
+<div class="feb-evidence"><div><h3>반년 전 가격에서 단서를 찾았어요</h3>
+<p>예측하려는 날짜에서 132거래일 전으로 돌아가요. 그날까지 21일, 42일, 63일 동안 각각 얼마나 올랐는지 구하고 세 값을 평균 내요. 66거래일 뒤를 그릴 때도 오늘보다 66거래일 앞선 과거 가격만 필요해요.</p>
+<p>2013년 세미나 차트에는 21일 수익률 한 번과 63일 수익률 두 번을 평균 내는 식이 더 가까웠어요. 두 식을 바꿔 보면 차이가 보여요. 같은 식 하나로 다섯 장의 표시값을 모두 맞히지는 못했어요.</p>
+<p>공개 이미지의 빨간 선 중심을 읽고 거래일에 맞췄어요. 상관계수는 1에 가까울수록 모양이 비슷하다는 뜻이에요. 0.997을 적중률 99.7%로 읽으면 안 돼요.</p>
+</div><div><h3>표시값을 소수 둘째 자리까지 비교했어요</h3>
+<div id="curveTable"></div>
+<p class="feb-meta">애플 2월은 기준일을 추정했고 두 애플 자료는 기간이 겹쳐요. MS는 화면에 이미 나타난 과거 구간이에요. MS에서 두 번째 식을 찾은 뒤 아마존에 적용했어요. 제품 버전과 설정 차이는 확인되지 않았어요.</p>
+</div></div>
+<h3>2월 중순까지 오른다는 전망과 같나요?</h3>
+<p>인터뷰 직전인 10월 30일에 시작하면 66거래일은 2월 4일에 끝나요. 12월 11일 기준으로 두 식을 적용하면 코스피 주기선은 모두 2월 15일에 기준일보다 낮아요. 윌리엄스가 인터뷰에서 이 지표만 썼는지는 알 수 없어요.</p>
+<p class="feb-meta">2011년 12월 이후 겹치지 않는 66거래일 구간을 2026년 12월 11일부터 거꾸로 나눴어요. 주기선의 끝이 시작보다 높은지로 방향을 판정했어요. 전환점은 구간 안에서 양쪽 움직임이 가장 큰 고점과 저점을 하나씩 골랐어요. 양쪽 변동이 3% 이상인 실제 전환점과 같은 유형으로 ±5거래일이면 적중이에요. 비교 기준은 서로 다른 모든 구간을 짝지은 결과예요.</p>
+<div class="cy-links"><a href="https://trade-futures.com/lwjbwebinar/lwjbwebinar.pdf#page=31" target="_blank" rel="noopener">세미나 31~33쪽 ↗</a><a href="https://help.stockcharts.com/charts-and-tools/stockchartsacp/stockchartsacp-plug-ins/larry-williams-stock-trading-starter-pack-plug-in#williams_cycle_forecast" target="_blank" rel="noopener">아마존 원본 ↗</a><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">MS 원본 ↗</a><a href="https://github.com/box3101/chip-note/tree/main/method" target="_blank" rel="noopener">계산식과 재현 코드 ↗</a></div>
+</details>
+</section>
+<section id="williams" class="paper feb" aria-labelledby="febTitle">
+<div class="feb-head"><div><span class="feb-kicker">래리 윌리엄스 인터뷰 검증　·　코스피 일봉과 주봉</span><h2 id="febTitle">2월 중순까지 오를까?</h2></div><span class="ui-badge variant-warning size-md">실제 결과 대기</span></div>
+<p class="feb-text">윌리엄스는 12월 7일 전후에 한국 증시가 반등해 2027년 2월 중순까지 오를 수 있다고 봤어요. 정확한 고점 날짜는 말하지 않았어요. 아래는 칩노트의 기존 푸리에 모형이에요. <a class="feb-link" href="#curve">공개선 추정식과 비교 ↑</a></p>
+<div class="feb-grid">
+<div class="feb-left">
+<div class="feb-controls"><div class="ui-tab variant-switch size-md" role="group" aria-label="전망을 다시 계산할 시점" id="febWhen"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">촬영 직전</button><button class="ui-tab-item" data-i="1">12월 4일</button><button class="ui-tab-item" data-i="2">12월 11일</button></div></div>
+<div class="selector"><select id="febMethod" aria-label="코스피 비교 모형"><option>기존 주봉</option><option>기본 일봉</option><option>반복성 일봉</option><option>사례 맞춤 일봉</option></select><svg><use href="#arrow"/></svg></div></div>
+<div id="febLegend"><span><i></i>기본 예측 구간</span><span id="febExtend"><i></i>사후 연장</span><span><i></i>2월 중순</span></div>
+<div class="plot" id="febPlot" role="img"></div>
+<div class="tracktime"><input id="febRange" type="range" min="0" max="16" value="15" aria-label="코스피 예상 시기 살펴보기"><output id="febPosition" for="febRange"></output></div>
+<p id="febCaption" class="feb-meta"></p>
+</div>
+<aside class="feb-aside" aria-live="polite">
+<h3 id="febResult"></h3><p id="febRead"></p>
+<div id="febVerdict"></div>
+<p id="febTest"></p>
+</aside></div>
+<div class="feb-close"><b>실제 코스피 종가</b><span>12/07　5,223.94</span><span>→　12/11　5,064.32</span><strong>−3.06%</strong><span>7일 종가를 밑돌았어요. 2월은 아직 확인할 수 없어요.</span></div>
+<details id="febEvidence"><summary>기존 주기 모형 76가지와 비교하기</summary>
+<div class="feb-evidence">
+<div><h3>공개 예시로 계산 조건을 고른 결과</h3>
+<p>애플과 마이크로소프트 그림에서 읽은 전환 시기 3곳을 기준으로, 분석 기간과 주기 선택 방식, 비중을 바꿔 76가지 조합을 비교했어요. MS 차트의 연도를 바로잡아 다시 계산하니 한 조합이 세 구간을 모두 맞혔어요.</p>
+<div id="febPublic"></div><p>가장 가까운 조합은 21개월을 보고, 반복되는 주기 3개를 같은 크기로 섞었어요. 한 종목으로 조건을 고르고 다른 종목에 적용하면 <b>세 곳 모두 빗나갔어요.</b> 공개 차트에 맞춰 얻은 결과를 새 시장에 그대로 쓰기 어려운 이유예요.</p>
+<p class="feb-meta">애플 기준일은 종가로 추정했고 MS는 2021년 6월 1일과 8월 2일로 가정했어요. 공개 시기 범위와 추가 검증은 코드에 기록했어요.</p></div>
+<div><h3>촬영 직전에 코스피를 봤다면</h3>
+<p>촬영일은 2026년 11월 2일이에요. 당일 종가를 알았는지 불분명해서 10월 30일 종가까지만 썼어요. 일봉 기본 66거래일은 2월 4일에 끝나고, 주봉 13주는 1월 29일에 끝나요.</p>
+<div id="febCompare"></div>
+<p>일봉은 12월 7일과 2월 15일, 주봉은 각 날짜에 가까운 12월 11일과 2월 12일을 비교했어요. 중간에 하락해도 끝의 선이 더 높으면 ‘상승’이에요. 윌리엄스가 말한 상승세와 얼마나 비슷한지 보려는 단순 기준이에요.</p>
+<p class="feb-meta">표의 적중 수는 2011년 12월 이후 촬영 직전까지, 같은 길이의 과거 구간에서 모형이 위 두 시점 사이의 방향을 맞힌 횟수예요. 같은 자료를 여러 설정으로 계산해 독립적인 투표로 볼 수 없어요.</p></div>
+</div>
+<div class="cy-links"><a href="https://www.youtube.com/watch?v=K0hJd_zg-mc&amp;t=310s" target="_blank" rel="noopener">인터뷰 5분 10초 ↗</a><a href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962" target="_blank" rel="noopener">발언 확인 ↗</a><a href="https://github.com/box3101/chip-note/tree/main/method" target="_blank" rel="noopener">REA 검증 기록 ↗</a><a href="https://github.com/FinanceData/fdr_krx_data_cache/tree/feadd8a549fe59014d3d5bd317201392d10f198c/data/index/year_ks11" target="_blank" rel="noopener">코스피 원자료 ↗</a></div>
+</details>
+</section>
+
+<section class="turn-space" id="chipForecast" aria-label="전환점 분석">
+<div class="marketgrid turn-grid">
+<article class="paper turn-main">
+  <div class="model-top">
+    <h2 class="paneltitle"><svg><use href="#trend"/></svg>주기 3개로 본 전환점</h2>
+    <div class="selector"><select id="cyAsset" aria-label="예측할 시장"><option value="daily">미국 SOX 일봉</option><option value="us">미국 SOX 주봉</option><option value="kr">한국 반도체 2사</option><option value="samsung">삼성전자</option><option value="sk">SK하이닉스</option><option value="kospi">코스피</option></select><svg><use href="#arrow"/></svg></div>
+  </div>
+  <p class="turn-meta" id="turnHorizon"></p>
+  <div class="turn-controls">
+    <div class="ui-tab variant-switch size-md" role="group" aria-label="과거 분석 기간과 계산 방식" id="turnMode"><div class="ui-tab-inner">
+    <button class="ui-tab-item" data-i="0">6개월</button><button class="ui-tab-item" data-i="1">1년</button><button class="ui-tab-item" data-i="2">2년</button><button class="ui-tab-item" data-i="3">다른 계산법</button></div></div>
+    <label><input id="turnStack" type="checkbox">다른 선 겹치기</label>
+  </div>
+  <div class="turn-legend"><span><i></i><b id="turnSpec"></b></span><span class="turn-top"><i></i>고점 후보</span><span class="turn-low"><i></i>저점 후보</span></div>
+  <div class="plot" id="turnGraph" role="img"></div>
+  <div class="tracktime turn-slider"><input type="range" id="turnIndex" aria-label="전환점 경로 탐색" min="0" max="66" value="0"><output id="turnCursor" for="turnIndex"></output></div>
+  <p id="turnExplain" class="turn-meta"></p>
+</article>
+<aside class="paper turn-side">
+  <div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>시기를 믿어도 될까?</h2><span class="ui-badge variant-warning size-md">독립 모형</span></div>
+  <div id="turnOpinion" aria-live="polite"></div>
+  <div class="turn-rate" id="turnRate"></div>
+  <p class="turn-detail" id="turnInterpret"></p>
+  <button id="turnAuditBtn" class="ui-button variant-outline shape-rounded size-xlg">시점별 검증 내역 <svg><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<details class="paper cy-more" id="turnStability"><summary class="ui-accordion-trigger"><svg><use href="#tune"/></svg>분석 기간을 바꾸면 고점도 바뀔까?</summary>
+<div><p class="turn-note" id="turnCompareNote"></p>
+<div class="turn-comparison" id="turnComparison"></div>
+<p class="turn-meta">‘1년 재탐색’은 주기 길이를 조금씩 바꿔 보면서 과거 움직임을 가장 잘 설명하는 주기를 하나씩 골라요. 기본 모형과 같은 가격을 사용해요.</p>
+<h3>검증을 시작하는 날도 바꿔 봤어요</h3><div id="turnOffsets"></div>
+<h3>같은 방법으로 매주 다시 계산한 결과</h3><div id="turnHistory"></div>
+<p class="turn-meta">각 기준일까지 알려진 종가만 사용했어요. 한 주가 지날 때마다 새 가격이 들어오고 전망의 끝도 움직여요. ‘없음’은 구간 안에서 양쪽으로 꺾인 후보가 없다는 뜻이에요. 주봉 날짜는 휴장 여부와 무관하게 그 주의 금요일로 표시해요.</p></div>
+</details>
+<details class="paper cy-more" id="turnAudit"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>고점·저점을 얼마나 맞혔을까?</summary>
+<div>
+<div class="viewheading turn-replay-title"><h3 id="turnTrial"></h3><div class="selector"><select id="turnTrialPick" aria-label="전환점 검증 구간"></select><svg><use href="#arrow"/></svg></div></div>
+<div class="turn-legend"><span><i></i>당시 자료로 추정</span><span class="real-symbol"><i></i>실제 종가 흐름</span></div>
+<div class="plot" id="turnReplayPlot" role="img"></div>
+<div id="turnVerdict"></div>
+<div id="turnTests"></div>
+<p class="turn-note">한 구간에서 고점과 저점을 최대 하나씩만 골랐어요. 양쪽으로 가장 크게 돌아선 지점을 비교하고 첫날과 마지막 날은 제외해요. 실제 전환점은 앞뒤 가격과 비교해 높은 쪽이 낮은 쪽의 1.03배 이상인 경우만 인정해요. 작은 출렁임은 실제 전환으로 세지 않아요.</p>
+<p class="turn-meta">예측 후보를 냈는데 실제 전환이 없으면 실패로 셌어요. 후보가 없을 때 놓친 전환은 별도 집계했어요. 비교 기준은 예측을 다른 모든 구간의 같은 종류 전환점과 짝지었을 때의 평균이에요. 과거를 다시 계산한 모의 검증이며 금융위기 이후 구간만 포함돼요.</p>
+</div></details>
+<details class="paper cy-more" id="turnInterview"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스의 한국 전망과 실제 흐름</summary>
+<div>
+<div class="turn-brief"><div><h3>한국 증시 전체</h3><p>11월 인터뷰에서 그는 한국 증시가 12월 7일 전후에 저점을 찍고 2027년 2월 중순까지 오를 수 있다고 봤어요. 12월 11일 코스피는 7일 종가보다 더 낮았어요. 아직 7일을 바닥으로 확정할 수 없어요.</p></div>
+<div><h3>삼성전자·SK하이닉스</h3><p>두 종목에 대해선 2027년 3월 중순에 또 한 번 매수 기회가 올 수 있다고 했어요. 2월이 두 기업의 고점이라고 단정한 발언은 아니에요. 미국 SOX는 별도로 검증했어요.</p></div></div>
+<div id="turnKorea"></div>
+<h3>유가가 6~10주 먼저 움직인다는 가설</h3>
+<p class="turn-note">2006년 12월부터 2026년 12월 4일까지, 한 주간의 유가 변화와 그로부터 6~10주 차의 누적 주가 변화를 비교했어요. 고점도 별도로 확인했어요.</p>
+<div class="model-tools"><div class="ui-tab variant-switch size-md" role="group" aria-label="검증할 원유" id="turnOil"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0">WTI</button><button class="ui-tab-item" data-i="1">브렌트유</button></div></div></div>
+<div id="turnOilResult"></div><p class="turn-meta">고점은 앞뒤 8주를 통틀어 가장 가격이 높았던 주예요. ‘평소 고점’은 아무 주를 골랐을 때 6~10주 뒤에 주가 고점이 나온 비율이에요. 이후 6~10주 안에 주가 고점도 있었는지 확인했어요. 양옆 8주를 모두 봐야 하므로 실시간 신호로 쓸 수 없어요. 주간 수익률 표본에는 날짜가 겹쳐요.</p>
+<div class="cy-links"><a target="_blank" rel="noopener" href="https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&amp;id=NISX20261106_0003857962">인터뷰 보도 ↗</a><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/%5EKS11/history/">코스피 종가 ↗</a><button id="showKospi">코스피로 전환</button></div>
+</div></details>
+</section>
+<details class="paper cy-more" id="cyRE"><summary class="ui-accordion-trigger"><svg><use href="#book"/></svg>윌리엄스 유료판의 애플·MS 사례와 비교</summary>
+<div><h3>공개된 동작과 직접 정한 가정</h3>
+<p>윌리엄스의 공개 설명에서는 단기 주기 3개를 합쳐 일봉 기본값인 66거래일 앞까지 전환점을 살펴봐요. 유가·수급·실적 등 그래프 5개를 합산한다는 근거는 찾지 못했어요. 주기를 찾는 계산법, 분석 기간, 가중치, 과거 선의 수정 규칙은 공개 예시만으로 확정할 수 없어요.</p>
+<p>이전 푸리에 모형은 최근 1년의 로그 가격에서 직선 추세를 뺀 다음 푸리에 분석으로 강한 주기 3개를 찾아요. 각 주기의 진폭과 진행 위치를 연장하고 기준일을 0%로 맞췄어요. 일봉은 252거래일을 보고 66거래일 앞까지, 주봉은 52주를 보고 13주 앞까지 그려요.</p>
+<h3>추가 대조에서 차이가 난 애플 사례</h3>
+<p>설명서 21쪽의 애플 차트에서 마지막 종가 266.29달러를 2019년 11월 19일로 추정했어요. 공개 그림은 12월에 바닥을 그린 뒤 1월에 다시 올라와요. 같은 날짜까지의 가격으로 계산한 기본 모형은 2020년 1월 14일을 저점으로 잡았어요.</p>
+<div id="turnApple"></div>
+<p>그림을 읽은 시기라 하루 단위의 오차는 계산하지 않았어요. 예시의 유료판은 버전 11로, 현재 제품과 구현이 같다는 보장도 없어요.</p>
+<h3>마이크로소프트에서 후보를 하나만 고르면</h3>
+<p>원본이 2021년 12월 2일인 것을 확인해 2022년으로 잘못 잡았던 비교 연도를 고쳤어요. 6월과 8월 첫 거래일인 6월 1일과 8월 2일을 기준으로 잡았어요. 공개 해설의 ‘8월 말 고점’과 ‘10월 초 저점’을 같은 종류의 모든 전환점과 비교했어요. 표의 날짜는 칩노트 계산값이에요.</p>
+<div id="cyReplica"></div>
+<p>기본 1년 모형은 7월 20일 고점과 9월 17일 저점을 골랐어요. 세 기간을 모두 살펴도 해당 시기에 들어온 전환점은 없었어요.</p>
+<div class="cy-links"><a href="https://www.sierrachart.com/Download.php?Folder=SupportBoard&amp;download=51261#page=21" target="_blank" rel="noopener">애플 원본 그림 ↗</a><a href="https://articles.stockcharts.com/article/articles-chartwatchers-2023-08-predicting-tomorrows-price-mov-202/" target="_blank" rel="noopener">윌리엄스 예시 ↗</a><a href="https://github.com/box3101/chip-note/tree/main/method" target="_blank" rel="noopener">역설계 기록과 코드 ↗</a><button onclick="sources.showModal()">데이터 출처</button></div></div>
+</details>
+<details class="paper cy-more" id="priceExperiment"><summary class="ui-accordion-trigger"><svg><use href="#trend"/></svg>주가 등락률도 계산하면 어떻게 될까?</summary>
+<div class="price-wrap"><p class="turn-note">여기서는 위에서 고른 시장에 기본 1년 주기를 적용해요. 확장 모형의 유가·VIX·계절성 비중은 칩노트가 정했어요. 등락률은 참고용이며 전환점 시기와 따로 검증했어요.</p><div class="marketgrid model-layout">
+<article class="paper model-chart">
+  <div class="model-top">
+    <div class="viewheading"><h2 class="paneltitle"><svg><use href="#trend"/></svg>3개월 등락률 실험</h2><span class="ui-badge size-md variant-default">독립 모형</span></div>
+    <span class="ui-badge size-md variant-primary" id="priceAsset"></span>
+  </div>
+  <p class="helper" id="cyDesc"></p>
+  <div class="model-tools">
+    <div class="ui-tab variant-switch size-md" role="group" aria-label="예측 방식" id="cyMode"><div class="ui-tab-inner">
+     <button class="ui-tab-item" data-i="0">확장 모형</button><button class="ui-tab-item" data-i="1">주기 3개만</button>
+    </div></div>
+    <label><input type="checkbox" id="cyRange">과거 오차 반영</label>
+  </div>
+  <div class="model-legend" id="cyLegend"></div>
+  <div id="cyPlot" class="plot" role="img"></div>
+  <div class="tracktime"><input type="range" id="cyDay" min="0" max="13" value="13" aria-label="예측 그래프의 시점"><output id="cyWhen" for="cyDay"></output></div>
+  <p class="helper" id="cyNote"></p>
+</article>
+<aside class="paper cy-read">
+  <div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>어떻게 볼까?</h2><span class="ui-badge variant-warning size-md">신뢰도 낮음</span></div>
+  <div id="cyTake" aria-live="polite"></div>
+  <div class="cy-score"><h3>과거에 방향을 맞힌 횟수</h3><div id="cyScores"></div><p class="fine" id="cyDiff"></p></div>
+  <div id="cySpan"></div>
+  <button class="ui-button variant-outline shape-rounded size-xlg" id="cyHistoryBtn">과거 예측과 실제 비교 <svg><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<details class="paper cy-more" id="cyIngredients"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>확장 모형의 구성 요소 5개</summary>
+<div><p class="helper" id="cyEquation"></p><div id="cyFactors"></div>
+<div class="cy-sub" id="cyDetails"></div>
+<p class="helper">각 선의 세로축은 달라요. 오른쪽 숫자는 마지막 날까지의 변화율이에요. 주기 3개는 로그 변화량을 더하고 종합선은 주기 합성 50%, 계절성 25%, 유사 환경 25%로 계산했어요. 비중은 칩노트가 가정했어요.</p></div>
+</details>
+<details class="paper cy-more" id="cyReplay"><summary class="ui-accordion-trigger"><svg><use href="#play"/></svg>지난 15년 등락 방향 비교</summary>
+<div><div class="viewheading cy-select"><label for="cyPeriod" id="cyReplayTitle">과거 구간 선택</label><div class="selector"><select id="cyPeriod" aria-label="과거 구간"></select><svg><use href="#arrow"/></svg></div></div>
+<div class="model-legend" id="cyCompare"></div><div class="plot" id="cyRetrospective" role="img"></div><p class="cy-sub" id="cyError"></p>
+<p class="fine">각 구간 시작일까지의 값으로 그려 본 선과 이후 실제 흐름이에요. 위에서 시장과 방식을 바꿔 비교할 수 있어요. 과거 가격을 지금 다시 계산한 모의 검증이라 실제 발표 이력과 다를 수 있어요. 비용·배당·환율은 제외했어요.</p></div>
+</details>
+</div></details>
+<div class="paper cy-verify"><div class="viewheading"><h2 class="paneltitle"><svg><use href="#tune"/></svg>실제 돈과 주문도 움직였을까?</h2><a href="#demand">세부 지표 보기 <svg><use href="#arrow"/></svg></a></div>
+<div class="cy-columns"><div><h3>미국 <span class="ui-badge size-md variant-primary">유입 · 일부 종목 주도</span></h3>
+<p>12월 10일까지 한 주간 SOXX에 7억 6,500만 달러가 들어왔어요. 브로드컴의 AI 반도체 분기 매출은 전년보다 245% 늘었고, 다음 분기 전체 매출 전망은 387억 달러예요. 다만 SOXX 상위 15개 중 20일선 위는 4개예요.</p>
+</div><div><h3>한국 <span class="ui-badge size-md variant-warning">외국인 매도 · 가격 혼조</span></h3>
+<p>12월 11일 외국인이 삼성전자 약 581만 주, SK하이닉스 약 92만 주를 순매도했어요. 서버 D램 계약가는 버티지만 현물가는 약해요. 두 회사의 12개월 예상 주당이익은 한 달간 각각 +0.31%, −0.19%로 거의 그대로예요.</p></div></div>
+<p class="fine">수급과 이익 전망은 현재 상황을 해석할 때만 사용했어요. 과거 각 시점의 자료가 부족해 예측선과 적중률 계산에서는 뺐어요.</p></div>
+</details>
+
+<div class="subtitle"><div class="stamp"><svg><use href="#bars"/></svg></div><div><h2>한 달 주가와 반등 조건</h2><p>기존 연구 자료라 국내 종가는 상단 차트와 다를 수 있어요. 종목을 누르면 20일 평균과 비교하고 다시 누르면 한·미 ETF 비교로 돌아와요.</p></div></div>
+<div id="markets" role="group" aria-label="종목별 종가와 한 달 등락률. 종목을 다시 누르면 한·미 비교로 돌아갑니다."></div>
+<div class="marketgrid">
+<article class="paper outlookcard">
+<div class="charttop"><div><h2 class="paneltitle"><svg><use href="#trend"/></svg>한 달간 주가 흐름</h2><small>2026. 11. 11. ~ 12. 11. · 현지 종가</small></div>
+<div class="selector"><select id="marketChooser" aria-label="그래프에 표시할 종목"><option value="0">한·미 비교</option><option value="1">SOXX</option><option value="2">한국 TOP10</option><option value="3">삼성전자</option><option value="4">SK하이닉스</option></select><svg><use href="#arrow"/></svg></div></div>
+<div class="plots">
+<div class="rlegend"><span><i class="line blue"></i><span id="labA"></span> <b id="valA"></b></span><span><i class="line wti"></i><span id="labB"></span> <b id="valB"></b></span></div>
+<div class="plotwrap"><div class="plot" id="marketplot"></div><div class="charttip" aria-hidden="true" hidden></div></div>
+<div class="tracktime"><input type="range" id="daypick" min="0" max="22" value="22" aria-label="한 달간 주가 비교 날짜"><output for="daypick" id="daylabel"></output></div>
+<p class="helper" id="marketinfo"></p></div>
+</article>
+<aside class="paper outbox">
+<div class="viewheading"><h2 class="paneltitle"><svg><use href="#compass"/></svg>실적을 반영한 해석</h2><span class="ui-badge size-md variant-warning"><span class="ui-badge-dot"></span>참고 의견</span></div>
+<small>2026. 12. 13. 분석 · 2027년 3월 중순까지</small>
+<div id="outtext" aria-live="polite"></div>
+<div class="ui-tab size-md variant-toggle align-stretch" id="scenario" role="group" aria-label="반도체 전망 시나리오"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">기본</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">강한 반등</span></button><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">추가 하락</span></button></div></div>
+<div id="pathview" aria-live="polite"></div></aside></div>
+<details class="paper levels"><summary class="ui-accordion-trigger"><svg><use href="#bars"/></svg>11월 저점과 20일 평균 가격 확인하기</summary><div id="leveltable"></div>
+<p class="fine">11월 저점은 장중 최저가, 평균선은 12월 11일까지의 20거래일 종가 평균이에요. 기업의 실적이나 뉴스가 바뀌면 해석도 달라질 수 있어요.</p></details>
+</section>
+<section id="demand"><div class="subtitle"><div class="stamp sea"><svg><use href="#bars"/></svg></div><div><h2>실제로 주문이 줄었을까?</h2><p>미국 AI 서버 수요는 강해요. PC와 일부 소비자용 메모리에서는 이미 약해졌어요.</p></div></div>
+<div class="flow-note">
+  <div><span>패닉과 매집</span><h3>급락한 뒤, 누가 샀을까?</h3>
+  <p>첫 급락과 4주 뒤를 나눠서 외국인·기관 수급과 이후 63거래일의 추가 하락을 비교해 보세요.</p></div>
+  <div class="flow-links"><a href="#KOSPI">코스피</a><a href="#DJI">다우 방송 4회</a><a class="flow-primary" href="#000660">반도체 수급 보기 →</a></div>
+</div>
+<div class="demandgrid">
+<div class="paper checks"><h3>수요를 보여주는 다섯 가지 신호</h3>
+<div class="ui-accordion size-md">
+<details class="ui-accordion-item" open><summary class="ui-accordion-trigger"><span>빅테크 AI 투자</span><b class="ui-badge variant-warning size-md">일부 지연</b></summary><p>구글의 모회사 알파벳은 내년 설비투자를 크게 늘리겠다고 했어요. 다만 엔스케일은 자금이 부족해 미국 데이터센터 공사를 잠시 멈췄어요. 트렌드포스는 2027년 AI 서버 출하량 증가율 전망을 36%에서 약 30%로 낮췄어요.</p></details>
+<details class="ui-accordion-item"><summary class="ui-accordion-trigger"><span>메모리 거래 가격</span><b class="ui-badge variant-warning size-md">품목별 차이</b></summary><p>12월 9일 기준 서버용 D램 계약 가격은 소폭 올랐지만, 바로 사고파는 현물 가격은 하락 폭이 커졌어요. 11월 메모리카드·USB용 낸드 한 품목의 계약 가격은 전월보다 8% 내렸어요.</p></details>
+<details class="ui-accordion-item"><summary class="ui-accordion-trigger"><span>AI용 메모리 주문</span><b class="ui-badge variant-success size-md">장기 물량 확보</b></summary><p>10월 실적 발표에서 삼성전자는 2027년 HBM 물량 협상을 마쳤고, SK하이닉스는 2027~28년 전체 생산능력의 절반 이상을 장기계약으로 확보했다고 밝혔어요. 공개 자료에서 대규모 HBM 취소는 확인되지 않았어요. 개별 주문의 연기 여부는 공개되지 않을 수 있어요.</p></details>
+<details class="ui-accordion-item"><summary class="ui-accordion-trigger"><span>반도체 재고</span><b class="ui-badge variant-warning size-md">금액 증가</b></summary><p>3분기 말 삼성전자 반도체 부문과 SK하이닉스의 재고 금액은 전년 대비 48.5% 늘었어요. 그중 약 73%는 생산 중인 제품이에요. 판매가 안 된 완제품이 얼마나 쌓이는지 따로 봐야 해요.</p></details>
+<details class="ui-accordion-item"><summary class="ui-accordion-trigger"><span>판매와 수출</span><b class="ui-badge variant-success size-md">매출 증가</b></summary><p>엔비디아의 최근 분기 데이터센터 매출은 전년 대비 110% 늘었고, 브로드컴은 다음 회계연도 AI 반도체 매출 전망을 1,150억 달러에서 1,250억 달러로 높였어요. 한국의 12월 1~10일 반도체 수출액은 181억 달러로 동기간 최대였어요. 가격이 올라도 수출액이 늘 수 있어요.</p></details>
+</div></div>
+<div class="paper revisions"><h3>이익 전망도 주가만큼 떨어졌을까?</h3>
+<p class="helper">회사 이름을 누르면 이익을 예상한 기간이 보여요.</p>
+<div class="rcols"><span>기업</span><span>주가 변화</span><span>예상 이익 변화</span></div><div id="epsrows"></div><div class="epsinfo" id="epsinfo" aria-live="polite"></div>
+<p class="fine">주가는 11월 12일에서 12월 11일까지의 변화예요. 예상 이익은 증권사들이 예상한 주당순이익의 30일간 변화예요. 기업마다 기준 기간이 달라요.</p>
+</div></div>
+<div class="paper futuregrid">
+<div><h2>주가는 2년 뒤를 볼까?</h2><p>정해진 시차는 없어요. 당장 버는 돈이 늘어도, 그 이익이 얼마나 오래갈지에 대한 생각이 바뀌면 주가가 먼저 움직일 수 있어요.</p><p class="fine">미래에셋증권의 SK하이닉스 영업이익 추정 사례예요. 한 증권사의 예상이며 환율 가정 변화도 포함돼요.</p></div>
+<div><div class="ui-tab size-md variant-switch align-stretch" id="future" role="group" aria-label="연간 이익과 전망 수정 폭"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">연간 예상 이익</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">전망을 얼마나 바꿨나</span></button></div></div><div id="futbars"></div><p class="helper" aria-live="polite" id="futhelp"></p></div></div>
+<aside class="nextup ui-alert"><div><span class="nextdate">다음 확인 일정　·　한국시간 12월 18일 오전 6시 30분</span><h3>마이크론 실적 설명회</h3><p>다음 분기 매출 전망을 시장 예상인 <b>약 674억 달러</b>와 비교해 보세요. 서버용 D램 가격과 HBM 주문이 유지되는지도 중요해요.</p></div><button onclick="sources.showModal()" class="ui-button variant-outline shape-rounded size-xlg">자료와 계산법</button></aside>
+</section>
+<section id="earn">
+<div class="subtitle"><div class="stamp"><svg><use href="#idea"/></svg></div><div><h2>이익이 줄었는데 주가는 왜 올랐을까?</h2><p>사람들이 일부러 반대로 움직이는 건 아니에요. 주가는 앞으로 벌 돈에 대한 기대를 먼저 담아요.</p></div></div>
+<article class="paper mainchart">
+<div class="charttop">
+<div class="ui-tab size-md variant-toggle" id="companies" role="group" aria-label="기업 선택"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0" aria-pressed="true"><span class="ui-tab-item-label">SK하이닉스</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">마이크론</span></button></div></div>
+<div class="ui-tab size-md variant-switch" id="period" role="group" aria-label="살펴볼 시기"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0" aria-pressed="true"><span class="ui-tab-item-label">2019년</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">2023년</span></button><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">최근</span></button></div></div>
+</div>
+<div class="focusgrid">
+<div class="plots">
+<div class="charttitle"><span><i class="square"></i>분기 영업이익 <small id="punit"></small></span><b id="pchange"></b></div>
+<div id="profitplot" class="plot"></div>
+<div class="charttitle"><span><i class="line"></i>주가 <small id="sunit"></small></span><b id="schange"></b></div>
+<div id="stockplot" class="plot"></div>
+<div class="timebar"><button id="playtime" aria-label="시간 순서로 재생"><svg><use href="#play"/></svg><span>재생</span></button><input id="when" type="range" min="1" max="7" value="5" aria-label="3개월 구간 선택"><span id="seldate"></span></div>
+</div>
+<aside class="explain" aria-live="polite">
+<div id="timespan"></div><h2 id="insight"></h2>
+<dl><div><dt>영업이익</dt><dd id="earnpair"></dd></div><div><dt>주가</dt><dd id="pxpair"></dd></div></dl>
+<div class="story"><h3><svg><use href="#idea"/></svg>어떻게 읽을까?</h3><p id="reason"></p><a class="lablink" href="#lab">예상 이익 바꿔 보기</a></div>
+</aside></div>
+<p class="micro"><svg><use href="#info"/></svg><span>막대나 점을 누르면 두 시점이 함께 바뀌어요. 3개월마다 월말 주가와 그때까지 발표된 가장 최근 분기 이익을 비교했어요.</span></p>
+</article>
+</section>
+<section id="lab"><div class="subtitle"><div class="stamp"><svg><use href="#tune"/></svg></div><div><h2>같은 70억인데 왜 반응이 다를까?</h2><p>지난 분기엔 100억 원을 벌었고, 이번엔 70억 원을 벌었다고 해볼게요.</p></div></div>
+<article class="paper labgrid">
+<div class="exp"><div class="labhead"><label for="expect">사람들이 예상한 이익</label><output id="guessed" for="expect"></output></div>
+<input type="range" min="30" max="120" value="50" step="5" id="expect">
+<div class="ticks"><span>30억</span><span>120억</span></div>
+<div class="presets" id="presets"><button data-i="50">50억 예상</button><button data-i="70">70억 예상</button><button data-i="90">90억 예상</button></div>
+<div id="barset"></div></div>
+<div class="result" aria-live="polite"><div class="tag">가상 실험</div><h3 id="gaptitle"></h3><p id="reaction"></p><div class="fine">다른 조건이 같다고 본 예시예요. 실제 주가는 다음 분기 전망이나 금리 변화에도 움직여요.</div></div></article></section>
+<section id="oil"><div class="subtitle"><div class="stamp sea"><svg><use href="#drop"/></svg></div><div><h2>유가가 먼저 움직였을까?</h2><p>WTI가 꺾인 뒤 국내 시장에도 고점과 저점이 나타났는지 확인합니다.</p></div></div>
+<article id="oil-lead" class="paper research-panel">
+  <p id="ol-loading" role="status">주간 유가와 국내 종가를 불러오고 있습니다.</p>
+  <div id="ol-body" hidden>
+    <div class="ol-head">
+      <h3>유가와 변곡점 · 2003~2026년</h3>
+      <div class="ol-controls">
+        <select id="ol-market" aria-label="유가와 비교할 국내 시장"></select>
+        <select id="ol-side" aria-label="전환 방향"><option value="high">고점</option><option value="low">저점</option></select>
+        <select id="ol-period" aria-label="WTI 변곡점부터 측정한 시차">
+          <option value="0">6~10주</option><option value="1" selected>13~26주</option><option value="cal">달력 3~6개월</option>
+        </select>
+      </div>
+    </div>
+    <div id="ol-count" aria-live="polite"></div>
+    <p id="ol-comparison"></p>
+    <div class="ol-head">
+      <select id="ol-event" aria-label="WTI 변곡점 사례"></select>
+      <label><input id="ol-delay" type="checkbox"> 자료 시차 7일 → 14일</label>
+    </div>
+    <p id="ol-dates"></p>
+    <div id="ol-chart" role="img" aria-label="WTI와 국내 주간 종가에 표시한 관측일과 검증 구간"></div>
+    <p id="ol-status" aria-live="polite"></p>
+    <p>파란 구간은 가설을 검증할 기간입니다. 구간 안의 특정 날짜나 그날까지의 상승을 예측하지 않습니다.</p>
+    <p id="ol-risk"></p>
+    <p id="ol-risk-base"></p>
+    <details>
+      <summary>판단일 이후 하락 폭과 회복 기간</summary>
+      <p id="ol-drawdown"></p>
+      <p id="ol-before"></p>
+      <p>채점이 끝난 사례에서 판단 주 종가부터 비교 구간 끝까지 측정했습니다. 주간 종가만 사용하며 매매 비용과 배당은 제외합니다. 사례끼리 기간이 겹칠 수 있습니다.</p>
+    </details>
+    <div class="ol-separate">
+      <h3>금리와 금을 더하면 방향을 더 잘 맞힐까?</h3>
+      <p id="ol-model-intro"></p>
+      <div id="ol-model"></div>
+      <p id="ol-model-check"></p>
+    </div>
+    <details>
+      <summary>유가 후보와 국내 변곡점 판정법</summary>
+      <p>WTI가 앞 8주를 넘어서는 고점이나 저점을 만든 뒤 2주 동안 갱신하지 않으면 후보로 둡니다. 자료 시차를 더해 판단합니다. 비교 구간은 유가 후보가 생긴 주부터 셉니다.</p>
+      <p>국내 고점과 저점은 앞뒤 8주를 포함한 17주의 최고·최저 주간 종가입니다. 같은 값이면 첫 주를 택합니다. 비교 구간 마지막 주에서 8주가 더 지나야 채점합니다. 연속된 유가 후보가 같은 국내 변곡점을 가리킬 수 있습니다.</p>
+      <p>주간 표시는 금요일 기준이며 휴장 시 직전 종가를 사용합니다. 국내 종가는 2026년 12월 11일 주, 미국 자료는 12월 4일 주까지입니다. 세부 기간과 조건은 칩노트의 검증 가설입니다. 여러 시장과 기간을 함께 비교해 우연히 좋은 결과가 나올 수 있습니다.</p>
+    </details>
+    <div class="fc-links"><a href="https://github.com/box3101/chip-note/blob/main/method/oil-lead.md">검증 보고서와 실패 사례 ↗</a><a href="#oil-flow">기관 순매수와 함께 보기 ↑</a><a href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm">미국 EIA 원자료 ↗</a></div>
+  </div>
+</article>
+<h3 class="ol-monthly">월평균 WTI와 반도체 주가 비교</h3>
+<article class="paper oil">
+<div class="settings"><div class="ui-tab size-md variant-toggle" id="assets" role="group" aria-label="유가와 비교할 종목"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">미국 반도체</span></button><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">SK하이닉스</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">마이크론</span></button></div></div>
+<div class="ui-tab size-md variant-switch" id="years" role="group" aria-label="유가 비교 기간"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="12"><span class="ui-tab-item-label">1년</span></button><button class="ui-tab-item" data-i="36"><span class="ui-tab-item-label">3년</span></button><button class="ui-tab-item" data-i="120"><span class="ui-tab-item-label">10년</span></button></div></div></div>
+<div class="oiltools"><div class="legends"><span><i class="line wti"></i><strong id="odate"></strong> <b id="oval"></b></span><span><i class="line blue"></i><strong id="sdate"></strong> <b id="sval"></b></span></div><div class="ui-tab size-md variant-switch" id="mode" role="group" aria-label="유가 그래프 표시 방법"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">전체 흐름</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">월별 등락률</span></button></div></div></div>
+<div id="oilplot" class="plot"></div>
+<input type="range" id="pick" aria-label="유가 그래프의 날짜 선택" min="0" max="36" value="36">
+<div class="oilbottom"><div><h3>유가를 얼마나 앞서 볼까요?</h3><div class="ui-tab size-md variant-switch align-stretch" id="delay" role="group" aria-label="먼저 비교할 유가 시점"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="0"><span class="ui-tab-item-label">같은 달</span></button><button class="ui-tab-item" data-i="1"><span class="ui-tab-item-label">1개월 전</span></button><button class="ui-tab-item" data-i="2"><span class="ui-tab-item-label">2개월 전</span></button><button class="ui-tab-item" data-i="3"><span class="ui-tab-item-label">3개월 전</span></button></div></div>
+<p class="fine" id="lagtext"></p></div><div class="ratio" aria-live="polite"><p id="hits"></p><div id="dots"></div><p id="hitnote"></p></div></div>
+<p class="micro"><svg><use href="#info"/></svg><span><span id="oilguide"></span>유가는 미국 서부텍사스산 원유(WTI) 월평균, 주가는 월말 종가예요. 같은 방향으로 움직여도 원인이 같다고 볼 수는 없어요.</span></p>
+</article></section>
+<section id="after"><div class="subtitle"><div class="stamp melon"><svg><use href="#bars"/></svg></div><div><h2>최근 실적 발표 뒤엔 어땠을까?</h2><p>발표 직전 종가에서 얼마나 올랐는지, 얼마나 내렸는지 비교해 보세요.</p></div></div>
+<article class="paper recent"><div class="daytitle"><div class="ui-tab size-md variant-toggle" id="horizon" role="group" aria-label="발표 후 비교 종가"><div class="ui-tab-inner"><button class="ui-tab-item" data-i="4"><span class="ui-tab-item-label">첫날</span></button><button class="ui-tab-item" data-i="5"><span class="ui-tab-item-label">5거래일째</span></button><button class="ui-tab-item" data-i="6"><span class="ui-tab-item-label">12월 11일</span></button></div></div><span id="daynote"></span></div>
+<div id="eventchart"></div><p class="micro"><svg><use href="#info"/></svg><span id="eventmemo"></span></p></article></section>
+<div class="archives"><a href="Semiconductor_Cycles_10Y.html"><small>10년 비교 · 40개 구간</small><strong>실적이 꺾인 뒤 3개월 수익률</strong></a><a href="SOXX_20261211.html"><small>미국 반도체 · 과거 사례</small><strong>SOXX 반등과 래리 윌리엄스의 분석법</strong></a></div><footer><span>칩노트　·　2026년 12월 14일 분석</span><button class="src ui-button variant-outline size-md shape-rounded" onclick="sources.showModal()"><svg><use href="#book"/></svg>자료 출처</button></footer>
+</main>
+<dialog id="sources" aria-labelledby="srctitle"><div class="dialogtop"><img src="mascot.svg" width="46" height="42" alt=""><h2 id="srctitle">자료와 계산 방법</h2><button id="close" aria-label="닫기" onclick="sources.close()">×</button></div><div id="refs"><h3>예상 차트와 패닉·매집</h3><a href="https://github.com/box3101/chip-note/blob/main/method/audit.md">주기선 자료</a><a href="#how" onclick="sources.close()">패닉과 수급 계산 기준</a></div></dialog>
+</body></html>
