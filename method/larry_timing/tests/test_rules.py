@@ -112,3 +112,40 @@ def test_swing_lows_finds_v_bottom():
     lows = rl.swing_lows(close, 0.05)
     assert len(lows) == 1
     assert abs(s.get_loc(lows[0]) - 99) <= 5
+
+
+# ===== 검토 반영 =====
+def test_trades_respect_end_and_start():
+    s = sessions()
+    open_ = pd.Series(100.0, index=s)
+    close = pd.Series(100.0, index=s)
+    end = pd.Timestamp("2024-06-28")
+    close[s[s <= end][-1]] = 130.0
+    trs = rl.trades([(pd.Timestamp("2024-03-01"), "L")], open_, close, cost=0.0, end=end)
+    assert trs[0]["sell_date"] == s[s <= end][-1]
+    assert abs(trs[0]["ret"] - np.log(1.3)) < 1e-12
+    # 공개일(start) 이하의 저점은 무시
+    assert rl.trades([(pd.Timestamp("2024-03-01"), "L")], open_, close,
+                     start=pd.Timestamp("2024-03-01"), end=end) == []
+
+
+def test_low_before_price_start_is_ignored():
+    s = sessions("2024-03-01", "2024-12-31")
+    px = pd.Series(100.0, index=s)
+    assert rl.trades([(pd.Timestamp("2024-02-01"), "L")], px, px) == []
+
+
+def test_shifted_rejects_weekly_index():
+    import pytest
+    weekly = pd.Series(np.arange(52.0), index=pd.date_range("2024-01-01", periods=52, freq="7D"))
+    with pytest.raises(AssertionError):
+        rl.shifted(weekly, 1)
+
+
+def test_score_excess_removes_drift():
+    s = sessions()
+    mu = 0.001
+    px = pd.Series(np.exp(mu * np.arange(len(s))), index=s)
+    pv = [(pd.Timestamp("2024-03-01"), "L"), (pd.Timestamp("2024-06-03"), "H")]
+    trs = rl.trades(pv, px, px, cost=0.0)
+    assert abs(rl.score_excess(trs, mu, s)) < 1e-9

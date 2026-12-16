@@ -74,13 +74,24 @@ def _next_session(sessions: pd.DatetimeIndex, d: pd.Timestamp):
     return sessions[i] if i < len(sessions) else None
 
 
-def trades(pv, open_: pd.Series, close: pd.Series, cost: float = COST) -> list[dict]:
-    """선 저점 다음 거래일 시가 매수 → 다음 선 고점 다음 거래일 시가 매도."""
+def trades(pv, open_: pd.Series, close: pd.Series, cost: float = COST,
+           start: pd.Timestamp | None = None, end: pd.Timestamp | None = None) -> list[dict]:
+    """선 저점 다음 거래일 시가 매수 → 다음 선 고점 다음 거래일 시가 매도.
+
+    start: 이 날짜 이하의 저점은 무시한다(공개일 이전 꺾임 = 미래 정보).
+    end: 이 날짜까지만 거래한다. 열린 포지션은 end 이하 마지막 종가로 정리한다.
+    """
+    if end is not None:
+        open_, close = open_.loc[:end], close.loc[:end]
     s = open_.index
     out = []
     holding = None
     for d, k in pv:
         if k == "L" and holding is None:
+            if start is not None and d <= start:
+                continue
+            if d < s[0]:
+                continue
             day = _next_session(s, d)
             if day is not None:
                 holding = (d, day, float(open_[day]))
@@ -105,9 +116,20 @@ def score(trs: list[dict]) -> float:
     return float(sum(t["ret"] for t in trs))
 
 
+def score_excess(trs: list[dict], mu: float, sessions: pd.DatetimeIndex) -> float:
+    """추세 보정 성과: 거래 로그수익 − mu × 보유 거래일 수. mu 는 그 선 구간의 하루 평균 로그수익."""
+    total = 0.0
+    for t in trs:
+        held = sessions.get_loc(t["sell_date"]) - sessions.get_loc(t["buy_date"])
+        total += t["ret"] - mu * held
+    return float(total)
+
+
 # ===== 위약 =====
 def shifted(line: pd.Series, k: int) -> pd.Series:
     """처음~끝 직선 추세를 빼고 7k 달력일 원형 이동한 뒤 다시 더한다."""
+    gaps = line.index.to_series().diff().dropna()
+    assert (gaps == pd.Timedelta("1D")).all(), "shifted 는 하루 간격 선만 받는다"
     y = line.to_numpy(float)
     n = len(y)
     d = (y[-1] - y[0]) * np.arange(n) / (n - 1)
