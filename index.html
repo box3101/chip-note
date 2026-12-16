@@ -10,60 +10,112 @@ if(location.hash&&!location.hash.startsWith('#tl-'))location.replace('chip.html'
 <link rel="stylesheet" href="ispark-ui.css">
 <link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--tl-bg:#f4f7f9;--tl-line:#ecf0f3;--tl-head:#1e2124;--tl-sub:#64748b}
+:root{--tl-bg:#f5f7fb;--tl-line:#e2e8f1;--tl-head:#142542;--tl-sub:#586981;--blue:#275bd5}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--tl-bg);color:#4d5462;font:15px/1.7 "Pretendard Variable",Pretendard,system-ui,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
-.page{max-width:1080px;margin:0 auto;padding:20px 20px 64px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #dce4e9;border-radius:12px;padding:8px 14px;margin-bottom:24px}
-.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--color-primary-dark);text-decoration:none}
-a.ui-button{text-decoration:none}
-.ui-page-header .ui-page-header-description{font-size:14px}
-.ui-page-header-actions{gap:6px}
-.lead{margin:16px 0 12px}
-.lead b{color:#1e3a8a}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px}
-.kpis div{background:#fff;border:1px solid var(--tl-line);border-radius:12px;padding:12px 16px;box-shadow:0 1px 2px #1018280d}
-.kpis span{display:block;font-size:12px;color:var(--tl-sub)}
-.kpis b{font-size:22px;color:var(--tl-head)}
-.kpis b.up,.up{color:var(--color-success-hover)}
-.kpis b.down,.down{color:var(--color-danger)}
-.layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:start}
-.toc{position:sticky;top:16px;display:flex;flex-direction:column}
-.toc a{padding:7px 12px;border-left:2px solid #dce4e9;color:#6f7a93;text-decoration:none;font-size:14px}
-.toc a:hover{color:var(--tl-head)}
-.toc a.is-active{border-left:3px solid var(--color-primary);padding-left:11px;color:var(--color-primary);font-weight:700;background:#fff}
+body{margin:0;background:var(--tl-bg);color:#384961;font:16px/1.7 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.page,.topbar{max-width:1136px;margin:auto;padding:0 32px}
+body>header{background:white;border-bottom:1px solid var(--tl-line)}
+.topbar,.brand,.kpis dt,.flow a,.card-head,.toc a{display:flex;align-items:center}
+.topbar{justify-content:space-between;height:68px}
+.brand{gap:9px;font-size:20px;font-weight:800;letter-spacing:-.05em;color:var(--tl-head)}
+.topbar .ui-button{gap:8px;color:#344560;border-color:#d9e1ed;min-height:40px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.topbar svg{width:16px}
+.page{padding-bottom:60px}
+.page .ui-page-header{margin:38px 0 22px;align-items:center}
+h1,h2,h3,b{color:var(--tl-head)}
+h1{font-size:34px;line-height:1.25;letter-spacing:-.045em;margin:0}
+.english{display:block;color:var(--blue);font-size:14px;font-weight:600;letter-spacing:.015em;margin:3px 0 10px}
+.ui-page-header p{margin:0}
+.mode::before{content:" · "}
+#tl-when b{white-space:nowrap}
+.ui-page-header-actions{flex-direction:column;align-items:flex-end;font-size:13px;color:var(--tl-sub)}
+.ui-page-header-actions .ui-badge{background:#e5f5ef;color:#067656}
+.summary,main{background:white;border:1px solid var(--tl-line);border-radius:18px;box-shadow:0 4px 14px #243e7005}
+.summary{overflow:hidden;margin-bottom:32px}
+.kpis,.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.kpis{padding:24px 0}
+.kpis div{padding:0 clamp(20px,3vw,44px)}
+.kpis div+div{border-left:1px solid var(--tl-line)}
+.kpis dt{gap:8px;font-weight:600;font-size:15px;color:#4c5f78}
+.kpis svg{color:var(--blue)}
+.kpis dd{font-size:28px;line-height:1.3;letter-spacing:-.025em;font-weight:750;margin:6px 0 0;color:var(--tl-head)}
+.kpis .up,.up{color:#08785a}
+.kpis .down,.down{color:#cb3442}
+.flow{background:#edf3ff;border-top:1px solid #dee8fd}
+.flow a{position:relative;justify-content:center;gap:10px;padding:15px 0;color:#254376;font-size:15px;font-weight:650}
+.flow a:hover{background:#dfeaff}
+.flow span{display:grid;place-items:center;background:var(--blue);color:white;width:22px;height:22px;border-radius:50%;font-size:12px}
+.flow a+a:before{content:"";position:absolute;left:-5px;width:8px;height:8px;border:solid #8aa6d7;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+.toc strong{display:block;color:var(--tl-head);margin:8px 12px 12px}
+.toc a{gap:12px;min-height:44px;font-size:15px;color:var(--tl-sub);padding:0 12px;border-radius:9px}
+.toc span{font-size:13px;font-weight:600}
+.toc a:hover{background:#eaf0fa}
+.toc a.is-active{color:var(--blue);font-weight:700;background:#e1ebff}
+.toc hr{border:0;border-top:1px solid var(--tl-line);margin:12px}
+main{min-width:0;padding:0 36px}
 .mtab{display:none}
-.mtab a{text-decoration:none}
-main{min-width:0}
-.card{background:#fff;border:1px solid var(--tl-line);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px #1018280d;scroll-margin-top:16px}
-.card-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.card-head h2{margin:0;font-size:19px;color:var(--tl-head);letter-spacing:-.02em}
-h3{font-size:15px;color:var(--tl-head);margin:20px 0 8px}
+.card{padding:32px 0;scroll-margin-top:12px}
+.card+.card{border-top:1px solid var(--tl-line)}
+.card-head{flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.card-head h2{margin:0;font-size:22px;line-height:1.4;letter-spacing:-.035em}
+.num{font-size:18px;color:var(--blue);font-weight:750}
+h3{font-size:17px;margin:24px 0 8px}
 p{margin:8px 0}
 ul,ol{padding-left:20px;margin:6px 0}
-li{margin:3px 0}
-b{color:var(--tl-head)}
-.note{font-size:13px;color:var(--tl-sub)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.table-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--tl-line);border-radius:10px}
-.ui-table{table-layout:auto}
-.ui-table:has(th:nth-child(3)){min-width:480px}
+li{margin:4px 0}
+li::marker{color:#6682b2}
+.note{font-size:14px;color:var(--tl-sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--tl-line);border-radius:10px}
+.ui-table{table-layout:auto;text-align:left}
+.ui-table tbody td{font-size:15px;padding:12px;overflow-wrap:anywhere}
 .ui-table tbody tr:last-child td{border-bottom:0}
-.ui-table td:first-child{font-weight:600;color:var(--tl-head)}
-.ui-alert{margin:10px 0}
-.ui-alert.tone-warning{--alert-bg:#fff8eb;--alert-border:#fde3b0;color:#7c2d12}
-.ui-alert.tone-danger{--alert-bg:#fdecec;--alert-border:#f8c9c9;color:#7f1d1d}
+.ui-table tbody td:first-child{font-weight:600;color:var(--tl-head);white-space:nowrap;overflow-wrap:normal}
+#tl-record td:first-child{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:601px){
+#tl-leader td:first-child{width:22%}
+#tl-leader td:last-child{width:30%}
+}
+#tl-result :is(th,td):not(:first-child){text-align:right}
+.result-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.result-heading .ui-button{gap:6px;min-height:44px;color:var(--blue)}
+.result-heading svg{width:16px}
+/* UiModal (ispark-ui 0.15.1) adapted for native dialog and its backdrop. */
+html:has(.ui-modal-content[open]){overflow:hidden}
+.ui-modal-content::backdrop{background:rgba(0,0,0,.5)}
+.ui-modal-content{width:min(560px,100% - 40px);max-height:calc(100dvh - 40px);overflow:hidden;padding:0;border:0;border-radius:12px;background:var(--color-bg-elevated);box-shadow:0 12px 40px #14254233;color:inherit}
+.ui-modal-content[open]{display:flex;flex-direction:column}
+.ui-modal-header,.ui-modal-footer{display:flex;align-items:center;padding:12px 20px;flex:none}
+.ui-modal-header{justify-content:space-between;border-bottom:1px solid var(--tl-line)}
+.ui-modal-title{font-size:20px;margin:0}
+.ui-modal-close{display:grid;place-items:center;width:44px;height:44px;margin:-4px -10px -4px 0;background:transparent;color:var(--tl-sub);border:0;border-radius:8px;cursor:pointer}
+.ui-modal-close:hover{background:var(--tl-bg)}
+.ui-modal-body{overflow:auto;overscroll-behavior:contain;padding:20px;min-height:0}
+.ui-modal-body h3{margin:0 0 4px}
+.ui-modal-body .note{margin:0 0 10px}
+.ui-modal-body dl{margin:0}
+.ui-modal-body dt{font-size:14px;color:var(--tl-sub);margin-top:14px}
+.ui-modal-body dd{margin:2px 0 0;font-size:15px}
+.ui-modal-body .ui-alert{margin-bottom:0;font-size:14px}
+.ui-modal-footer{margin:0;border-top:1px solid var(--tl-line);justify-content:flex-end}
+.ui-modal-footer button{min-width:88px;min-height:44px}
+.ui-alert{margin:12px 0;font-size:15px;padding:14px 16px}
+.ui-alert.tone-warning{--alert-bg:#fff8eb;--alert-border:#fde3b0;color:#7c4012}
+.ui-alert.tone-danger{--alert-bg:#fff3f3;--alert-border:#f8d7d9;color:#912633}
 .ui-alert b{color:inherit}
-.formula{background:#f3f7ff;border:1px solid #d5e1fa;border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--tl-head)}
-.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
-.gates div{border:1px solid #f8c9c9;background:#fffafa;border-radius:10px;padding:12px}
-.gates b{display:block;margin:8px 0 2px;font-size:14.5px}
-.gates span.why{font-size:13px;color:var(--tl-sub)}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.box{border:1px solid var(--tl-line);border-radius:10px;padding:12px 14px;background:#fbfcfd;margin:10px 0}
-.mini .box{margin:0}
-.box>b:first-child{display:block;margin-bottom:4px}
+.formula{background:#f3f7ff;border-left:3px solid var(--blue);padding:14px 16px;margin:12px 0;color:var(--tl-head)}
+.gates{list-style:none;padding:0;margin:0}
+.gates li{display:grid;grid-template-columns:26px minmax(190px,1fr) 1.4fr;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--tl-line)}
+.gates li:last-child{border:0}
+.gates .why{font-size:14px;color:var(--tl-sub)}
+#tl-order li{padding-left:4px;margin:8px 0}
+#tl-order li::marker{font-weight:700;color:var(--blue)}
 .ui-accordion{margin-top:14px}
 .ui-accordion-trigger{font-weight:600;color:var(--tl-head);list-style:none}
 .ui-accordion-trigger::-webkit-details-marker{display:none}
@@ -71,70 +123,176 @@ b{color:var(--tl-head)}
 details[open]>.ui-accordion-trigger::after{transform:rotate(-135deg)}
 .acc-body{padding:2px 16px 14px}
 code{font-size:12.5px;background:#f4f7f9;border:1px solid var(--tl-line);border-radius:4px;padding:1px 5px;word-break:break-all}
-footer{margin-top:32px;font-size:13px;color:var(--tl-sub);border-top:1px solid #dce4e9;padding-top:14px}
+footer{font-size:13px;color:var(--tl-sub);border-top:1px solid #dce4e9;padding:22px 0 28px}
 footer a{color:var(--color-primary)}
-@media (max-width:860px){
-.layout{grid-template-columns:minmax(0,1fr);gap:0}
+@media(max-width:860px){
+.page,.topbar{padding-inline:20px}
+.layout{display:block}
 .toc{display:none}
-.mtab{display:block;position:sticky;top:0;z-index:5;background:var(--tl-bg);margin:0 -20px 14px;padding:0 8px}
-.card{scroll-margin-top:60px}
+main{padding:0 24px}
+.mtab{display:block;position:sticky;top:0;z-index:5;background:white;border-radius:18px 18px 0 0}
+.mtab .ui-tab-inner{position:relative}
+.mtab a{flex:none;min-height:48px}
+.card{scroll-margin-top:48px}
+.kpis div{padding:0 16px}
+.flow a{font-size:14px;gap:6px}
 }
-@media (max-width:600px){
-.page{padding:12px 14px 48px}
-.mtab{margin:0 -14px 12px}
-.kpis{grid-template-columns:repeat(2,1fr)}
-.gates{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mini{grid-template-columns:1fr}
-.card{padding:16px}
+@media(max-width:600px){
+.ui-modal-header,.ui-modal-footer,.ui-modal-body{padding-inline:16px}
+.result-heading .ui-button,.ui-modal-footer button{width:100%}
+.page,.topbar{padding-inline:14px}
+.topbar{height:60px}
+.page .ui-page-header{margin:26px 0 18px;display:grid;gap:10px}
+h1{font-size:29px}
+.english{margin-bottom:6px}
+.ui-page-header p{font-size:15px}
+.mode{display:block;color:var(--tl-sub);font-size:14px}
+.mode::before{content:none}
+.page .ui-page-header-actions{flex-direction:row;align-items:center}
+.summary{margin-bottom:18px}
+.kpis{grid-template-columns:repeat(2,1fr);padding:18px 0;row-gap:22px}
+.kpis div:nth-child(3){border:0}
+.kpis dd{font-size:26px;margin-top:3px}
+.flow a{flex-direction:column;gap:5px;font-size:12px;padding:12px 0}
+.flow a+a:before{width:5px;height:5px;top:20px}
+main{padding:0 16px}
+.card{padding:24px 0}
+.card-head{gap:7px}
+.card-head h2{font-size:20px}
+.gates li{grid-template-columns:26px 1fr;gap:3px 10px}
+.gates .why{grid-column:2}
+.ui-table tbody td{padding:10px 8px;font-size:14px}
+.ui-table thead th{padding:0 8px}
+#tl-leader thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#tl-leader tr{display:grid;padding:12px;border-bottom:1px solid var(--tl-line)}
+#tl-leader tr:last-child{border:0}
+#tl-leader tbody td{width:auto;border:0;height:auto;padding:3px 0}
+#tl-leader td:last-child{color:var(--tl-sub);font-size:13px}
+#tl-leader tbody{display:block}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ui-accordion-trigger::after{transition:none}}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-16px 0 32px}
+.quick .ui-button{min-width:0;min-height:50px;gap:10px;font-size:15px;font-weight:650}
+.quick .variant-outline{color:var(--tl-head)}
+.quick .variant-outline svg{color:var(--blue)}
+.guide-open{display:none}
+.guide-list a{display:block;padding:10px 8px;border-bottom:1px solid var(--tl-line)}
+.guide-list a:hover,.guide-list a[aria-current]{color:var(--blue);background:#edf3ff}
+.sim-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.sim-fields label,.exception{font-size:14px;color:var(--tl-head);font-weight:600;min-width:0}
+.sim-fields :is(input,select){display:block;margin-top:4px;width:100%;height:44px;min-width:0;border-radius:8px;border:1px solid #becbde;padding:0 10px;background:white;font:inherit;font-size:16px;color:inherit}
+.sim-fields input:invalid{border-color:#c43b46}
+.exception{display:flex;align-items:center;gap:8px;min-height:44px}
+.exception input{width:18px;height:18px;accent-color:var(--blue)}
+.sim-status{display:block;background:#e9f6ef;color:#116548;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:650}
+.sim-status[data-state="stop"]{background:#fff2ed;color:#9a3b1c}
+.sim-status[data-state="empty"]{background:#eef2f8;color:#435571}
+#sim-modal .ui-modal-footer{gap:10px}
+#sim-modal .ui-modal-footer button{min-width:0}
+#price-calc{margin-top:12px;border-top:1px solid var(--tl-line)}
+#price-calc summary,.reference summary{cursor:pointer;font-weight:650;color:var(--blue);padding:12px 0}
+#price-result{display:block;padding:12px;background:#edf3ff;color:#254376;font-size:15px;border-radius:8px}
+.reference{margin-top:14px}
+.reference dl{margin:0;font-size:15px}
+.reference dt{font-weight:700}
+.reference dd{margin:0 0 10px}
+.case{border-left:3px solid var(--blue);padding-left:14px;margin:20px 0}
+.case p{font-size:15px}
+.case time{color:var(--blue);font-size:14px;font-weight:600}
+@media(max-width:860px){
+.ui-tab.mtab{display:flex;align-items:center}
+.mtab .ui-tab-inner{flex:1;min-width:0}
+.guide-open{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-left:1px solid var(--tl-line);background:white;color:var(--blue);cursor:pointer}
+}
+@media(max-width:600px){
+.quick{gap:6px;margin:-6px 0 18px}
+.quick .ui-button{padding:8px 2px;flex-direction:column;gap:5px;font-size:12px;height:auto;min-height:66px;white-space:normal}
+.sim-fields{gap:10px}
+.sim-fields label{font-size:13px}
+.sim-fields :is(input,select){padding:0 5px}
 }
 </style>
-</head><body><div class="page">
-
-<div class="topbar">
-<a class="brand" href="./"><img src="chip.svg" width="28" height="28" alt="">칩노트</a>
-<a class="ui-button variant-outline size-md shape-rounded" href="chip.html">칩노트 연구 화면 →</a>
-</div>
-
+</head><body>
+<header><nav class="topbar" aria-label="사이트">
+<a class="brand" href="index.html"><img src="chip.svg" width="30" height="30" alt="">칩노트</a>
+<a class="ui-button variant-outline size-md shape-rounded" href="chip.html">연구 화면 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</nav></header>
+<div class="page">
 <div class="ui-page-header">
-<div class="ui-page-header-main">
-<div class="ui-page-header-title-row"><h1 class="ui-page-header-title">Average - Theme Leader</h1></div>
-<div class="ui-page-header-details"><p class="ui-page-header-description">가장 뜨거운 테마의 대장 하나만 산다 · 콤보 자동매매 대장 전용 모드</p></div>
+<div>
+<h1>테마 대장 전략</h1>
+<span class="english" lang="en">Average - Theme Leader</span>
+<p>가장 뜨거운 테마의 대장 하나만 산다<span class="mode">콤보 자동매매 대장 전용 모드</span></p>
 </div>
 <div class="ui-page-header-actions">
-<span class="ui-badge variant-primary shape-pill size-md"><span class="ui-badge-dot"></span><span class="ui-badge-text">운영 중 · 기록 쌓는 단계</span></span>
-<span class="ui-badge variant-default shape-pill size-md">2026.12.16 기준</span>
+<span class="ui-badge variant-primary shape-pill size-md"><span class="ui-badge-dot"></span>운영 중 · 기록 쌓는 단계</span>
+<time datetime="2026-12-16">2026.12.16 기준</time>
 </div>
 </div>
 
-<div class="ui-alert lead"><b>09:24에 가장 뜨거운 테마 1개 → 그 안에서 대장 1종목 → 쉬는 조건을 하나라도 걸리면 매수 안 함 → 통과하면 익절·손절을 걸고 15:15에 청산</b></div>
+<div class="summary">
+<dl class="kpis">
+<div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg>실행</dt><dd>09:24:05</dd></div>
+<div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18l7-7 4 4 9-10M15 5h7v7"/></svg>익절</dt><dd class="up">+4~8%</dd></div>
+<div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6l7 7 4-4 9 10M15 19h7v-7"/></svg>손절</dt><dd class="down">−4%</dd></div>
+<div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15 0v11c-6 4-10-5-15 0"/></svg>청산</dt><dd>15:15</dd></div>
+</dl>
+<nav class="flow" aria-label="전략 흐름">
+<a href="#tl-theme"><span>1</span>테마 선정</a>
+<a href="#tl-leader"><span>2</span>대장 선정</a>
+<a href="#tl-rest"><span>3</span>매수 판단</a>
+<a href="#tl-buy"><span>4</span>계획·주문</a>
+</nav>
+</div>
 
-<div class="kpis">
-<div><span>실행</span><b>09:24:05</b></div>
-<div><span>익절</span><b class="up">+4~8%</b></div>
-<div><span>손절</span><b class="down">−4%</b></div>
-<div><span>청산</span><b>15:15</b></div>
+<div class="quick">
+<button type="button" class="ui-button variant-primary size-md shape-rounded" aria-haspopup="dialog" aria-controls="sim-modal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4M8 4v4h4V4zM13 15v4h4v-4z"/></svg>전략 시뮬레이션</button>
+<button type="button" class="ui-button variant-outline size-md shape-rounded" aria-haspopup="dialog" aria-controls="cases-modal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>실제 사례</button>
+<button type="button" class="ui-button variant-outline size-md shape-rounded" aria-haspopup="dialog" aria-controls="results-modal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>성적 전체보기</button>
 </div>
 
 <div class="layout">
 <nav class="toc" aria-label="목차">
-<a href="#tl-when">01 언제</a><a href="#tl-theme">02 테마</a><a href="#tl-leader">03 대장</a><a href="#tl-rest">05 쉬는 조건</a><a href="#tl-buy">06 매수</a><a href="#tl-order">07 주문</a><a href="#tl-record">08 기록</a><a href="#tl-result">09 성적</a><a href="#tl-today">오늘 예시</a><a href="#tl-recap">요약</a>
+<strong>전략 가이드</strong>
+<a href="#tl-when"><span>01</span>실행 시점</a>
+<a href="#tl-theme"><span>02</span>테마 선정</a>
+<a href="#tl-leader"><span>03</span>대장 조건</a>
+<a href="#tl-rank"><span>04</span>대장 순위</a>
+<a href="#tl-rest"><span>05</span>쉬는 조건</a>
+<a href="#tl-buy"><span>06</span>매수 계획</a>
+<a href="#tl-order"><span>07</span>매수 주문</a>
+<a href="#tl-record"><span>08</span>기록</a>
+<a href="#tl-result"><span>09</span>성적과 한계</a>
+<hr>
+<a href="#tl-today">12/16 예시</a>
+<a href="#tl-recap">요약</a>
 </nav>
 
 <main>
 <div class="ui-tab size-md mtab"><nav class="ui-tab-inner" aria-label="목차">
-<a class="ui-tab-item" href="#tl-when"><span class="ui-tab-item-label">언제</span></a><a class="ui-tab-item" href="#tl-theme"><span class="ui-tab-item-label">테마</span></a><a class="ui-tab-item" href="#tl-leader"><span class="ui-tab-item-label">대장</span></a><a class="ui-tab-item" href="#tl-rest"><span class="ui-tab-item-label">쉬는 조건</span></a><a class="ui-tab-item" href="#tl-buy"><span class="ui-tab-item-label">매수</span></a><a class="ui-tab-item" href="#tl-order"><span class="ui-tab-item-label">주문</span></a><a class="ui-tab-item" href="#tl-record"><span class="ui-tab-item-label">기록</span></a><a class="ui-tab-item" href="#tl-result"><span class="ui-tab-item-label">성적</span></a><a class="ui-tab-item" href="#tl-today"><span class="ui-tab-item-label">오늘</span></a><a class="ui-tab-item" href="#tl-recap"><span class="ui-tab-item-label">요약</span></a>
-</nav></div>
+<a class="ui-tab-item" href="#tl-when"><span class="ui-tab-item-label">실행 시점</span></a>
+<a class="ui-tab-item" href="#tl-theme"><span class="ui-tab-item-label">테마 선정</span></a>
+<a class="ui-tab-item" href="#tl-leader"><span class="ui-tab-item-label">대장 조건</span></a>
+<a class="ui-tab-item" href="#tl-rank"><span class="ui-tab-item-label">대장 순위</span></a>
+<a class="ui-tab-item" href="#tl-rest"><span class="ui-tab-item-label">쉬는 조건</span></a>
+<a class="ui-tab-item" href="#tl-buy"><span class="ui-tab-item-label">매수 계획</span></a>
+<a class="ui-tab-item" href="#tl-order"><span class="ui-tab-item-label">매수 주문</span></a>
+<a class="ui-tab-item" href="#tl-record"><span class="ui-tab-item-label">기록</span></a>
+<a class="ui-tab-item" href="#tl-result"><span class="ui-tab-item-label">성적과 한계</span></a>
+<a class="ui-tab-item" href="#tl-today"><span class="ui-tab-item-label">12/16 예시</span></a>
+<a class="ui-tab-item" href="#tl-recap"><span class="ui-tab-item-label">요약</span></a>
+</nav><button class="guide-open" type="button" aria-label="전체 목차" aria-haspopup="dialog" aria-controls="guide-modal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg></button></div>
 
 <section class="card" id="tl-when">
-<div class="card-head"><span class="ui-badge variant-primary size-md">01</span><h2>언제 도나</h2></div>
+<div class="card-head"><span class="num">01</span><h2>실행 시점</h2></div>
 <ul>
-<li>거래일마다 09:24:05에 예약 작업 <b>"Average - Theme Leader"</b>가 실행합니다. 09:23 분봉이 닫힌 직후입니다.</li>
+<li>거래일마다 09:24:05에 예약 작업 <b>Average - Theme Leader</b>가 실행됩니다. 09:23 분봉이 닫힌 직후입니다.</li>
 <li>대장 전용 모드인 <b>콤보 자동매매</b>가 이 결과를 읽고 실제 주문을 냅니다.</li>
 </ul>
 </section>
 
 <section class="card" id="tl-theme">
-<div class="card-head"><span class="ui-badge variant-primary size-md">02</span><h2>테마 고르기</h2><span class="ui-badge variant-default size-md">T1 순위합 · 12/14부터</span></div>
+<div class="card-head"><span class="num">02</span><h2>테마 선정</h2><span class="ui-badge variant-default size-md">T1 순위합 · 12/14부터</span></div>
 <h3>① 자격 테마 거르기</h3>
 <p>네이버 테마 전체 중 아래 두 조건을 <b>모두</b> 통과한 테마만 남깁니다.</p>
 <div class="chips"><span class="ui-badge variant-primary size-lg">+3% 이상 오른 종목 3개 이상</span><span class="ui-badge variant-primary size-lg">오른 종목 50% 이상</span></div>
@@ -155,7 +313,7 @@ footer a{color:var(--color-primary)}
 </section>
 
 <section class="card" id="tl-leader">
-<div class="card-head"><span class="ui-badge variant-primary size-md">03</span><h2>대장 후보 조건</h2><span class="ui-badge variant-default size-md">1위 테마 안에서 · 모두 통과</span></div>
+<div class="card-head"><span class="num">03</span><h2>대장 조건</h2><span class="ui-badge variant-default size-md">1위 테마 안에서 · 모두 통과</span></div>
 <div class="table-wrap"><table class="ui-table">
 <thead><tr><th>조건</th><th>기준</th><th class="is-last">이유</th></tr></thead>
 <tbody>
@@ -170,7 +328,10 @@ footer a{color:var(--color-primary)}
 <li>떨어진 종목도 탈락 사유(거래대금 배수, 급등 이력, 데이터 부족)와 함께 기록합니다.</li>
 </ul>
 <div class="ui-alert"><b>S7 예외 (테마 번호 614)</b> 이 테마가 1위일 때만 100억 조건과 7배 조건을 면제합니다. 나머지 조건은 그대로입니다.</div>
-<h3>04 대장 순위</h3>
+</section>
+
+<section class="card" id="tl-rank">
+<div class="card-head"><span class="num">04</span><h2>대장 순위</h2></div>
 <div class="formula"><b>대장 점수</b> = 오늘 등락률 순위 + 급등 탄력 순위 <span class="note">(작을수록 위)</span></div>
 <ul>
 <li><b>급등 탄력</b>은 최근 250거래일 중 가장 많이 오른 10일의 평균 상승률입니다. "한 번 오를 때 얼마나 크게 오르나"를 봅니다.</li>
@@ -179,18 +340,18 @@ footer a{color:var(--color-primary)}
 </section>
 
 <section class="card" id="tl-rest">
-<div class="card-head"><span class="ui-badge variant-primary size-md">05</span><h2>쉬는 조건</h2><span class="ui-badge variant-danger size-md">하나라도 걸리면 매수 안 함</span></div>
+<div class="card-head"><span class="num">05</span><h2>쉬는 조건</h2><span class="ui-badge variant-danger size-md">하나라도 걸리면 매수 안 함</span></div>
 <p class="note">순서대로 확인합니다.</p>
-<div class="gates">
-<div><span class="ui-badge variant-danger size-md">1</span><b>KODEX200 −0.5% 이하</b><span class="why">시장이 약한 날 (12/15·12/16이 이 경우)</span></div>
-<div><span class="ui-badge variant-danger size-md">2</span><b>대장 없음</b><span class="why">1위 테마에 조건을 통과한 종목이 없음</span></div>
-<div><span class="ui-badge variant-danger size-md">3</span><b>대장이 +25% 이상</b><span class="why">과거 재현에서 4건 모두 손실</span></div>
-<div><span class="ui-badge variant-danger size-md">4</span><b>대장이 240일선 아래</b><span class="why">전날 종가 기준 · 장기 하락 추세 종목</span></div>
-</div>
+<ol class="gates">
+<li><span class="ui-badge variant-danger size-md">1</span><b>KODEX200 −0.5% 이하</b><span class="why">시장이 약한 날 (12/15·12/16이 이 경우)</span></li>
+<li><span class="ui-badge variant-danger size-md">2</span><b>대장 없음</b><span class="why">1위 테마에 조건을 통과한 종목이 없음</span></li>
+<li><span class="ui-badge variant-danger size-md">3</span><b>대장이 +25% 이상</b><span class="why">과거 재현에서 4건 모두 손실</span></li>
+<li><span class="ui-badge variant-danger size-md">4</span><b>대장이 240일선 아래</b><span class="why">전날 종가 기준 · 장기 하락 추세 종목</span></li>
+</ol>
 </section>
 
 <section class="card" id="tl-buy">
-<div class="card-head"><span class="ui-badge variant-primary size-md">06</span><h2>매수 계획</h2><span class="ui-badge variant-success size-md">모두 통과했을 때</span></div>
+<div class="card-head"><span class="num">06</span><h2>매수 계획</h2><span class="ui-badge variant-success size-md">모두 통과했을 때</span></div>
 <div class="table-wrap"><table class="ui-table">
 <thead><tr><th>항목</th><th class="is-last">내용</th></tr></thead>
 <tbody>
@@ -203,30 +364,16 @@ footer a{color:var(--color-primary)}
 </section>
 
 <section class="card" id="tl-order">
-<div class="card-head"><span class="ui-badge variant-primary size-md">07</span><h2>실제 주문</h2><span class="ui-badge variant-default size-md">콤보 · 대장 전용 모드</span></div>
-<div class="mini">
-<div class="box"><b>평소</b>494310을 전액 들고 있습니다. 09:15 아침 매도는 하지 않습니다.</div>
-<div class="box"><b>쉬는 날</b>주문이 하나도 없습니다.</div>
-</div>
-<div class="box"><b>매수 날 09:24</b>
-<ol type="a">
-<li>494310을 팝니다.</li>
-<li>대장을 전액으로 지정가(현재가 <b>+0.3%</b>) 매수하고, <b>40초</b> 기다립니다.</li>
-<li>체결되면 익절·손절을 <b>OCO</b>로 겁니다.</li>
+<div class="card-head"><span class="num">07</span><h2>매수 주문</h2></div>
+<ol>
+<li><b>09:24</b>에 매수 가능 금액 전액으로 대장주 한 종목에 지정가 매수 주문을 냅니다.</li>
+<li>지정가는 <b>현재가 +0.3%</b>로 설정하고 <b>40초</b> 동안 체결을 기다립니다.</li>
+<li>체결된 수량에 익절과 손절 주문을 함께 겁니다. 한쪽이 체결되면 다른 쪽은 자동으로 취소됩니다(<b>OCO</b>).</li>
 </ol>
-<p><b>15:15</b> 대장을 정리하고 494310을 다시 삽니다.</p>
-</div>
-<div class="ui-accordion size-md">
-<details class="ui-accordion-item"><summary class="ui-accordion-trigger">안 사지는 경우</summary><div class="acc-body"><ul>
-<li>미체결이거나 현금이 없으면 → 즉시 494310으로 되돌립니다.</li>
-<li>일부만 체결되면 → 남은 현금으로 494310을 삽니다.</li>
-</ul></div></details>
-<details class="ui-accordion-item"><summary class="ui-accordion-trigger">비상 · 15:16 백업</summary><div class="acc-body"><p>15:16 백업 작업이 494310 되사기를 다시 확인합니다.</p></div></details>
-</div>
 </section>
 
 <section class="card" id="tl-record">
-<div class="card-head"><span class="ui-badge variant-primary size-md">08</span><h2>기록</h2></div>
+<div class="card-head"><span class="num">08</span><h2>기록</h2></div>
 <p>매일 세 가지 파일을 남깁니다.</p>
 <div class="ui-accordion size-md">
 <details class="ui-accordion-item"><summary class="ui-accordion-trigger">기록 파일 3개</summary><div class="acc-body">
@@ -242,21 +389,46 @@ footer a{color:var(--color-primary)}
 </section>
 
 <section class="card" id="tl-result">
-<div class="card-head"><span class="ui-badge variant-primary size-md">09</span><h2>성적과 한계</h2><span class="ui-badge variant-warning size-md">표본 작음</span></div>
+<div class="card-head"><span class="num">09</span><h2>성적과 한계</h2><span class="ui-badge variant-warning size-md">표본 작음</span></div>
+<div class="result-heading">
+<p class="note"><span id="result-period">2026.10.12 ~ 12.14</span> · 실제 스캐너 기록</p>
+<button type="button" class="ui-button variant-outline size-md shape-rounded" id="show-results" aria-haspopup="dialog" aria-controls="results-modal">성적 전체보기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="scanner-results">
 <div class="table-wrap"><table class="ui-table">
-<thead><tr><th>구간</th><th class="is-last">결과</th></tr></thead>
+<thead><tr><th scope="col">전략</th><th scope="col">건수</th><th scope="col" class="is-last">수익률</th></tr></thead>
 <tbody>
-<tr><td>재현 (1/21~10/8, 같은 데이터로 규칙을 고름)</td><td>38건, 승률 76%, 1건 평균 <span class="up">+2.17%</span></td></tr>
-<tr><td>정직한 기대치 (앞뒤 구간을 나눠 검증)</td><td>1건 <b>+0.5~1.3%</b></td></tr>
-<tr><td>10/12~12/14 실제 스캐너 기록</td><td>T1 7건 +2.52%, T0 11건 +0.54% → 표본이 작음</td></tr>
-<tr><td>1년 재현 앞부분 (2025-12~2026-01)</td><td>T1 10건 +0.36%, T0 12건 +2.30% → <span class="down">T1이 더 나쁨</span></td></tr>
+<tr><td>T0</td><td>11건</td><td><strong class="up">+0.54%</strong></td></tr>
+<tr><td>T1</td><td>7건</td><td><strong class="up">+2.52%</strong></td></tr>
 </tbody></table></div>
-<div class="ui-alert tone-warning">라운드피겨 익절과 T1 테마 선정은 아직 충분히 검증되지 않았습니다. 지금은 실제로 돌리면서 기록을 쌓는 단계입니다.</div>
-<div class="ui-alert tone-warning">7배, 3일, 25% 같은 숫자는 과거 데이터에 맞춰 정한 값이라 과최적화 위험이 있습니다.</div>
+</div>
+<dialog class="ui-modal-content ui-modal-size-md" id="results-modal" aria-labelledby="results-title">
+<header class="ui-modal-header">
+<h2 class="ui-modal-title" id="results-title">성적 전체보기</h2>
+<button type="button" class="ui-modal-close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</header>
+<div class="ui-modal-body" tabindex="0">
+<h3>실제 스캐너 기록</h3>
+<div id="modal-scanner"></div>
+<p class="note"><b>T0</b>는 열기 1위, <b>T1</b>은 열기·평균 등락률·상승 비율의 순위합 1위를 고릅니다.</p>
+<p class="note">스캐너 기록의 수익률은 원문 수치입니다. 건당 평균인지 누적인지는 명시되지 않았습니다.</p>
+<h3>과거 재현과 구간별 검증</h3>
+<dl>
+<dt>1/21 ~ 10/8 · 규칙을 고른 데이터로 재현</dt>
+<dd>38건 · 승률 76% · 1건 평균 <b>+2.17%</b></dd>
+<dt>앞뒤 구간을 나눠 검증한 기대치</dt>
+<dd>1건당 <b>+0.5~1.3%</b></dd>
+<dt>2025.12 ~ 2026.01 · 1년 재현의 첫 구간</dt>
+<dd>T0 12건 <b>+2.30%</b> · T1 10건 <b>+0.36%</b></dd>
+</dl>
+<div class="ui-alert tone-warning"><b>해석에 주의하세요</b><br>스캐너 표본이 작고, 과거 재현의 첫 구간에서는 T0의 수익률이 더 높았습니다. T1 테마 선정과 라운드피겨 익절은 아직 검증이 부족합니다. 7배, 3일, 25% 등의 기준은 과거 데이터에 맞춰 정해 과최적화 위험이 있습니다.</div>
+</div>
+<form method="dialog" class="ui-modal-footer"><button class="ui-button variant-primary size-md shape-rounded">닫기</button></form>
+</dialog>
 </section>
 
 <section class="card" id="tl-today">
-<div class="card-head"><span class="ui-badge variant-danger size-md">오늘 예시</span><h2>12/16: 지수 조건에서 바로 쉼</h2></div>
+<div class="card-head"><span class="ui-badge variant-danger size-md">사례</span><h2>12/16 지수 조건에서 바로 쉼</h2></div>
 <div class="ui-alert tone-danger"><ul>
 <li>KODEX200이 <b>−2.02%</b> → 1번 조건(지수)에서 바로 쉼</li>
 <li>테마는 <b>항공/LCC</b>(순위합 4)였고, 대장 후보는 <b>0개</b>였습니다.</li>
@@ -273,22 +445,189 @@ footer a{color:var(--color-primary)}
 <tr><td>쉼</td><td>지수 −0.5%, 대장 없음, +25%, 240일선 아래</td></tr>
 <tr><td>매매</td><td>09:24 진입, 익절 +4~8%, 손절 −4%, 15:15 청산</td></tr>
 </tbody></table></div>
+<details class="reference"><summary>용어 풀이</summary>
+<dl><dt>순위합</dt><dd>각 항목의 순위를 더한 값입니다. 합이 작을수록 높은 순위입니다.</dd>
+<dt>급등 탄력</dt><dd>최근 250거래일 중 가장 크게 오른 10일의 평균 상승률입니다.</dd>
+<dt>라운드피겨</dt><dd>5,000원처럼 단위가 딱 떨어지는 가격입니다.</dd>
+<dt>OCO</dt><dd>익절과 손절 중 한 주문이 체결되면 나머지 주문을 취소하는 방식입니다.</dd></dl></details>
 </section>
 
 <footer>2026년 12월 16일 기준 규칙 설명입니다. 실시간으로 갱신되지 않으며 투자 권유가 아닙니다.<br>반도체 주기·래리 윌리엄스 연구는 <a href="chip.html">칩노트 연구 화면</a>에 있습니다.</footer>
 </main>
 </div>
 </div>
+<dialog class="ui-modal-content ui-modal-size-md" id="sim-modal" aria-labelledby="sim-title">
+<header class="ui-modal-header">
+<h2 class="ui-modal-title" id="sim-title">전략 시뮬레이션</h2>
+<button type="button" class="ui-modal-close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</header>
+<div class="ui-modal-body" tabindex="0">
+<p class="note">가상 예시 · 1위 테마에서 뽑은 후보 한 종목만 검사합니다. 테마와 종목 순위는 계산하지 않으며 주문은 전송되지 않습니다.</p>
+<form id="sim-form">
+<output id="sim-result" class="sim-status" aria-live="polite"></output>
+<div class="sim-fields">
+<label>KODEX200 (%)<input type="number" name="market" value="0.32" required step="any"></label>
+<label>종목 등락률 (%)<input type="number" name="change" value="12.4" required step="any"></label>
+<label>누적 거래대금 (억 원)<input type="number" name="amount" min="0" value="185" required step="any"></label>
+<label>10분 거래대금 (배)<input type="number" name="ratio" min="0" value="9.2" required step="any"></label>
+<label>1년간 +10% 초과 (일)<input type="number" name="days" value="5" min="0" max="366" required></label>
+<label>전날 종가 위치<select name="trend"><option value="above">240일선 이상</option><option value="below">240일선 아래</option></select></label>
+</div>
+<label class="exception"><input type="checkbox" name="exception">614 테마 1위 · 거래대금 두 조건 면제</label>
+<details id="price-calc">
+<summary>익절·손절 가격 계산기</summary>
+<p class="note">진입가 위 첫 라운드피겨에서 두 호가를 뺀 가격을 직접 입력하세요. 계산값은 호가 단위로 보정하기 전의 이론가입니다.</p>
+<div class="sim-fields">
+<label>진입가 (원)<input type="number" name="entry" min="1" value="9500" required></label>
+<label>두 호가 아래 (원)<input type="number" name="targetPrice" min="1" value="9980" required></label>
+</div>
+<output id="price-result" aria-live="polite"></output>
+</details>
+</form>
+</div>
+<form method="dialog" class="ui-modal-footer"><button type="button" id="sim-reset" class="ui-button variant-outline size-md shape-rounded">예시 초기화</button><button class="ui-button variant-primary size-md shape-rounded">닫기</button></form>
+</dialog>
+
+<dialog class="ui-modal-content ui-modal-size-md" id="cases-modal" aria-labelledby="cases-title">
+<header class="ui-modal-header">
+<h2 class="ui-modal-title" id="cases-title">실제 사례</h2>
+<button type="button" class="ui-modal-close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</header>
+<div class="ui-modal-body" tabindex="0">
+<p class="note">전략 설명에 기록된 두 사례입니다. 과거 판단과 현재 규칙을 구분해 보세요.</p>
+<article class="case"><time datetime="2026-12-16">12월 16일</time>
+<h3>지수 조건에서 매수 보류</h3>
+<p>KODEX200이 <b>−2.02%</b>로 기준인 −0.5% 이하였습니다. 첫 번째 조건에서 매수를 건너뛰었습니다.</p>
+<p class="note">1위 테마는 항공/LCC(순위합 4)였고 대장 후보는 0개였습니다.</p></article>
+<article class="case"><time datetime="2026-10-07">10월 7일</time>
+<h3>2위 테마로 넘어갔다가 손실</h3>
+<p>라온시큐어 한 종목이 테마 10개를 띄운 날입니다. 2위 테마로 내려가 곁가지 종목을 매수했고 손실이 났습니다.</p>
+<p class="note">현재는 1위 테마에 대장이 없으면 2위로 내려가지 않고 쉽니다.</p></article>
+<details class="reference"><summary>전략 변경 이력</summary><dl><dt>10월 7일 사례 이후</dt><dd>2위 테마로 넘어가지 않는 규칙의 배경이 된 사례입니다. 정확한 적용일은 기록에 없습니다.</dd><dt>12월 14일부터</dt><dd>T1 순위합을 테마 선정에 사용하고, T0는 비교용으로 기록합니다.</dd></dl></details>
+</div>
+<form method="dialog" class="ui-modal-footer"><button class="ui-button variant-primary size-md shape-rounded">닫기</button></form>
+</dialog>
+
+<dialog class="ui-modal-content ui-modal-size-md" id="guide-modal" aria-labelledby="guide-title">
+<header class="ui-modal-header">
+<h2 class="ui-modal-title" id="guide-title">전략 가이드</h2>
+<button type="button" class="ui-modal-close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</header>
+<div class="ui-modal-body" tabindex="0">
+<nav class="guide-list" aria-label="전체 목차"></nav>
+</div>
+<form method="dialog" class="ui-modal-footer"><button class="ui-button variant-primary size-md shape-rounded">닫기</button></form>
+</dialog>
+
 <script>
-// 현재 읽는 구역을 옆 목차와 모바일 탭에 표시
-const links=[...document.querySelectorAll('.toc a,.mtab a')];
-const tabInner=document.querySelector('.mtab .ui-tab-inner');
-const mark=id=>links.forEach(a=>{
-  const on=a.hash==='#'+id;
-  a.classList.toggle('is-active',on);
-  if(on&&a.classList.contains('ui-tab-item')&&tabInner.offsetParent)tabInner.scrollTo({left:a.offsetLeft-(tabInner.clientWidth-a.clientWidth)/2,behavior:'smooth'});
+const scanner=document.getElementById('modal-scanner');
+const period=document.createElement('p');
+period.className='note';
+period.textContent=document.getElementById('result-period').textContent;
+scanner.append(period,document.querySelector('#scanner-results .table-wrap').cloneNode(true));
+// 상단 바로가기와 본문에서 같은 모달을 사용한다.
+for(const button of document.querySelectorAll('button[aria-haspopup="dialog"]')){
+  const dialog=document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click',()=>{
+    dialog.showModal();
+    dialog.querySelector('.ui-modal-body').scrollTop=0;
+  });
+}
+for(const dialog of document.querySelectorAll('.ui-modal-content')){
+  dialog.querySelector('.ui-modal-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog) return;
+    const box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close();
+  });
+}
+const guide=document.querySelector('.guide-list');
+for(const link of document.querySelectorAll('.toc a')){
+  guide.append(link.cloneNode(true));
+}
+guide.addEventListener('click',event=>{
+  if(event.target.closest('a')) guide.closest('dialog').close();
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)}),{rootMargin:'-35% 0px -60% 0px'});
-document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+
+const simulation=document.getElementById('sim-form');
+const fields=simulation.elements;
+const verdict=document.getElementById('sim-result');
+function showVerdict(state,message){
+  verdict.dataset.state=state;
+  verdict.value=message;
+}
+function checkCandidate(){
+  const {market,change,amount,ratio,days,trend,exception}=fields;
+  if(!market.validity.valid) return showVerdict('empty','지수 등락률을 입력하세요.');
+  if(market.valueAsNumber<=-0.5) return showVerdict('stop','매수 보류 · KODEX200이 −0.5% 이하입니다.');
+  if([change,amount,ratio,days].some(input=>!input.disabled && !input.validity.valid)){
+    return showVerdict('empty','빈칸과 입력 범위를 확인하세요. 급등 일수는 0~366 사이의 정수입니다.');
+  }
+  const reasons=[];
+  if(!exception.checked){
+    if(amount.valueAsNumber<100) reasons.push('누적 거래대금 100억 미만');
+    if(ratio.valueAsNumber<7) reasons.push('10분 거래대금 7배 미만');
+  }
+  if(change.valueAsNumber<=0) reasons.push('등락률 0% 이하');
+  if(change.valueAsNumber>=29.5) reasons.push('등락률 +29.5% 이상');
+  if(days.valueAsNumber<3) reasons.push('급등 이력 3일 미만');
+  if(reasons.length) return showVerdict('stop','후보 탈락 · '+reasons.join(', '));
+  if(change.valueAsNumber>=25) return showVerdict('stop','매수 보류 · 대장 등락률이 +25% 이상입니다.');
+  if(trend.value==='below') return showVerdict('stop','매수 보류 · 전날 종가가 240일선 아래입니다.');
+  showVerdict('pass',exception.checked?'조건 통과 · 614 테마 예외 적용':'조건 통과 · 입력한 후보가 모든 기준을 충족합니다.');
+}
+const won=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
+function updateSimulation(){
+  const {entry,targetPrice,amount,ratio,exception}=fields;
+  amount.disabled=ratio.disabled=exception.checked;
+  checkCandidate();
+  const price=document.getElementById('price-result');
+  if(!entry.validity.valid || !targetPrice.validity.valid){
+    price.value='가격은 1원 이상의 정수로 입력하세요.';
+    return;
+  }
+  const base=entry.valueAsNumber;
+  const target=targetPrice.valueAsNumber;
+  const useRound=target*100>=base*104 && target*100<=base*108;
+  const profit=useRound?target:base*104/100;
+  price.value='익절 '+won.format(profit)+'원 ('+(useRound?'라운드피겨 적용':'범위 밖 · +4% 적용')+') · 손절 '+won.format(base*96/100)+'원';
+}
+simulation.addEventListener('input',updateSimulation);
+document.getElementById('sim-reset').addEventListener('click',()=>{
+  simulation.reset();
+  updateSimulation();
+});
+simulation.addEventListener('submit',event=>event.preventDefault());
+updateSimulation();
+
+// 현재 읽는 구역을 옆 목차와 모바일 탭에 표시
+const links=[...document.querySelectorAll('.toc a,.mtab a,.guide-list a')];
+const tabInner=document.querySelector('.mtab .ui-tab-inner');
+const sections=[...document.querySelectorAll('main section[id]')];
+let active;
+function updateGuide(){
+  const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  // 마지막 두 구역이 한 화면에 들어오면 직접 선택한 링크를 우선한다.
+  const target=bottom && sections.find(section=>'#'+section.id===location.hash &&
+    section.getBoundingClientRect().top>=parseFloat(getComputedStyle(section).scrollMarginTop)-1);
+  const current=bottom ? (target || sections.at(-1)) :
+    sections.findLast(section=>section.getBoundingClientRect().top<=Math.max(64,innerHeight*.2)) || sections[0];
+  if(active===current) return;
+  active=current;
+  for(const link of links){
+    const on=link.hash==='#'+current.id;
+    link.classList.toggle('is-active',on);
+    if(on) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+    if(on && link.parentElement===tabInner && tabInner.clientWidth){
+      tabInner.scrollLeft=link.offsetLeft-(tabInner.clientWidth-link.clientWidth)/2;
+    }
+  }
+}
+window.addEventListener('scroll',updateGuide,{passive:true});
+window.addEventListener('hashchange',updateGuide);
+window.addEventListener('resize',()=>{active=null;updateGuide()});
+new ResizeObserver(updateGuide).observe(document.body);
+updateGuide();
 </script>
 </body></html>
