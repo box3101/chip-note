@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칩노트 · 테마 대장 전략</title>
+<link rel="icon" href="chip.svg">
+<link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--bg:#f4f5f2;--fg:#15293b;--muted:#5b6b78;--line:#dde3e6;--card:#fff;--neg:#c0392b;--ok:#1a7f4b;--warn:#b54708;--soft:#eef1ef}
+@media (prefers-color-scheme:dark){:root{--bg:#10171d;--fg:#e6edf3;--muted:#9aa7b2;--line:#26323c;--card:#161f27;--neg:#ff7b72;--ok:#56d364;--warn:#f0a35e;--soft:#1b252e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Pretendard Variable",Pretendard,system-ui,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.35;margin:6px 0 10px}
+h2{font-size:21px;margin:4px 0 12px}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0}
+.label{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.label span{margin-left:8px}
+.summary{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpis span{display:block;font-size:12px;color:var(--muted)}
+.kpis b{font-size:20px}
+.flow{position:sticky;top:0;z-index:2;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 0;background:var(--bg)}
+.flow a{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-size:14px}
+.flow a[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.flow i{font-style:normal;color:var(--muted)}
+section{margin-top:40px;scroll-margin-top:56px}
+.wrap{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--soft);white-space:nowrap}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 12px 12px}
+.steps li{counter-increment:s;position:relative;padding:4px 0 16px 26px;border-left:2px solid var(--line)}
+.steps li:last-child{border-left-color:transparent}
+.steps li::before{content:counter(s);position:absolute;left:-13px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);text-align:center;font-size:13px;line-height:24px;font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.box b:first-child{margin-right:4px}
+.warn{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .box{margin:0}
+ul,ol.plain{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.neg{color:var(--neg);font-weight:600}
+.pos{color:var(--ok);font-weight:600}
+code{font-size:13px;background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px;word-break:break-all}
+.today{border:2px solid var(--fg)}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}h1{font-size:23px}td:first-child{white-space:normal}}
+</style>
+</head><body><main>
+
+<header>
+<div class="label">콤보 자동매매 / 대장 전용 모드 <span>2026.12.16 기준</span></div>
+<h1>Average - Theme Leader<br>가장 뜨거운 테마의 대장 하나만 산다</h1>
+<div class="summary"><b>09:24에 가장 뜨거운 테마 1개 → 그 안에서 대장 1종목 → 쉬는 조건을 하나라도 걸리면 매수 안 함 → 통과하면 익절·손절을 걸고 15:15에 청산</b></div>
+<div class="kpis">
+<div><span>실행</span><b>09:24:05</b></div>
+<div><span>익절</span><b class="pos">+4~8%</b></div>
+<div><span>손절</span><b class="neg">−4%</b></div>
+<div><span>청산</span><b>15:15</b></div>
+</div>
+</header>
+
+<nav class="flow" aria-label="단계">
+<a href="#when">언제</a><i>→</i><a href="#theme">테마</a><i>→</i><a href="#leader">대장</a><i>→</i><a href="#rest">쉼 검사</a><i>→</i><a href="#order">매수·청산</a><i>→</i><a href="#record">기록·성적</a>
+</nav>
+
+<section id="when">
+<div class="label">01　언제 도나</div>
+<h2>거래일 09:24:05, 09:23 분봉이 닫힌 직후</h2>
+<ul>
+<li>거래일마다 09:24:05에 예약 작업 <b>"Average - Theme Leader"</b>가 실행합니다. 09:23 분봉이 닫힌 직후입니다.</li>
+<li>대장 전용 모드인 <b>콤보 자동매매</b>가 이 결과를 읽고 실제 주문을 냅니다.</li>
+</ul>
+</section>
+
+<section id="theme">
+<div class="label">02　테마 고르기 · T1 순위합 (12/14부터)</div>
+<h2>세 가지 순위의 합이 가장 작은 테마 1개</h2>
+
+<h3>① 자격 테마 거르기</h3>
+<p>네이버 테마 전체 중 아래 두 조건을 <b>모두</b> 통과한 테마만 남깁니다.</p>
+<ul>
+<li><b>+3%</b> 이상 오른 종목이 <b>3개</b> 이상</li>
+<li>테마 구성 종목 중 오른 종목이 <b>50%</b> 이상</li>
+</ul>
+<p class="note">한 종목만 튀어서 테마가 떠 보이는 걸 막기 위해서입니다. 10/07 라온시큐어 1종목이 테마 10개를 띄운 사례가 있었습니다.</p>
+
+<h3>② 세 가지 순위 매기기</h3>
+<div class="wrap"><table>
+<thead><tr><th>항목</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>열기</td><td>그 테마에서 +3% 넘게 오른 종목들의 누적 거래대금 합</td></tr>
+<tr><td>평균 등락률</td><td>테마 전체 종목의 평균 등락률</td></tr>
+<tr><td>상승 비율</td><td>오른 종목 수 ÷ 전체 종목 수</td></tr>
+</tbody></table></div>
+
+<h3>③ 1위 정하기</h3>
+<p>세 순위의 합이 가장 작은 테마를 1위로 고릅니다. 동점이면 <b>열기가 큰 쪽</b>입니다.</p>
+
+<h3>④ 2위로 내려가지 않음</h3>
+<div class="warn">1위 테마에 대장이 없어도 2위로 내려가지 않습니다. <b>"대장 없음"으로 쉽니다.</b> 10/07에 2위로 내려갔다가 곁가지 종목을 잡아 손실 난 사례가 있어서 이렇게 정했습니다.</div>
+<p class="note">참고로 예전 방식(T0, 열기 1위 테마)도 <code>shadowT0</code>로 같이 기록만 하고, 주문에는 쓰지 않습니다.</p>
+</section>
+
+<section id="leader">
+<div class="label">03　대장 후보 조건 (1위 테마 안에서, 모두 통과)</div>
+<h2>돈이 들어왔고, 갑자기 몰리고, 원래 잘 튀는 종목</h2>
+<div class="wrap"><table>
+<thead><tr><th>조건</th><th>기준</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>누적 거래대금</td><td><b>100억</b> 이상</td><td>돈이 실제로 들어온 종목만</td></tr>
+<tr><td>10분 거래대금 가속</td><td>09:14~09:23 거래대금이 과거 5거래일 같은 10분 평균의 <b>7배</b> 이상</td><td>오늘 갑자기 돈이 몰리는지 확인</td></tr>
+<tr><td>상승 중</td><td>오늘 등락률 <b>0% 초과</b></td><td></td></tr>
+<tr><td>상한가 아님</td><td><b>+29.5%</b> 미만</td><td>이미 살 수 없음</td></tr>
+<tr><td>끼</td><td>최근 1년 안에 <b>+10%</b> 넘게 오른 날이 <b>3일</b> 이상</td><td>튀는 성향이 있는 종목만</td></tr>
+</tbody></table></div>
+<ul>
+<li>10분 거래대금은 KIS 분봉으로 계산합니다. KIS가 실패하면 네이버 값으로 대체합니다.</li>
+<li>떨어진 종목도 탈락 사유(거래대금 배수, 급등 이력, 데이터 부족)와 함께 기록합니다.</li>
+</ul>
+<div class="box"><b>S7 예외 (테마 번호 614)</b> 이 테마가 1위일 때만 100억 조건과 7배 조건을 면제합니다. 나머지 조건은 그대로입니다.</div>
+
+<h3>04　대장 순위</h3>
+<div class="box"><b>대장 점수</b> = 오늘 등락률 순위 + 급등 탄력 순위 <span class="note">(작을수록 위)</span></div>
+<ul>
+<li><b>급등 탄력</b>은 최근 250거래일 중 가장 많이 오른 10일의 평균 상승률입니다. "한 번 오를 때 얼마나 크게 오르나"를 봅니다.</li>
+<li>동점이면 거래대금이 큰 쪽이고, <b>1등 한 종목만</b> 대장입니다.</li>
+</ul>
+</section>
+
+<section id="rest">
+<div class="label">05　쉬는 조건</div>
+<h2>순서대로 확인, 하나라도 걸리면 매수 안 함</h2>
+<ol class="steps">
+<li><b>KODEX200 <span class="neg">−0.5%</span> 이하</b><span>시장이 약한 날 (12/15·12/16이 이 경우)</span></li>
+<li><b>대장 없음</b><span>1위 테마에 조건을 통과한 종목이 없음</span></li>
+<li><b>대장이 +25% 이상</b><span>과거 재현에서 4건 모두 손실</span></li>
+<li><b>대장이 240일선 아래 (전날 종가 기준)</b><span>장기 하락 추세 종목</span></li>
+</ol>
+</section>
+
+<section id="order">
+<div class="label">06　매수 계획 (모두 통과했을 때)</div>
+<h2>09:24 진입, 익절·손절을 걸고 15:15 청산</h2>
+<div class="wrap"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>진입</td><td>09:24 현재가</td></tr>
+<tr><td>익절</td><td><b>라운드피겨 방식.</b> 진입가 위 첫 큰 숫자(예: 5,000원 / 10만 원)에서 <b>2호가 아래</b>에 겁니다. 그 가격이 <span class="pos">+4~+8%</span> 사이일 때만 쓰고, 아니면 <span class="pos">+4%</span>입니다.</td></tr>
+<tr><td>손절</td><td><span class="neg">−4%</span></td></tr>
+<tr><td>청산</td><td>둘 다 안 닿으면 15:15</td></tr>
+</tbody></table></div>
+<p class="note">대장에 최근 공시(실적, 자사주, 수주 등)가 있으면 참고용으로 기록에 붙입니다. 매매 판단에는 쓰지 않습니다.</p>
+
+<h3>07　실제 주문 (콤보, 대장 전용 모드)</h3>
+<div class="grid2">
+<div class="box"><b>평소</b><br>494310을 전액 들고 있습니다. 09:15 아침 매도는 하지 않습니다.</div>
+<div class="box"><b>쉬는 날</b><br>주문이 하나도 없습니다.</div>
+</div>
+<div class="box"><b>매수 날 09:24</b>
+<ol class="plain" type="a">
+<li>494310을 팝니다.</li>
+<li>대장을 전액으로 지정가(현재가 <b>+0.3%</b>) 매수하고, <b>40초</b> 기다립니다.</li>
+<li>체결되면 익절·손절을 <b>OCO</b>로 겁니다.</li>
+</ol>
+<b>15:15</b> 대장을 정리하고 494310을 다시 삽니다.
+</div>
+<div class="box"><b>안 사지는 경우</b>
+<ul>
+<li>미체결이거나 현금이 없으면 → 즉시 494310으로 되돌립니다.</li>
+<li>일부만 체결되면 → 남은 현금으로 494310을 삽니다.</li>
+</ul></div>
+<div class="warn"><b>비상</b> 15:16 백업 작업이 494310 되사기를 다시 확인합니다.</div>
+</section>
+
+<section id="record">
+<div class="label">08　기록</div>
+<h2>매일 세 가지 파일을 남긴다</h2>
+<div class="wrap"><table>
+<thead><tr><th>파일</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td><code>reports/theme-leader/날짜.json</code></td><td>테마 순위, 후보, 탈락 사유, 판정, 계획, T0 비교</td></tr>
+<tr><td><code>reports/theme-leader/themes/날짜.json.gz</code></td><td>그날 테마 구성 전체 (나중에 재현용)</td></tr>
+<tr><td><code>reports/combo-live/날짜.json</code></td><td>실제 주문, 그리고 쉬었던 날 "샀다면" 결과 (shadow)</td></tr>
+</tbody></table></div>
+
+<h3>09　성적과 한계 (솔직하게)</h3>
+<div class="wrap"><table>
+<thead><tr><th>구간</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>재현 (1/21~10/8, 같은 데이터로 규칙을 고름)</td><td>38건, 승률 76%, 1건 평균 <span class="pos">+2.17%</span></td></tr>
+<tr><td>정직한 기대치 (앞뒤 구간을 나눠 검증)</td><td>1건 <b>+0.5~1.3%</b></td></tr>
+<tr><td>10/12~12/14 실제 스캐너 기록</td><td>T1 7건 +2.52%, T0 11건 +0.54% → 표본이 작음</td></tr>
+<tr><td>1년 재현 앞부분 (2025-12~2026-01)</td><td>T1 10건 +0.36%, T0 12건 +2.30% → <span class="neg">T1이 더 나쁨</span></td></tr>
+</tbody></table></div>
+<div class="warn">라운드피겨 익절과 T1 테마 선정은 아직 충분히 검증되지 않았습니다. 지금은 실제로 돌리면서 기록을 쌓는 단계입니다.</div>
+<div class="warn">7배, 3일, 25% 같은 숫자는 과거 데이터에 맞춰 정한 값이라 과최적화 위험이 있습니다.</div>
+</section>
+
+<section id="today">
+<div class="label">오늘 예시</div>
+<h2>12/16: 지수 조건에서 바로 쉼</h2>
+<div class="box today">
+<ul>
+<li>KODEX200이 <span class="neg">−2.02%</span> → 1번 조건(지수)에서 바로 쉼</li>
+<li>테마는 <b>항공/LCC</b>(순위합 4)였고, 대장 후보는 <b>0개</b>였습니다.</li>
+</ul></div>
+</section>
+
+<section id="recap">
+<div class="label">핵심만 기억</div>
+<h2>네 줄 요약</h2>
+<div class="wrap"><table>
+<thead><tr><th>단계</th><th>한 줄</th></tr></thead>
+<tbody>
+<tr><td>테마</td><td>돈·평균 등락·상승 비율 순위합 1등 (1개만)</td></tr>
+<tr><td>대장</td><td>100억 + 10분 7배 + 끼 3일 → 등락률·탄력 순위합 1등</td></tr>
+<tr><td>쉼</td><td>지수 −0.5%, 대장 없음, +25%, 240일선 아래</td></tr>
+<tr><td>매매</td><td>09:24 진입, 익절 +4~8%, 손절 −4%, 15:15 청산</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>2026년 12월 16일 기준 규칙 설명입니다. 실시간으로 갱신되지 않으며 투자 권유가 아닙니다.</footer>
+</main>
+<script>
+// 스크롤 위치에 맞춰 흐름 칩의 현재 단계 표시
+const chips=[...document.querySelectorAll('.flow a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.toggleAttribute('aria-current',c.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+chips.forEach(c=>{const t=document.querySelector(c.hash);if(t)io.observe(t)});
+</script>
+</body></html>
