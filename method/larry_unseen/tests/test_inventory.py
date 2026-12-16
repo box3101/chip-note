@@ -36,3 +36,35 @@ def test_wayback_raw_url():
     url = inv.raw_url({"timestamp": "20170105000000",
                        "original": "http://www.ireallytrade.com/x/Natural-2017.png"})
     assert url == "https://web.archive.org/web/20170105000000id_/http://www.ireallytrade.com/x/Natural-2017.png"
+
+
+# ===== 규칙 수정 (그림 열기 전, 파일명만 보고 결정 — 스펙 3절 수정 기록) =====
+ROWS2 = [
+    ROWS[0],
+    ["20080105000000", "http://ireallytrade.com/resources/images/forecastimages/forecast2008.jpg", "image/jpeg", "200", "G1", "50000"],
+    ["20080205000000", "http://ireallytrade.com/resources/images/forecastimages/forecast2008final.jpg", "image/jpeg", "200", "G2", "50000"],
+    ["20210105000000", "http://ireallytrade.com/resources/images/forecastimages/forecast2021.jpg", "image/jpeg", "200", "G3", "50000"],
+    ["20220105000000", "http://ireallytrade.com/resources/images/forecastimages/2022-Forecast-Chart-14-Long-Term-Cycle-Forecast-2023.png", "image/png", "200", "G4", "50000"],
+    ["20100105000000", "http://ireallytrade.com/resources/images/forecastimages/forecast2010cover.jpg", "image/jpeg", "200", "G5", "9000"],
+]
+
+
+def test_forecast_year_files_need_market_check():
+    items = {i["name"]: i for i in inv.classify(inv.parse(ROWS2), seen_hashes=set())}
+    assert items["forecast2021.jpg"]["use"] is True
+    assert items["forecast2021.jpg"]["market"] == "확인 필요"
+    assert items["forecast2010cover.jpg"]["reason"] == "표지"
+
+
+def test_final_version_preferred_within_year():
+    items = {i["name"]: i for i in inv.classify(inv.parse(ROWS2), seen_hashes=set())}
+    assert items["forecast2008final.jpg"]["use"] is True
+    assert items["forecast2008.jpg"]["use"] is False
+    assert items["forecast2008.jpg"]["reason"] == "같은 해 final 판 있음"
+
+
+def test_forecast_for_2023_is_excluded():
+    items = {i["name"]: i for i in inv.classify(inv.parse(ROWS2), seen_hashes=set())}
+    it = items["2022-Forecast-Chart-14-Long-Term-Cycle-Forecast-2023.png"]
+    assert it["use"] is False
+    assert it["reason"] == "2023년 이후"

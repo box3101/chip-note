@@ -51,10 +51,10 @@
    "digest": "WSM6ANBCJP2MB6ILJWPUNNEPUHU7OFOW",
    "length": "31112",
    "name": "2022-Forecast-Chart-14-Long-Term-Cycle-Forecast-2023.png",
-   "year": 2022,
+   "year": 2023,
    "market": null,
    "use": false,
-   "reason": "시장 미상",
+   "reason": "2023년 이후",
    "url": "https://web.archive.org/web/20230102195756id_/https://www.ireallytrade.com/resources/images/forecastimages/2022-Forecast-Chart-14-Long-Term-Cycle-Forecast-2023.png"
   },
   {
@@ -556,9 +556,9 @@
    "length": "8964",
    "name": "forecast2006.gif",
    "year": 2006,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
-   "reason": "시장 미상",
+   "reason": "같은 해 final 판 있음",
    "url": "https://web.archive.org/web/20210225014900id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2006.gif"
   },
   {
@@ -570,9 +570,9 @@
    "length": "6015",
    "name": "forecast2006final.gif",
    "year": 2006,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20210225014857id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2006final.gif"
   },
   {
@@ -584,9 +584,9 @@
    "length": "8327",
    "name": "forecast2007.jpg",
    "year": 2007,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
-   "reason": "시장 미상",
+   "reason": "같은 해 final 판 있음",
    "url": "https://web.archive.org/web/20210225014854id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2007.jpg"
   },
   {
@@ -598,9 +598,9 @@
    "length": "6767",
    "name": "forecast2007final.jpg",
    "year": 2007,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20210225014852id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2007final.jpg"
   },
   {
@@ -612,9 +612,9 @@
    "length": "7762",
    "name": "forecast2008.jpg",
    "year": 2008,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
-   "reason": "시장 미상",
+   "reason": "같은 해 final 판 있음",
    "url": "https://web.archive.org/web/20210225014845id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2008.jpg"
   },
   {
@@ -626,9 +626,9 @@
    "length": "7769",
    "name": "forecast2008final.jpg",
    "year": 2008,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20210225014840id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2008final.jpg"
   },
   {
@@ -640,9 +640,9 @@
    "length": "8658",
    "name": "forecast2009.jpg",
    "year": 2009,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20210225014837id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2009.jpg"
   },
   {
@@ -654,7 +654,7 @@
    "length": "17002",
    "name": "forecast2010cover.jpg",
    "year": 2010,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
    "reason": "표지",
    "url": "https://web.archive.org/web/20210225014832id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2010cover.jpg"
@@ -668,7 +668,7 @@
    "length": "45832",
    "name": "forecast2014cover.png",
    "year": 2014,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
    "reason": "표지",
    "url": "https://web.archive.org/web/20210225014817id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2014cover.png"
@@ -682,9 +682,9 @@
    "length": "14744",
    "name": "forecast2021.jpg",
    "year": 2021,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20210324180502id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2021.jpg"
   },
   {
@@ -696,9 +696,9 @@
    "length": "59525",
    "name": "forecast2022.jpg",
    "year": 2022,
-   "market": null,
-   "use": false,
-   "reason": "시장 미상",
+   "market": "확인 필요",
+   "use": true,
+   "reason": "",
    "url": "https://web.archive.org/web/20220106121514id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2022.jpg"
   },
   {
@@ -710,7 +710,7 @@
    "length": "38984",
    "name": "forecast2023.jpg",
    "year": 2023,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
    "reason": "2023년 이후",
    "url": "https://web.archive.org/web/20230106131041id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2023.jpg"
@@ -724,7 +724,7 @@
    "length": "77380",
    "name": "forecast2026cover320.jpg",
    "year": 2026,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
    "reason": "표지",
    "url": "https://web.archive.org/web/20260105172246id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2026cover320.jpg"
@@ -738,7 +738,7 @@
    "length": "530398",
    "name": "forecast2026cover960.jpg",
    "year": 2026,
-   "market": null,
+   "market": "확인 필요",
    "use": false,
    "reason": "표지",
    "url": "https://web.archive.org/web/20260115141713id_/https://www.ireallytrade.com/resources/images/forecastimages/forecast2026cover960.jpg"
@@ -1010,5 +1010,5 @@
    "url": "https://web.archive.org/web/20210225014822id_/https://www.ireallytrade.com/resources/images/forecastimages/tinycover2.jpg"
   }
  ],
- "use_count": 0
+ "use_count": 6
 }

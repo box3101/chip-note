@@ -31,12 +31,28 @@ def parse(rows: list[list[str]]) -> list[dict]:
 
 
 # ===== 제외 규칙 (스펙 3절) =====
+FORECAST_YEAR = re.compile(r"^forecast(19|20)\d\d", re.IGNORECASE)
+
+
+def market_of(name: str) -> str | None:
+    """파일명으로 시장 추정. forecastYYYY 는 그림 제목에서 Task 7 때 확인한다 (2026-12-16 규칙 수정)."""
+    if name.lower().startswith("natural"):
+        return "DJIA"
+    if FORECAST_YEAR.match(name):
+        return "확인 필요"
+    return None
+
+
 def classify(items: list[dict], seen_hashes: set[str]) -> list[dict]:
+    finals = {(d["name"].lower().split("final")[0]) for d in items
+              if FORECAST_YEAR.match(d["name"]) and "final" in d["name"].lower()}
     for d in items:
         name = d["name"]
-        m = YEAR.search(name)
-        d["year"] = int(m.group(1)) if m else None
-        d["market"] = "DJIA" if name.lower().startswith("natural") else None
+        years = YEAR.findall(name)
+        # 이름에 연도가 여럿이면 가장 늦은 해(예측 대상 연도)를 쓴다
+        d["year"] = max(int(y) for y in years) if years else None
+        d["market"] = market_of(name)
+        stem = name.lower().rsplit(".", 1)[0]
         if name in SEEN_NAMES or d["digest"] in seen_hashes:
             reason = "이미 본 파일"
         elif "cover" in name.lower():
@@ -47,6 +63,8 @@ def classify(items: list[dict], seen_hashes: set[str]) -> list[dict]:
             reason = "2023년 이후"
         elif d["market"] is None:
             reason = "시장 미상"
+        elif "final" not in stem and stem in finals:
+            reason = "같은 해 final 판 있음"
         else:
             reason = ""
         d["use"] = reason == ""
